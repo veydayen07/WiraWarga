@@ -1,8 +1,12 @@
 import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
+import vueDevTools from 'vite-plugin-vue-devtools'
 import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
-export default defineConfig({
-  plugins: [vue(), tailwindcss()],
-})
+export default defineConfig(({ mode }) => ({
+  plugins: [
+    vue(),
+    tailwindcss(),
+    mode === 'development' ? vueDevTools() : null,
+  ].filter(Boolean),
+}))

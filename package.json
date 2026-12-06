@@ -6,13 +6,18 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test tests/business-rules.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
+    "chart.js": "^4.6.2",
+    "lucide-vue-next": "^1.0.0",
     "pinia": "^4.1.0",
     "vue": "^3.5.46",
-    "vue-router": "^5.6.1"
+    "vue-chartjs": "^5.3.7",
+    "vue-router": "^5.6.1",
+    "vue-sonner": "^2.0.9"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
