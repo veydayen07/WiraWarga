@@ -1,7 +1,7 @@
 <script setup>
-import SignInView from './views/SignInView.vue'
+import { RouterView } from 'vue-router'
 </script>
 
 <template>
-  <SignInView />
+  <RouterView />
 </template>
