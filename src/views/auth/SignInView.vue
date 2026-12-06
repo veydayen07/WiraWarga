@@ -67,7 +67,7 @@ async function handleSignIn() {
           v-model="email"
           type="email"
           autocomplete="email"
-          placeholder="nabila.putri@email.com"
+          placeholder="example@email.com"
           required
           class="w-full bg-white border border-[#e2e8ea] rounded-[9px] p-[14px] text-[14px] text-[#2e3539] placeholder:text-[#98a5a9] focus:outline-none focus:border-[#007b93]"
         />
