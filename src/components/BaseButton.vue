@@ -34,16 +34,16 @@ defineProps({
     :type="type"
     :disabled="disabled"
     :class="[
-      'inline-flex items-center gap-2 rounded-[10px] font-semibold leading-[1.5] whitespace-nowrap cursor-pointer transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed',
-      size === 'sm' ? 'px-[14px] py-[8px] text-[12px]' : 'px-[20px] py-[12px] text-[14px]',
+      'inline-flex items-center gap-2 rounded-[10px] font-semibold leading-normal whitespace-nowrap cursor-pointer transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed',
+      size === 'sm' ? 'px-3.5 py-2 text-[12px]' : 'px-5 py-3 text-[14px]',
       centered ? 'justify-center text-center' : 'justify-start text-left',
       variant === 'primary'
-        ? 'bg-[#007b93] text-white hover:bg-[#005b6b]'
+        ? 'bg-teal text-white hover:bg-deep-teal'
         : variant === 'secondary'
-          ? 'bg-[#edf5f6] text-[#007b93] hover:bg-[#dcecef]'
+          ? 'bg-light-teal text-teal hover:bg-[#dcecef]'
           : variant === 'danger'
-            ? 'bg-[#dc2626] text-white hover:bg-[#b91c1c]'
-            : 'bg-white border border-[#e2e8ea] text-[#2e3539] hover:bg-[#f8fafa]',
+            ? 'bg-danger text-white hover:bg-[#b91c1c]'
+            : 'bg-white border border-border-subtle text-charcoal hover:bg-bg-app',
       fullWidth ? 'w-full' : 'w-auto',
     ]"
   >

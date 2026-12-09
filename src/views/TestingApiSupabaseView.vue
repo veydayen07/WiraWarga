@@ -219,7 +219,7 @@ onMounted(() => {
         <div class="flex items-center gap-3">
           <RouterLink
             to="/"
-            class="text-[13px] font-semibold text-[#68767b] hover:text-[#2e3539] transition-colors"
+            class="text-[13px] font-semibold text-text-secondary hover:text-charcoal transition-colors"
           >
             Kembali ke Sign In
           </RouterLink>

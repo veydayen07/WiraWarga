@@ -69,7 +69,7 @@ async function handleSignIn() {
           autocomplete="email"
           placeholder="example@email.com"
           required
-          class="w-full bg-white border border-[#e2e8ea] rounded-[9px] p-[14px] text-[14px] text-[#2e3539] placeholder:text-[#98a5a9] focus:outline-none focus:border-[#007b93]"
+          class="w-full bg-white border border-[#e2e8ea] rounded-[9px] p-3.5 text-[14px] text-[#2e3539] placeholder:text-[#98a5a9] focus:outline-none focus:border-[#007b93]"
         />
       </div>
 
@@ -108,24 +108,25 @@ async function handleSignIn() {
         {{ errorMessage }}
       </p>
 
-      <RouterLink to="/forgot-password">
-        <BaseButton variant="outline">Forgot Password?</BaseButton>
-      </RouterLink>
+      <!-- <RouterLink to="/forgot-password">
+        <BaseButton variant="outline">Forgot Password? Hello</BaseButton>
+      </RouterLink> -->
 
-      <BaseButton type="submit" variant="primary" full-width :disabled="submitting">
+      <div class="px- w-full"><BaseButton centered type="submit" variant="primary" full-width :disabled="submitting">
         {{ submitting ? 'Signing in...' : 'Sign In' }}
-      </BaseButton>
+      </BaseButton></div>
 
       <div class="flex flex-wrap items-center gap-3">
-        <RouterLink to="/register">
+        <!-- <RouterLink to="/register">
           <BaseButton variant="outline">New to WiraWarga? Create Account</BaseButton>
-        </RouterLink>
-        <RouterLink to="/admin/login" class="text-[12px] font-semibold text-[#68767b] hover:text-[#007b93]">
+        </RouterLink> -->
+        <p class="text-sm">New to WiraWarga? <RouterLink to="/register"><span class="text-blue-500 underline font-bold hover:opacity-80">Create your account</span></RouterLink></p>
+        <!-- <RouterLink to="/admin/login" class="text-[12px] font-semibold text-text-secondary hover:text-teal">
           Admin Sign In
-        </RouterLink>
+        </RouterLink> -->
       </div>
 
-      <p class="text-[11px] font-normal leading-[1.5] text-[#68767b]">
+      <p class="text-[11px] font-normal leading-normal text-text-secondary">
         By continuing, you agree to our Terms and Privacy Policy.
       </p>
     </form>

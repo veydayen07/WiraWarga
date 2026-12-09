@@ -73,7 +73,7 @@ async function handleChangePassword() {
             v-model="confirmPassword"
             type="password"
             autocomplete="new-password"
-            placeholder="Repeat new password"
+            placeholder="Confirm new password"
             class="w-full bg-white border border-[#e2e8ea] rounded-[10px] p-3 text-[14px] text-[#2e3539] focus:outline-none focus:border-[#007b93]"
           />
         </div>

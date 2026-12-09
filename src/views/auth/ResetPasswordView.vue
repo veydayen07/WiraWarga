@@ -76,7 +76,7 @@ async function handleReset() {
           v-model="confirmPassword"
           :type="showPassword ? 'text' : 'password'"
           autocomplete="new-password"
-          placeholder="Repeat new password"
+          placeholder="Confirm new password"
           required
           class="w-full bg-white border border-[#e2e8ea] rounded-[9px] p-[14px] text-[14px] text-[#2e3539] focus:outline-none focus:border-[#007b93]"
         />

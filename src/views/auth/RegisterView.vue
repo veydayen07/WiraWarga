@@ -9,6 +9,8 @@ import { authService } from '../../services/auth.service'
 import { useAuthStore } from '../../stores/auth'
 import { normalizeSupabaseError } from '../../utils/errors'
 import { formatIndonesianPhone } from '../../utils/phone'
+import { Eye } from 'lucide-vue-next'
+import { EyeOff } from 'lucide-vue-next'
 
 const router = useRouter()
 const auth = useAuthStore()
@@ -19,6 +21,7 @@ const phone = ref('')
 const password = ref('')
 const confirmPassword = ref('')
 const showPassword = ref(false)
+const showConfirmPassword = ref(false)
 const submitting = ref(false)
 const errorMessage = ref('')
 const successMessage = ref('')
@@ -139,22 +142,35 @@ async function handleRegister() {
               :aria-label="showPassword ? 'Hide password' : 'Show password'"
               @click="showPassword = !showPassword"
             >
-              <img :src="iconEye" alt="" width="20" height="20" />
+              <!-- <img :src="iconEye" alt="" width="20" height="20" /> -->
+               <EyeOff v-if="showPassword" /> <Eye v-else />
             </button>
           </div>
         </div>
 
         <div class="flex flex-col gap-[6px]">
           <label for="reg-confirm" class="text-[13px] font-semibold text-[#2e3539]">Confirm password</label>
-          <input
-            id="reg-confirm"
-            v-model="confirmPassword"
-            :type="showPassword ? 'text' : 'password'"
-            autocomplete="new-password"
-            placeholder="Repeat password"
-            required
-            class="w-full bg-white border border-[#e2e8ea] rounded-[9px] p-[14px] text-[14px] text-[#2e3539] placeholder:text-[#98a5a9] focus:outline-none focus:border-[#007b93]"
-          />
+          <div class="w-full bg-white border border-[#e2e8ea] rounded-[9px] p-[14px] flex items-center gap-2 focus-within:border-[#007b93]">
+            <input
+              id="reg-confirm"
+              v-model="confirmPassword"
+              :type="showConfirmPassword ? 'text' : 'password'"
+              autocomplete="new-password"
+              placeholder="Confirm password"
+              required
+              class="flex-1 min-w-0 bg-transparent text-[14px] text-[#2e3539] placeholder:text-[#98a5a9] focus:outline-none"
+            />
+            <button
+              type="button"
+              class="shrink-0 bg-transparent border-0 p-0 cursor-pointer"
+              :aria-label="showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'"
+              :aria-pressed="showConfirmPassword"
+              @click="showConfirmPassword = !showConfirmPassword"
+            >
+              <!-- <img :src="iconEye" alt="" width="20" height="20" /> -->
+               <EyeOff v-if="showConfirmPassword" /> <Eye v-else />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -174,13 +190,14 @@ async function handleRegister() {
         {{ successMessage }}
       </p>
 
-      <BaseButton type="submit" variant="primary" full-width :disabled="submitting">
+      <BaseButton centered type="submit" variant="primary" full-width :disabled="submitting">
         {{ submitting ? 'Creating account...' : 'Create Account' }}
       </BaseButton>
 
-      <RouterLink to="/sign-in">
+      <!-- <RouterLink to="/sign-in">
         <BaseButton variant="outline">Already have an account? Sign In</BaseButton>
-      </RouterLink>
+      </RouterLink> -->
+      <p class="text-sm">Already have an account? <RouterLink to="/sign-in"><span class="text-blue-500 underline font-bold hover:opacity-80">Sign in</span></RouterLink></p>
     </form>
   </AuthLayout>
 </template>

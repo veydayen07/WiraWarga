@@ -44,7 +44,7 @@ async function handleSubmit() {
       </p>
 
       <div class="flex flex-col gap-[8px] w-full">
-        <label for="forgot-email" class="text-[13px] font-semibold text-[#2e3539]">Email address</label>
+        <label for="forgot-email" class="text-[13px] font-semibold text-charcoal">Email address</label>
         <input
           id="forgot-email"
           v-model="email"
@@ -52,14 +52,14 @@ async function handleSubmit() {
           autocomplete="email"
           placeholder="example@email.com"
           required
-          class="w-full bg-white border border-[#e2e8ea] rounded-[9px] p-[14px] text-[14px] text-[#2e3539] placeholder:text-[#98a5a9] focus:outline-none focus:border-[#007b93]"
+          class="w-full bg-white border border-border-subtle rounded-[9px] p-3.5 text-[14px] text-charcoal placeholder:text-text-muted focus:outline-none focus:border-teal"
         />
       </div>
 
       <p
         v-if="errorMessage"
         role="alert"
-        class="w-full text-[13px] text-[#dc2626] bg-[#fef2f2] border border-[#fecaca] rounded-[10px] px-3.5 py-2.5"
+        class="w-full text-[13px] text-danger bg-[#fef2f2] border border-[#fecaca] rounded-[10px] px-3.5 py-2.5"
       >
         {{ errorMessage }}
       </p>
@@ -67,18 +67,17 @@ async function handleSubmit() {
       <p
         v-if="sent"
         role="status"
-        class="w-full text-[13px] text-[#16845b] bg-[#e8f6f0] border border-[#a7f3d0] rounded-[10px] px-3.5 py-2.5"
+        class="w-full text-[13px] text-success bg-[#e8f6f0] border border-[#a7f3d0] rounded-[10px] px-3.5 py-2.5"
       >
         Reset instructions have been sent to {{ email }}. Please check your inbox.
       </p>
 
-      <BaseButton type="submit" variant="primary" full-width :disabled="submitting">
+      <BaseButton centered type="submit" variant="primary" full-width :disabled="submitting">
         {{ submitting ? 'Sending...' : 'Send Reset Link' }}
       </BaseButton>
 
-      <RouterLink to="/sign-in">
-        <BaseButton variant="outline">Back to Sign In</BaseButton>
-      </RouterLink>
+      <span class=" text-sm">Back to <RouterLink class=" font-bold underline hover:opacity-95" to="/sign-in"> Sign In</RouterLink> ?</span>
+      
     </form>
   </AuthLayout>
 </template>
