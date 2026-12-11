@@ -77,25 +77,25 @@ onMounted(loadData)
   <AdminLayout>
     <div class="flex flex-col gap-6">
       <div>
-        <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">Product Monitoring</h1>
-        <p class="text-[14px] text-[#68767b]">
+        <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal">Product Monitoring</h1>
+        <p class="text-[14px] text-text-secondary">
           Inspect product listings, verify category placement, and moderate violating items.
         </p>
       </div>
 
-      <div class="bg-white border border-[#e2e8ea] rounded-[14px] p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="bg-white border border-border-subtle rounded-[14px] p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
         <input
           v-model="search"
           type="search"
           placeholder="Search product or store..."
-          class="bg-[#f8fafa] border border-[#e2e8ea] rounded-[9px] px-3 py-2.5 text-[13px]"
+          class="bg-bg-app border border-border-subtle rounded-[9px] px-3 py-2.5 text-[13px]"
         />
-        <select v-model="groupFilter" class="bg-[#f8fafa] border border-[#e2e8ea] rounded-[9px] px-3 py-2.5 text-[13px]">
+        <select v-model="groupFilter" class="bg-bg-app border border-border-subtle rounded-[9px] px-3 py-2.5 text-[13px]">
           <option value="">All Groups</option>
           <option value="groceries">Groceries</option>
           <option value="ready_to_eat">Ready to Eat</option>
         </select>
-        <select v-model="statusFilter" class="bg-[#f8fafa] border border-[#e2e8ea] rounded-[9px] px-3 py-2.5 text-[13px]">
+        <select v-model="statusFilter" class="bg-bg-app border border-border-subtle rounded-[9px] px-3 py-2.5 text-[13px]">
           <option value="">All Statuses</option>
           <option value="active">Active</option>
           <option value="draft">Draft</option>
@@ -111,15 +111,15 @@ onMounted(loadData)
         <article
           v-for="p in filteredProducts"
           :key="p.id"
-          class="bg-white border border-[#e2e8ea] rounded-[14px] p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+          class="bg-white border border-border-subtle rounded-[14px] p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
         >
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-[15px] font-bold text-[#2e3539]">{{ p.name }}</h2>
+              <h2 class="text-[15px] font-bold text-charcoal">{{ p.name }}</h2>
               <StatusBadge :status="p.status" />
-              <span v-if="p.deleted_at" class="text-[11px] font-bold text-[#dc2626]">(Deleted)</span>
+              <span v-if="p.deleted_at" class="text-[11px] font-bold text-danger">(Deleted)</span>
             </div>
-            <p class="text-[13px] text-[#68767b] mt-0.5">
+            <p class="text-[13px] text-text-secondary mt-0.5">
               {{ p.seller_stores?.store_name }} · {{ getCategoryLabel(p.categories) }} · {{ formatIDR(p.price) }} · Available: {{ p.available_stock }}
             </p>
           </div>

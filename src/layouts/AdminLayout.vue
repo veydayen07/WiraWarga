@@ -45,14 +45,14 @@ function isActive(path) {
 </script>
 
 <template>
-  <div class="min-h-screen bg-[#f8fafa] flex flex-col lg:flex-row">
+  <div class="min-h-screen bg-bg-app flex flex-col lg:flex-row">
     <!-- Desktop Sidebar -->
-    <aside class="hidden lg:flex w-[232px] bg-white border-r border-[#e2e8ea] px-[18px] py-[24px] flex-col gap-[6px] shrink-0">
+    <aside class="hidden lg:flex w-58 bg-white border-r border-border-subtle px-4.5 py-6 flex-col gap-1.5 shrink-0">
       <RouterLink to="/admin/dashboard" class="mb-2">
-        <img :src="officialLogo" alt="WiraWarga" class="w-[116px] h-auto object-contain" />
+        <img :src="officialLogo" alt="WiraWarga" class="w-29 h-auto object-contain" />
       </RouterLink>
 
-      <p class="text-[10px] font-bold tracking-wider text-[#68767b] uppercase px-2 mb-1">
+      <p class="text-[10px] font-bold tracking-wider text-text-secondary uppercase px-2 mb-1">
         ADMIN WORKSPACE
       </p>
 
@@ -61,20 +61,20 @@ function isActive(path) {
         :key="item.to"
         :to="item.to"
         :class="[
-          'flex items-center gap-[10px] px-3 py-2.5 rounded-[8px] text-[12px] font-medium transition-colors',
+          'flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[12px] font-medium transition-colors',
           isActive(item.to)
-            ? 'bg-[#edf5f6] text-[#007b93] font-semibold'
-            : 'text-[#2e3539] hover:bg-[#f8fafa]',
+            ? 'bg-light-teal text-teal font-semibold'
+            : 'text-charcoal hover:bg-bg-app',
         ]"
       >
-        <component :is="item.icon" class="w-[18px] h-[18px] shrink-0" />
+        <component :is="item.icon" class="w-4.5 h-4.5 shrink-0" />
         <span class="truncate">{{ item.label }}</span>
       </RouterLink>
 
       <div class="mt-auto pt-4 flex flex-col gap-2">
-        <div class="bg-[#edf5f6] rounded-[10px] p-3">
-          <p class="text-[12px] font-semibold text-[#2e3539]">Platform administrator</p>
-          <p class="text-[11px] text-[#68767b]">Internal access only</p>
+        <div class="bg-light-teal rounded-[10px] p-3">
+          <p class="text-[12px] font-semibold text-charcoal">Platform administrator</p>
+          <p class="text-[11px] text-text-secondary">Internal access only</p>
         </div>
 
         <RouterLink to="/">
@@ -87,25 +87,25 @@ function isActive(path) {
 
     <!-- Main Column -->
     <div class="flex-1 flex flex-col min-w-0">
-      <header class="bg-white border-b border-[#e2e8ea] px-4 lg:px-8 py-3.5 flex items-center justify-between gap-4 sticky top-0 z-20">
+      <header class="bg-white border-b border-border-subtle px-4 lg:px-8 py-3.5 flex items-center justify-between gap-4 sticky top-0 z-20">
         <div class="flex items-center gap-3 min-w-0">
           <button
             type="button"
-            class="lg:hidden p-1.5 rounded-[8px] border border-[#e2e8ea] text-[#2e3539]"
+            class="lg:hidden p-1.5 rounded-lg border border-border-subtle text-charcoal"
             aria-label="Open admin navigation drawer"
             @click="drawerOpen = true"
           >
             <Menu class="w-5 h-5" />
           </button>
-          <p class="text-[13px] text-[#68767b] truncate">
-            WiraWarga Admin / <span class="text-[#2e3539] font-medium">Platform oversight</span>
+          <p class="text-[13px] text-text-secondary truncate">
+            WiraWarga Admin / <span class="text-charcoal font-medium">Platform oversight</span>
           </p>
         </div>
 
         <div class="flex items-center gap-3 shrink-0">
           <RouterLink
             to="/admin/notifications"
-            class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#16845b] hover:underline"
+            class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-success hover:underline"
           >
             <Bell class="w-4 h-4" />
             <span class="hidden sm:inline">Notifications</span>
@@ -119,7 +119,7 @@ function isActive(path) {
         </div>
       </header>
 
-      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1240px] w-full">
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-310 w-full">
         <slot />
       </main>
     </div>
@@ -128,12 +128,12 @@ function isActive(path) {
     <Teleport to="body">
       <div
         v-if="drawerOpen"
-        class="fixed inset-0 z-50 bg-[#2e3539]/40 lg:hidden flex"
+        class="fixed inset-0 z-50 bg-charcoal/40 lg:hidden flex"
         @click.self="drawerOpen = false"
       >
-        <div class="w-[300px] bg-white h-full p-6 flex flex-col gap-3 overflow-y-auto">
+        <div class="w-75 bg-white h-full p-6 flex flex-col gap-3 overflow-y-auto">
           <div class="flex items-center justify-between mb-2">
-            <h2 class="text-[20px] font-bold text-[#2e3539]">Admin Workspace</h2>
+            <h2 class="text-[20px] font-bold text-charcoal">Admin Workspace</h2>
             <BaseButton variant="outline" size="sm" @click="drawerOpen = false">
               <X class="w-4 h-4" />
               Close
@@ -146,8 +146,8 @@ function isActive(path) {
             :class="[
               'flex items-center gap-3 px-3.5 py-2.5 rounded-[10px] border text-[13px] font-semibold transition-colors',
               isActive(item.to)
-                ? 'bg-[#edf5f6] border-[#007b93]/30 text-[#007b93]'
-                : 'bg-white border-[#e2e8ea] text-[#2e3539]',
+                ? 'bg-light-teal border-teal/30 text-teal'
+                : 'bg-white border-border-subtle text-charcoal',
             ]"
             @click="drawerOpen = false"
           >

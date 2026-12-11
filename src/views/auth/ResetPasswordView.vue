@@ -42,13 +42,13 @@ async function handleReset() {
 
 <template>
   <AuthLayout>
-    <form class="flex flex-col gap-[18px] items-start w-full" novalidate @submit.prevent="handleReset">
-      <h2 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">Reset Password</h2>
-      <p class="text-[14px] text-[#68767b]">Choose a strong new password for your WiraWarga account.</p>
+    <form class="flex flex-col gap-4.5 items-start w-full" novalidate @submit.prevent="handleReset">
+      <h2 class="text-[28px] lg:text-[32px] font-bold text-charcoal">Reset Password</h2>
+      <p class="text-[14px] text-text-secondary">Choose a strong new password for your WiraWarga account.</p>
 
-      <div class="flex flex-col gap-[8px] w-full">
-        <label for="new-password" class="text-[13px] font-semibold text-[#2e3539]">New password</label>
-        <div class="w-full bg-white border border-[#e2e8ea] rounded-[9px] p-[14px] flex items-center gap-2 focus-within:border-[#007b93]">
+      <div class="flex flex-col gap-2 w-full">
+        <label for="new-password" class="text-[13px] font-semibold text-charcoal">New password</label>
+        <div class="w-full bg-white border border-border-subtle rounded-[9px] p-3.5 flex items-center gap-2 focus-within:border-teal">
           <input
             id="new-password"
             v-model="password"
@@ -56,7 +56,7 @@ async function handleReset() {
             autocomplete="new-password"
             placeholder="Minimum 6 characters"
             required
-            class="flex-1 min-w-0 bg-transparent text-[14px] text-[#2e3539] focus:outline-none"
+            class="flex-1 min-w-0 bg-transparent text-[14px] text-charcoal focus:outline-none"
           />
           <button
             type="button"
@@ -69,8 +69,8 @@ async function handleReset() {
         </div>
       </div>
 
-      <div class="flex flex-col gap-[8px] w-full">
-        <label for="confirm-new-password" class="text-[13px] font-semibold text-[#2e3539]">Confirm new password</label>
+      <div class="flex flex-col gap-2 w-full">
+        <label for="confirm-new-password" class="text-[13px] font-semibold text-charcoal">Confirm new password</label>
         <input
           id="confirm-new-password"
           v-model="confirmPassword"
@@ -78,14 +78,14 @@ async function handleReset() {
           autocomplete="new-password"
           placeholder="Confirm new password"
           required
-          class="w-full bg-white border border-[#e2e8ea] rounded-[9px] p-[14px] text-[14px] text-[#2e3539] focus:outline-none focus:border-[#007b93]"
+          class="w-full bg-white border border-border-subtle rounded-[9px] p-3.5 text-[14px] text-charcoal focus:outline-none focus:border-teal"
         />
       </div>
 
       <p
         v-if="errorMessage"
         role="alert"
-        class="w-full text-[13px] text-[#dc2626] bg-[#fef2f2] border border-[#fecaca] rounded-[10px] px-3.5 py-2.5"
+        class="w-full text-[13px] text-danger bg-[#fef2f2] border border-[#fecaca] rounded-[10px] px-3.5 py-2.5"
       >
         {{ errorMessage }}
       </p>

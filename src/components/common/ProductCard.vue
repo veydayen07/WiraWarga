@@ -37,45 +37,45 @@ const ratingText = computed(() => {
 
 <template>
   <article
-    class="bg-white border border-[#e2e8ea] rounded-[14px] overflow-hidden flex flex-col justify-between transition-colors hover:border-[#007b93]/50 relative group"
+    class="bg-white border border-border-subtle rounded-[14px] overflow-hidden flex flex-col justify-between transition-colors hover:border-teal/50 relative group"
   >
     <button
       v-if="showWishlist"
       type="button"
       :aria-label="wishlisted ? 'Remove from wishlist' : 'Add to wishlist'"
-      class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/95 border border-[#e2e8ea] flex items-center justify-center cursor-pointer hover:bg-[#edf5f6] transition-colors"
+      class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/95 border border-border-subtle flex items-center justify-center cursor-pointer hover:bg-light-teal transition-colors"
       @click.prevent.stop="emit('toggle-wishlist', product.id)"
     >
       <Heart
-        :class="['w-4 h-4', wishlisted ? 'fill-[#dc2626] text-[#dc2626]' : 'text-[#68767b]']"
+        :class="['w-4 h-4', wishlisted ? 'fill-danger text-danger' : 'text-text-secondary']"
       />
     </button>
 
     <RouterLink :to="`/products/${product.slug}`" class="flex flex-col flex-1">
-      <div class="h-[166px] w-full bg-[#edf5f6] overflow-hidden shrink-0 flex items-center justify-center">
+      <div class="h-41.5 w-full bg-light-teal overflow-hidden shrink-0 flex items-center justify-center">
         <img
           v-if="product.primaryImageUrl"
           :src="product.primaryImageUrl"
           :alt="product.name"
           class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200"
         />
-        <Package v-else class="w-10 h-10 text-[#98a5a9]" />
+        <Package v-else class="w-10 h-10 text-text-muted" />
       </div>
 
-      <div class="p-[16px] flex flex-col gap-[7px] leading-[1.45] flex-1">
-        <h3 class="text-[14px] font-semibold text-[#2e3539] line-clamp-2">
+      <div class="p-4 flex flex-col gap-1.75 leading-[1.45] flex-1">
+        <h3 class="text-[14px] font-semibold text-charcoal line-clamp-2">
           {{ product.name }}
         </h3>
-        <p class="text-[11px] text-[#68767b] truncate">
+        <p class="text-[11px] text-text-secondary truncate">
           {{ product.seller_stores?.store_name || 'Local Store' }}
         </p>
-        <p class="text-[18px] font-bold text-[#007b93] mt-auto">
+        <p class="text-[18px] font-bold text-teal mt-auto">
           {{ formatIDR(product.price) }}
         </p>
         <p
           :class="[
             'text-[12px] font-medium',
-            Number(product.rating_count || 0) > 0 ? 'text-[#df8200]' : 'text-[#98a5a9]',
+            Number(product.rating_count || 0) > 0 ? 'text-golden-orange' : 'text-text-muted',
           ]"
         >
           {{ ratingText }}
@@ -83,7 +83,7 @@ const ratingText = computed(() => {
         <p
           :class="[
             'text-[11px] font-medium',
-            availableStock > 0 ? 'text-[#16845b]' : 'text-[#dc2626]',
+            availableStock > 0 ? 'text-success' : 'text-danger',
           ]"
         >
           {{ availableStock > 0 ? `${availableStock} available` : 'Out of Stock' }}

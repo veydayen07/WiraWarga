@@ -60,17 +60,17 @@ async function handleAdminSignIn() {
     subheadline="Internal platform oversight for user moderation, store compliance, delivery tariffs, and audit logs."
     tagline="ADMIN WORKSPACE  /  INTERNAL ACCESS ONLY"
   >
-    <form class="flex flex-col gap-[18px] items-start w-full" novalidate @submit.prevent="handleAdminSignIn">
-      <span class="px-3 py-1 rounded-full bg-[#edf5f6] text-[#007b93] text-[11px] font-bold uppercase tracking-wider">
+    <form class="flex flex-col gap-4.5 items-start w-full" novalidate @submit.prevent="handleAdminSignIn">
+      <span class="px-3 py-1 rounded-full bg-light-teal text-teal text-[11px] font-bold uppercase tracking-wider">
         Admin Portal
       </span>
-      <h2 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">Admin Sign In</h2>
-      <p class="text-[14px] text-[#68767b]">
+      <h2 class="text-[28px] lg:text-[32px] font-bold text-charcoal">Admin Sign In</h2>
+      <p class="text-[14px] text-text-secondary">
         Authorized WiraWarga administrators only. Admin roles are assigned internally.
       </p>
 
-      <div class="flex flex-col gap-[8px] w-full">
-        <label for="admin-email" class="text-[13px] font-semibold text-[#2e3539]">Admin email</label>
+      <div class="flex flex-col gap-2 w-full">
+        <label for="admin-email" class="text-[13px] font-semibold text-charcoal">Admin email</label>
         <input
           id="admin-email"
           v-model="email"
@@ -78,13 +78,13 @@ async function handleAdminSignIn() {
           autocomplete="email"
           placeholder="admin@wirawarga.com"
           required
-          class="w-full bg-white border border-[#e2e8ea] rounded-[9px] p-[14px] text-[14px] text-[#2e3539] focus:outline-none focus:border-[#007b93]"
+          class="w-full bg-white border border-border-subtle rounded-[9px] p-3.5 text-[14px] text-charcoal focus:outline-none focus:border-teal"
         />
       </div>
 
-      <div class="flex flex-col gap-[8px] w-full">
-        <label for="admin-password" class="text-[13px] font-semibold text-[#2e3539]">Password</label>
-        <div class="w-full bg-white border border-[#e2e8ea] rounded-[9px] p-[14px] flex items-center gap-2 focus-within:border-[#007b93]">
+      <div class="flex flex-col gap-2 w-full">
+        <label for="admin-password" class="text-[13px] font-semibold text-charcoal">Password</label>
+        <div class="w-full bg-white border border-border-subtle rounded-[9px] p-3.5 flex items-center gap-2 focus-within:border-teal">
           <input
             id="admin-password"
             v-model="password"
@@ -92,7 +92,7 @@ async function handleAdminSignIn() {
             autocomplete="current-password"
             placeholder="••••••••••"
             required
-            class="flex-1 min-w-0 bg-transparent text-[14px] text-[#2e3539] focus:outline-none"
+            class="flex-1 min-w-0 bg-transparent text-[14px] text-charcoal focus:outline-none"
           />
           <button
             type="button"
@@ -108,7 +108,7 @@ async function handleAdminSignIn() {
       <p
         v-if="errorMessage"
         role="alert"
-        class="w-full text-[13px] text-[#dc2626] bg-[#fef2f2] border border-[#fecaca] rounded-[10px] px-3.5 py-2.5"
+        class="w-full text-[13px] text-danger bg-[#fef2f2] border border-[#fecaca] rounded-[10px] px-3.5 py-2.5"
       >
         {{ errorMessage }}
       </p>

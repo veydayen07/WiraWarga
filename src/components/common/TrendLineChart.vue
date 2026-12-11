@@ -87,11 +87,11 @@ const chartOptions = computed(() => ({
 </script>
 
 <template>
-  <div class="w-full h-[220px]">
+  <div class="w-full h-55">
     <Line v-if="labels.length" :data="chartData" :options="chartOptions" />
     <div
       v-else
-      class="h-full flex items-center justify-center text-[13px] text-[#98a5a9] border border-dashed border-[#e2e8ea] rounded-[12px]"
+      class="h-full flex items-center justify-center text-[13px] text-text-muted border border-dashed border-border-subtle rounded-xl"
     >
       No chart data available for this period yet.
     </div>

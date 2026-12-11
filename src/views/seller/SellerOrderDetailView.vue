@@ -268,13 +268,13 @@ onMounted(loadOrder)
         <!-- Header -->
         <div class="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <RouterLink to="/seller/orders" class="text-[12px] font-semibold text-[#007b93] hover:underline">
+            <RouterLink to="/seller/orders" class="text-[12px] font-semibold text-teal hover:underline">
               ← Back to Store Orders
             </RouterLink>
-            <h1 class="text-[26px] sm:text-[30px] font-bold text-[#2e3539] mt-1">
+            <h1 class="text-[26px] sm:text-[30px] font-bold text-charcoal mt-1">
               {{ order.order_number }}
             </h1>
-            <p class="text-[13px] text-[#68767b]">
+            <p class="text-[13px] text-text-secondary">
               Placed {{ formatDate(order.placed_at, true) }} · Customer: {{ order.recipient_name }}
             </p>
           </div>
@@ -295,7 +295,7 @@ onMounted(loadOrder)
           v-if="order.order_status === 'pending' && order.pending_expires_at"
           :class="[
             'rounded-[14px] p-4 border flex flex-wrap items-center justify-between gap-3',
-            isUrgent ? 'bg-[#fef2f2] border-[#fecaca] text-[#dc2626]' : 'bg-[#fff4df] border-[#df8200]/30 text-[#a85d00]',
+            isUrgent ? 'bg-[#fef2f2] border-[#fecaca] text-danger' : 'bg-warm-gold border-golden-orange/30 text-warning',
           ]"
         >
           <div class="flex items-center gap-2.5">
@@ -311,8 +311,8 @@ onMounted(loadOrder)
         </div>
 
         <!-- Workflow Action Panel -->
-        <section class="bg-white border border-[#e2e8ea] rounded-[16px] p-6 flex flex-col gap-4">
-          <h2 class="text-[18px] font-bold text-[#2e3539]">Order Actions</h2>
+        <section class="bg-white border border-border-subtle rounded-2xl p-6 flex flex-col gap-4">
+          <h2 class="text-[18px] font-bold text-charcoal">Order Actions</h2>
 
           <!-- Pending -->
           <div v-if="order.order_status === 'pending'" class="flex flex-wrap gap-3">
@@ -342,19 +342,19 @@ onMounted(loadOrder)
                 v-model="courierName"
                 type="text"
                 placeholder="Courier name (optional)"
-                class="border border-[#e2e8ea] rounded-[9px] p-3 text-[13px]"
+                class="border border-border-subtle rounded-[9px] p-3 text-[13px]"
               />
               <input
                 v-model="courierPhone"
                 type="tel"
                 placeholder="Courier phone (optional)"
-                class="border border-[#e2e8ea] rounded-[9px] p-3 text-[13px]"
+                class="border border-border-subtle rounded-[9px] p-3 text-[13px]"
               />
               <input
                 v-model="deliveryNotes"
                 type="text"
                 placeholder="Delivery notes (optional)"
-                class="border border-[#e2e8ea] rounded-[9px] p-3 text-[13px]"
+                class="border border-border-subtle rounded-[9px] p-3 text-[13px]"
               />
             </div>
             <div>
@@ -367,12 +367,12 @@ onMounted(loadOrder)
 
           <!-- On Delivery: Record COD Paid + Submit Photo & GPS Proof -->
           <div v-else-if="order.order_status === 'on_delivery'" class="flex flex-col gap-5">
-            <div class="bg-[#f8fafa] border border-[#e2e8ea] rounded-[12px] p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="bg-bg-app border border-border-subtle rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p class="text-[14px] font-bold text-[#2e3539]">
+                <p class="text-[14px] font-bold text-charcoal">
                   Step 1: Record COD Cash Payment ({{ formatIDR(order.total_amount) }})
                 </p>
-                <p class="text-[12px] text-[#68767b]">
+                <p class="text-[12px] text-text-secondary">
                   Mark COD Paid only after collecting cash from the customer.
                 </p>
               </div>
@@ -384,24 +384,24 @@ onMounted(loadOrder)
               >
                 Record COD Paid
               </BaseButton>
-              <span v-else class="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#16845b]">
+              <span v-else class="inline-flex items-center gap-1.5 text-[13px] font-bold text-success">
                 <CheckCircle2 class="w-4 h-4" /> COD Recorded as Paid
               </span>
             </div>
 
-            <div class="border border-[#e2e8ea] rounded-[12px] p-4 flex flex-col gap-4">
+            <div class="border border-border-subtle rounded-xl p-4 flex flex-col gap-4">
               <div>
-                <p class="text-[14px] font-bold text-[#2e3539]">
+                <p class="text-[14px] font-bold text-charcoal">
                   Step 2: Delivery Photo & GPS Verification
                 </p>
-                <p class="text-[12px] text-[#68767b]">
+                <p class="text-[12px] text-text-secondary">
                   Tolerance configured by Admin: {{ platformSettings?.delivery_proof_tolerance_m ?? 100 }} meters from customer coordinates ({{ order.latitude }}, {{ order.longitude }}).
                 </p>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="flex flex-col gap-2">
-                  <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-[#edf5f6] text-[#007b93] text-[13px] font-semibold cursor-pointer w-fit">
+                  <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-light-teal text-teal text-[13px] font-semibold cursor-pointer w-fit">
                     <Camera class="w-4 h-4" />
                     Choose / Capture Delivery Photo
                     <input
@@ -416,7 +416,7 @@ onMounted(loadOrder)
                     v-if="proofPreviewUrl"
                     :src="proofPreviewUrl"
                     alt="Delivery proof preview"
-                    class="w-full max-h-[200px] object-cover rounded-[10px] border border-[#e2e8ea]"
+                    class="w-full max-h-50 object-cover rounded-[10px] border border-border-subtle"
                   />
                 </div>
 
@@ -436,14 +436,14 @@ onMounted(loadOrder)
                       type="number"
                       step="0.0000001"
                       placeholder="Latitude"
-                      class="border border-[#e2e8ea] rounded-[9px] p-2.5 text-[12px]"
+                      class="border border-border-subtle rounded-[9px] p-2.5 text-[12px]"
                     />
                     <input
                       v-model="proofLongitude"
                       type="number"
                       step="0.0000001"
                       placeholder="Longitude"
-                      class="border border-[#e2e8ea] rounded-[9px] p-2.5 text-[12px]"
+                      class="border border-border-subtle rounded-[9px] p-2.5 text-[12px]"
                     />
                   </div>
                 </div>
@@ -452,7 +452,7 @@ onMounted(loadOrder)
               <p
                 v-if="proofError"
                 role="alert"
-                class="text-[13px] text-[#dc2626] bg-[#fef2f2] border border-[#fecaca] rounded-[10px] p-3"
+                class="text-[13px] text-danger bg-[#fef2f2] border border-[#fecaca] rounded-[10px] p-3"
               >
                 {{ proofError }}
               </p>
@@ -471,66 +471,66 @@ onMounted(loadOrder)
 
           <!-- Completed -->
           <div v-else-if="order.order_status === 'completed'" class="flex flex-col gap-3">
-            <p class="text-[14px] font-semibold text-[#16845b]">
+            <p class="text-[14px] font-semibold text-success">
               This order is Completed with verified delivery proof and Paid COD.
             </p>
             <img
               v-if="proofSignedUrl"
               :src="proofSignedUrl"
               alt="Submitted delivery proof"
-              class="max-w-[360px] rounded-[12px] border border-[#e2e8ea]"
+              class="max-w-90 rounded-xl border border-border-subtle"
             />
           </div>
 
-          <p v-else class="text-[13px] text-[#68767b]">
+          <p v-else class="text-[13px] text-text-secondary">
             No further actions available for status: <strong class="capitalize">{{ order.order_status }}</strong>.
           </p>
         </section>
 
         <!-- Items + Address + Timeline -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <section class="lg:col-span-7 bg-white border border-[#e2e8ea] rounded-[16px] p-6 flex flex-col gap-4">
-            <h2 class="text-[18px] font-bold text-[#2e3539]">Order Items</h2>
-            <div class="divide-y divide-[#e2e8ea]">
+          <section class="lg:col-span-7 bg-white border border-border-subtle rounded-2xl p-6 flex flex-col gap-4">
+            <h2 class="text-[18px] font-bold text-charcoal">Order Items</h2>
+            <div class="divide-y divide-border-subtle">
               <div v-for="item in order.order_items" :key="item.id" class="py-3 flex justify-between text-[14px]">
                 <div>
-                  <p class="font-semibold text-[#2e3539]">{{ item.product_name }}</p>
-                  <p class="text-[12px] text-[#68767b]">{{ item.quantity }} × {{ formatIDR(item.product_price) }}</p>
+                  <p class="font-semibold text-charcoal">{{ item.product_name }}</p>
+                  <p class="text-[12px] text-text-secondary">{{ item.quantity }} × {{ formatIDR(item.product_price) }}</p>
                 </div>
-                <p class="font-bold text-[#2e3539]">{{ formatIDR(item.subtotal) }}</p>
+                <p class="font-bold text-charcoal">{{ formatIDR(item.subtotal) }}</p>
               </div>
             </div>
-            <div class="border-t border-[#e2e8ea] pt-3 flex flex-col gap-1.5 text-[13px]">
+            <div class="border-t border-border-subtle pt-3 flex flex-col gap-1.5 text-[13px]">
               <div class="flex justify-between">
-                <span class="text-[#68767b]">Subtotal</span>
+                <span class="text-text-secondary">Subtotal</span>
                 <span>{{ formatIDR(order.subtotal) }}</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-[#68767b]">Delivery Fee ({{ order.delivery_distance_km }} km)</span>
+                <span class="text-text-secondary">Delivery Fee ({{ order.delivery_distance_km }} km)</span>
                 <span>{{ formatIDR(order.delivery_fee) }}</span>
               </div>
-              <div class="flex justify-between text-[17px] font-bold text-[#007b93] pt-1">
+              <div class="flex justify-between text-[17px] font-bold text-teal pt-1">
                 <span>Total COD</span>
                 <span>{{ formatIDR(order.total_amount) }}</span>
               </div>
             </div>
           </section>
 
-          <section class="lg:col-span-5 bg-white border border-[#e2e8ea] rounded-[16px] p-6 flex flex-col gap-3">
+          <section class="lg:col-span-5 bg-white border border-border-subtle rounded-2xl p-6 flex flex-col gap-3">
             <div class="flex items-center gap-2">
-              <MapPin class="w-5 h-5 text-[#007b93]" />
-              <h2 class="text-[18px] font-bold text-[#2e3539]">Customer Destination</h2>
+              <MapPin class="w-5 h-5 text-teal" />
+              <h2 class="text-[18px] font-bold text-charcoal">Customer Destination</h2>
             </div>
-            <p class="text-[14px] font-semibold text-[#2e3539]">
+            <p class="text-[14px] font-semibold text-charcoal">
               {{ order.recipient_name }} · {{ order.recipient_phone }}
             </p>
-            <p class="text-[13px] text-[#68767b]">
+            <p class="text-[13px] text-text-secondary">
               {{ order.address_detail }}, {{ order.district }}, {{ order.city }}, {{ order.province }}
             </p>
-            <p class="text-[11px] text-[#68767b]">
+            <p class="text-[11px] text-text-secondary">
               Target GPS: {{ order.latitude }}, {{ order.longitude }}
             </p>
-            <p v-if="order.notes" class="text-[12px] bg-[#f8fafa] p-3 rounded-[10px] text-[#68767b]">
+            <p v-if="order.notes" class="text-[12px] bg-bg-app p-3 rounded-[10px] text-text-secondary">
               Customer note: {{ order.notes }}
             </p>
           </section>

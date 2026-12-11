@@ -16,12 +16,12 @@ async function handleSignOut() {
 
 <template>
   <AuthLayout>
-    <div class="bg-[#fef2f2] border border-[#fecaca] rounded-[16px] p-6 flex flex-col gap-4 items-start">
-      <div class="w-12 h-12 rounded-full bg-white text-[#dc2626] flex items-center justify-center">
+    <div class="bg-[#fef2f2] border border-[#fecaca] rounded-2xl p-6 flex flex-col gap-4 items-start">
+      <div class="w-12 h-12 rounded-full bg-white text-danger flex items-center justify-center">
         <ShieldAlert class="w-6 h-6" />
       </div>
-      <h2 class="text-[24px] font-bold text-[#2e3539]">Account Access Restricted</h2>
-      <p class="text-[14px] text-[#68767b] leading-[1.5]">
+      <h2 class="text-[24px] font-bold text-charcoal">Account Access Restricted</h2>
+      <p class="text-[14px] text-text-secondary leading-normal">
         Your WiraWarga account is currently suspended by a platform administrator. You cannot place orders, manage a store, or perform marketplace actions while suspended.
       </p>
       <div class="flex flex-wrap gap-3 pt-2">

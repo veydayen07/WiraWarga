@@ -71,26 +71,26 @@ onMounted(loadUsers)
   <AdminLayout>
     <div class="flex flex-col gap-6">
       <div>
-        <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">User Management</h1>
-        <p class="text-[14px] text-[#68767b]">
+        <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal">User Management</h1>
+        <p class="text-[14px] text-text-secondary">
           Inspect user profiles and roles, or suspend/reactivate accounts. Admin promotion is internal only.
         </p>
       </div>
 
-      <div class="bg-white border border-[#e2e8ea] rounded-[14px] p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="bg-white border border-border-subtle rounded-[14px] p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
         <input
           v-model="search"
           type="search"
           placeholder="Search name or email..."
-          class="bg-[#f8fafa] border border-[#e2e8ea] rounded-[9px] px-3 py-2.5 text-[13px]"
+          class="bg-bg-app border border-border-subtle rounded-[9px] px-3 py-2.5 text-[13px]"
         />
-        <select v-model="roleFilter" class="bg-[#f8fafa] border border-[#e2e8ea] rounded-[9px] px-3 py-2.5 text-[13px]">
+        <select v-model="roleFilter" class="bg-bg-app border border-border-subtle rounded-[9px] px-3 py-2.5 text-[13px]">
           <option value="">All Roles</option>
           <option value="consumer">Consumer</option>
           <option value="seller">Seller</option>
           <option value="admin">Admin</option>
         </select>
-        <select v-model="statusFilter" class="bg-[#f8fafa] border border-[#e2e8ea] rounded-[9px] px-3 py-2.5 text-[13px]">
+        <select v-model="statusFilter" class="bg-bg-app border border-border-subtle rounded-[9px] px-3 py-2.5 text-[13px]">
           <option value="">All Statuses</option>
           <option value="active">Active</option>
           <option value="suspended">Suspended</option>
@@ -103,22 +103,22 @@ onMounted(loadUsers)
         <article
           v-for="u in filteredUsers"
           :key="u.id"
-          class="bg-white border border-[#e2e8ea] rounded-[14px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          class="bg-white border border-border-subtle rounded-[14px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <p class="text-[15px] font-bold text-[#2e3539]">{{ u.full_name }}</p>
+              <p class="text-[15px] font-bold text-charcoal">{{ u.full_name }}</p>
               <StatusBadge :status="u.status" />
               <span
                 v-for="r in u.roles"
                 :key="r"
-                class="px-2 py-0.5 rounded-full bg-[#edf5f6] text-[#007b93] text-[10px] font-bold uppercase"
+                class="px-2 py-0.5 rounded-full bg-light-teal text-teal text-[10px] font-bold uppercase"
               >
                 {{ r }}
               </span>
             </div>
-            <p class="text-[13px] text-[#68767b] mt-0.5">{{ u.email }} · {{ u.phone || 'No phone' }}</p>
-            <p class="text-[11px] text-[#98a5a9] mt-0.5">
+            <p class="text-[13px] text-text-secondary mt-0.5">{{ u.email }} · {{ u.phone || 'No phone' }}</p>
+            <p class="text-[11px] text-text-muted mt-0.5">
               Joined {{ formatDate(u.created_at) }}
               <span v-if="u.store"> · Store: {{ u.store.store_name }}</span>
             </p>

@@ -51,10 +51,10 @@ onMounted(loadReports)
     <div class="flex flex-col gap-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">Reports & Complaints</h1>
-          <p class="text-[14px] text-[#68767b]">Review submitted reports and resolve or reject invalid complaints.</p>
+          <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal">Reports & Complaints</h1>
+          <p class="text-[14px] text-text-secondary">Review submitted reports and resolve or reject invalid complaints.</p>
         </div>
-        <select v-model="statusFilter" class="bg-white border border-[#e2e8ea] rounded-[9px] px-3 py-2 text-[13px]">
+        <select v-model="statusFilter" class="bg-white border border-border-subtle rounded-[9px] px-3 py-2 text-[13px]">
           <option value="">All Statuses</option>
           <option value="pending">Pending</option>
           <option value="reviewing">Reviewing</option>
@@ -69,18 +69,18 @@ onMounted(loadReports)
         <article
           v-for="r in filteredReports"
           :key="r.id"
-          class="bg-white border border-[#e2e8ea] rounded-[14px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          class="bg-white border border-border-subtle rounded-[14px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <p class="text-[15px] font-bold text-[#2e3539]">{{ r.reason }}</p>
+              <p class="text-[15px] font-bold text-charcoal">{{ r.reason }}</p>
               <StatusBadge :status="r.status" />
-              <span class="px-2 py-0.5 rounded-full bg-[#edf5f6] text-[#007b93] text-[10px] font-bold uppercase">
+              <span class="px-2 py-0.5 rounded-full bg-light-teal text-teal text-[10px] font-bold uppercase">
                 {{ r.target_type }}
               </span>
             </div>
-            <p v-if="r.description" class="text-[13px] text-[#2e3539] mt-1">{{ r.description }}</p>
-            <p class="text-[12px] text-[#68767b] mt-0.5">
+            <p v-if="r.description" class="text-[13px] text-charcoal mt-1">{{ r.description }}</p>
+            <p class="text-[12px] text-text-secondary mt-0.5">
               Reporter: {{ r.reporter?.full_name || 'User' }} ({{ r.reporter?.email || '—' }}) · {{ formatDate(r.created_at, true) }}
             </p>
           </div>

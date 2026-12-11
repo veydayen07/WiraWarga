@@ -91,14 +91,14 @@ onMounted(loadHome)
 
 <template>
   <ConsumerLayout>
-    <div class="max-w-[1328px] mx-auto px-4 sm:px-6 lg:px-[56px] py-6 lg:py-[40px] flex flex-col gap-8">
+    <div class="max-w-332 mx-auto px-4 sm:px-6 lg:px-14 py-6 lg:py-10 flex flex-col gap-8">
       <!-- Hero Banner -->
-      <section class="bg-[#edf5f6] rounded-[20px] p-6 sm:p-8 lg:p-[40px] flex flex-col lg:flex-row items-center gap-8">
+      <section class="bg-light-teal rounded-[20px] p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row items-center gap-8">
         <div class="flex-1 flex flex-col gap-4 items-start">
-          <p class="text-[11px] font-bold tracking-wider text-[#007b93] uppercase">
+          <p class="text-[11px] font-bold tracking-wider text-teal uppercase">
             YOUR NEIGHBORHOOD MARKETPLACE
           </p>
-          <h1 class="text-[28px] sm:text-[36px] lg:text-[42px] font-bold leading-[1.3] text-[#2e3539]">
+          <h1 class="text-[28px] sm:text-[36px] lg:text-[42px] font-bold leading-[1.3] text-charcoal">
             <template v-if="auth.isAuthenticated">
               <span class="block">{{ greetingText }}, {{ firstName }}.</span>
               <span class="block">Fresh finds, close by.</span>
@@ -108,7 +108,7 @@ onMounted(loadHome)
               <span class="block">Closer to Home.</span>
             </template>
           </h1>
-          <p class="text-[15px] lg:text-[16px] text-[#68767b] leading-[1.5] max-w-[600px]">
+          <p class="text-[15px] lg:text-[16px] text-text-secondary leading-normal max-w-150">
             Discover everyday essentials, fresh food, and local favorites from neighborhood stores.
           </p>
           <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -126,7 +126,7 @@ onMounted(loadHome)
           </div>
         </div>
 
-        <div class="w-full lg:w-[440px] h-[220px] sm:h-[280px] rounded-[14px] overflow-hidden shrink-0">
+        <div class="w-full lg:w-110 h-55 sm:h-70 rounded-[14px] overflow-hidden shrink-0">
           <img
             :src="neighborhoodEssentials"
             alt="Fresh neighborhood groceries"
@@ -137,33 +137,33 @@ onMounted(loadHome)
 
       <!-- Value Props -->
       <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="bg-white border border-[#e2e8ea] rounded-[12px] p-5 flex items-start gap-3.5">
-          <div class="w-9 h-9 rounded-[10px] bg-[#edf5f6] text-[#007b93] flex items-center justify-center shrink-0">
+        <div class="bg-white border border-border-subtle rounded-xl p-5 flex items-start gap-3.5">
+          <div class="w-9 h-9 rounded-[10px] bg-light-teal text-teal flex items-center justify-center shrink-0">
             <Store class="w-5 h-5" />
           </div>
           <div>
-            <h2 class="text-[15px] font-semibold text-[#2e3539]">Neighborhood favorites</h2>
-            <p class="text-[12px] text-[#68767b] mt-0.5">Shop from trusted local stores</p>
+            <h2 class="text-[15px] font-semibold text-charcoal">Neighborhood favorites</h2>
+            <p class="text-[12px] text-text-secondary mt-0.5">Shop from trusted local stores</p>
           </div>
         </div>
 
-        <div class="bg-white border border-[#e2e8ea] rounded-[12px] p-5 flex items-start gap-3.5">
-          <div class="w-9 h-9 rounded-[10px] bg-[#edf5f6] text-[#007b93] flex items-center justify-center shrink-0">
+        <div class="bg-white border border-border-subtle rounded-xl p-5 flex items-start gap-3.5">
+          <div class="w-9 h-9 rounded-[10px] bg-light-teal text-teal flex items-center justify-center shrink-0">
             <ShieldCheck class="w-5 h-5" />
           </div>
           <div>
-            <h2 class="text-[15px] font-semibold text-[#2e3539]">Simple cash payments</h2>
-            <p class="text-[12px] text-[#68767b] mt-0.5">Pay directly with COD when delivered</p>
+            <h2 class="text-[15px] font-semibold text-charcoal">Simple cash payments</h2>
+            <p class="text-[12px] text-text-secondary mt-0.5">Pay directly with COD when delivered</p>
           </div>
         </div>
 
-        <div class="bg-white border border-[#e2e8ea] rounded-[12px] p-5 flex items-start gap-3.5">
-          <div class="w-9 h-9 rounded-[10px] bg-[#edf5f6] text-[#007b93] flex items-center justify-center shrink-0">
+        <div class="bg-white border border-border-subtle rounded-xl p-5 flex items-start gap-3.5">
+          <div class="w-9 h-9 rounded-[10px] bg-light-teal text-teal flex items-center justify-center shrink-0">
             <Truck class="w-5 h-5" />
           </div>
           <div>
-            <h2 class="text-[15px] font-semibold text-[#2e3539]">Delivered by your Seller</h2>
-            <p class="text-[12px] text-[#68767b] mt-0.5">Clear fees, no hidden surprises</p>
+            <h2 class="text-[15px] font-semibold text-charcoal">Delivered by your Seller</h2>
+            <p class="text-[12px] text-text-secondary mt-0.5">Clear fees, no hidden surprises</p>
           </div>
         </div>
       </section>
@@ -172,8 +172,8 @@ onMounted(loadHome)
       <section class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-4">
           <div>
-            <h2 class="text-[22px] lg:text-[26px] font-bold text-[#2e3539]">Shop your everyday</h2>
-            <p class="text-[13px] text-[#68767b]">From pantry staples to a freshly cooked lunch.</p>
+            <h2 class="text-[22px] lg:text-[26px] font-bold text-charcoal">Shop your everyday</h2>
+            <p class="text-[13px] text-text-secondary">From pantry staples to a freshly cooked lunch.</p>
           </div>
           <RouterLink to="/categories">
             <BaseButton variant="outline" size="sm">All Categories</BaseButton>
@@ -185,12 +185,12 @@ onMounted(loadHome)
             v-for="cat in highlightedCategories"
             :key="cat.id"
             :to="`/explore?category=${cat.id}`"
-            class="bg-white border border-[#e2e8ea] rounded-[14px] p-4 flex flex-col gap-2 hover:border-[#007b93] transition-colors"
+            class="bg-white border border-border-subtle rounded-[14px] p-4 flex flex-col gap-2 hover:border-teal transition-colors"
           >
-            <span class="text-[10px] font-bold uppercase tracking-wider text-[#007b93]">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-teal">
               {{ cat.category_group === 'groceries' ? 'Groceries' : 'Ready to Eat' }}
             </span>
-            <span class="text-[14px] font-semibold text-[#2e3539] leading-snug">
+            <span class="text-[14px] font-semibold text-charcoal leading-snug">
               {{ getCategoryLabel(cat) }}
             </span>
           </RouterLink>
@@ -198,11 +198,11 @@ onMounted(loadHome)
       </section>
 
       <!-- Delivery Coverage Notice Banner -->
-      <section class="bg-[#fff4df] border border-[#df8200]/25 rounded-[14px] px-5 py-4 flex flex-wrap items-center justify-between gap-3">
-        <p class="text-[15px] font-bold text-[#2e3539]">
+      <section class="bg-warm-gold border border-golden-orange/25 rounded-[14px] px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-[15px] font-bold text-charcoal">
           Closer stores. Lighter delivery fees.
         </p>
-        <p class="text-[12px] font-semibold text-[#a85d00]">
+        <p class="text-[12px] font-semibold text-warning">
           Free within each store's free delivery radius.
         </p>
       </section>
@@ -211,8 +211,8 @@ onMounted(loadHome)
       <section class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-4">
           <div>
-            <h2 class="text-[22px] lg:text-[26px] font-bold text-[#2e3539]">Top Rated Products</h2>
-            <p class="text-[13px] text-[#68767b]">Loved by your neighbors, rated by real purchases (all-time).</p>
+            <h2 class="text-[22px] lg:text-[26px] font-bold text-charcoal">Top Rated Products</h2>
+            <p class="text-[13px] text-text-secondary">Loved by your neighbors, rated by real purchases (all-time).</p>
           </div>
           <RouterLink to="/explore?sort=highest_rated">
             <BaseButton variant="outline" size="sm">Explore Products</BaseButton>
@@ -251,8 +251,8 @@ onMounted(loadHome)
       <section v-if="bestSellingProducts.length" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-4">
           <div>
-            <h2 class="text-[22px] lg:text-[26px] font-bold text-[#2e3539]">Best-Selling Products</h2>
-            <p class="text-[13px] text-[#68767b]">Everyday staples your neighborhood comes back for.</p>
+            <h2 class="text-[22px] lg:text-[26px] font-bold text-charcoal">Best-Selling Products</h2>
+            <p class="text-[13px] text-text-secondary">Everyday staples your neighborhood comes back for.</p>
           </div>
           <RouterLink to="/explore?sort=best_selling">
             <BaseButton variant="outline" size="sm">View All</BaseButton>
@@ -274,8 +274,8 @@ onMounted(loadHome)
       <section class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-4">
           <div>
-            <h2 class="text-[22px] lg:text-[26px] font-bold text-[#2e3539]">Meet your neighborhood stores</h2>
-            <p class="text-[13px] text-[#68767b]">Familiar faces. Everyday favorites.</p>
+            <h2 class="text-[22px] lg:text-[26px] font-bold text-charcoal">Meet your neighborhood stores</h2>
+            <p class="text-[13px] text-text-secondary">Familiar faces. Everyday favorites.</p>
           </div>
           <RouterLink to="/explore">
             <BaseButton variant="outline" size="sm">Browse Products</BaseButton>
@@ -287,28 +287,28 @@ onMounted(loadHome)
             v-for="store in stores"
             :key="store.id"
             :to="`/stores/${store.slug}`"
-            class="bg-white border border-[#e2e8ea] rounded-[12px] p-4 flex items-center gap-4 hover:border-[#007b93] transition-colors"
+            class="bg-white border border-border-subtle rounded-xl p-4 flex items-center gap-4 hover:border-teal transition-colors"
           >
-            <div class="w-[78px] h-[78px] rounded-[12px] bg-[#edf5f6] overflow-hidden shrink-0 flex items-center justify-center">
+            <div class="w-19.5 h-19.5 rounded-xl bg-light-teal overflow-hidden shrink-0 flex items-center justify-center">
               <img
                 v-if="store.logoUrl"
                 :src="store.logoUrl"
                 :alt="store.store_name"
                 class="w-full h-full object-cover"
               />
-              <Store v-else class="w-8 h-8 text-[#007b93]" />
+              <Store v-else class="w-8 h-8 text-teal" />
             </div>
             <div class="min-w-0 flex-1 flex flex-col gap-1">
-              <h3 class="text-[15px] font-semibold text-[#2e3539] truncate">{{ store.store_name }}</h3>
-              <p class="text-[12px] text-[#68767b] flex items-center gap-1 truncate">
+              <h3 class="text-[15px] font-semibold text-charcoal truncate">{{ store.store_name }}</h3>
+              <p class="text-[12px] text-text-secondary flex items-center gap-1 truncate">
                 <MapPin class="w-3.5 h-3.5 shrink-0" />
                 <span>{{ [store.district, store.city].filter(Boolean).join(', ') || 'Local store' }}</span>
               </p>
-              <p class="text-[11px] font-medium text-[#16845b]">
+              <p class="text-[11px] font-medium text-success">
                 Free radius {{ store.free_delivery_radius_km ?? 0 }} km • Seller delivery
               </p>
             </div>
-            <ArrowRight class="w-4 h-4 text-[#68767b] shrink-0" />
+            <ArrowRight class="w-4 h-4 text-text-secondary shrink-0" />
           </RouterLink>
         </div>
         <EmptyState
@@ -322,8 +322,8 @@ onMounted(loadHome)
       <section v-if="recentProducts.length" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-4">
           <div>
-            <h2 class="text-[22px] lg:text-[26px] font-bold text-[#2e3539]">Recently Added Products</h2>
-            <p class="text-[13px] text-[#68767b]">New arrivals from nearby businesses.</p>
+            <h2 class="text-[22px] lg:text-[26px] font-bold text-charcoal">Recently Added Products</h2>
+            <p class="text-[13px] text-text-secondary">New arrivals from nearby businesses.</p>
           </div>
           <RouterLink to="/explore?sort=newest">
             <BaseButton variant="outline" size="sm">See Newest</BaseButton>

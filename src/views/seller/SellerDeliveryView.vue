@@ -40,8 +40,8 @@ onMounted(async () => {
   <SellerLayout>
     <div class="flex flex-col gap-6">
       <div>
-        <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">Delivery Management</h1>
-        <p class="text-[14px] text-[#68767b]">
+        <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal">Delivery Management</h1>
+        <p class="text-[14px] text-text-secondary">
           Dispatch ready orders, record COD cash received, and submit delivery photo + GPS proof.
         </p>
       </div>
@@ -52,24 +52,24 @@ onMounted(async () => {
         <article
           v-for="o in deliveryQueue"
           :key="o.id"
-          class="bg-white border border-[#e2e8ea] rounded-[14px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          class="bg-white border border-border-subtle rounded-[14px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <p class="text-[15px] font-bold text-[#2e3539]">{{ o.order_number }}</p>
+              <p class="text-[15px] font-bold text-charcoal">{{ o.order_number }}</p>
               <StatusBadge :status="o.order_status" />
               <StatusBadge :status="o.payment?.payment_status || 'unpaid'" />
             </div>
-            <p class="text-[13px] text-[#2e3539] mt-1">
+            <p class="text-[13px] text-charcoal mt-1">
               {{ o.recipient_name }} · {{ o.address_detail }}, {{ o.district }}
             </p>
-            <p class="text-[12px] text-[#68767b]">
+            <p class="text-[12px] text-text-secondary">
               Distance: {{ o.delivery_distance_km ?? '—' }} km · COD: {{ formatIDR(o.total_amount) }}
               <span v-if="o.delivery?.proof_distance_m !== null && o.delivery?.proof_distance_m !== undefined">
                 · Verified GPS offset: {{ o.delivery.proof_distance_m }} m
               </span>
             </p>
-            <p class="text-[11px] text-[#98a5a9] mt-0.5">{{ formatDate(o.placed_at, true) }}</p>
+            <p class="text-[11px] text-text-muted mt-0.5">{{ formatDate(o.placed_at, true) }}</p>
           </div>
 
           <RouterLink :to="`/seller/orders/${o.id}`" class="shrink-0">

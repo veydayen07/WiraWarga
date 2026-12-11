@@ -71,7 +71,7 @@ onMounted(loadStore)
 
 <template>
   <ConsumerLayout>
-    <div class="max-w-[1328px] mx-auto px-4 sm:px-6 lg:px-[56px] py-6 lg:py-10 flex flex-col gap-8">
+    <div class="max-w-332 mx-auto px-4 sm:px-6 lg:px-14 py-6 lg:py-10 flex flex-col gap-8">
       <LoadingSkeleton v-if="loading" variant="list" :rows="3" />
 
       <EmptyState
@@ -82,34 +82,34 @@ onMounted(loadStore)
 
       <template v-else>
         <!-- Store Header Card -->
-        <section class="bg-white border border-[#e2e8ea] rounded-[20px] overflow-hidden">
-          <div v-if="store.coverUrl" class="h-[180px] sm:h-[220px] w-full bg-[#edf5f6]">
+        <section class="bg-white border border-border-subtle rounded-[20px] overflow-hidden">
+          <div v-if="store.coverUrl" class="h-45 sm:h-55 w-full bg-light-teal">
             <img :src="store.coverUrl" :alt="store.store_name" class="w-full h-full object-cover" />
           </div>
           <div class="p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div class="flex items-start gap-4">
-              <div class="w-[72px] h-[72px] rounded-[14px] bg-[#edf5f6] border border-[#e2e8ea] overflow-hidden shrink-0 flex items-center justify-center">
+              <div class="w-18 h-18 rounded-[14px] bg-light-teal border border-border-subtle overflow-hidden shrink-0 flex items-center justify-center">
                 <img v-if="store.logoUrl" :src="store.logoUrl" :alt="store.store_name" class="w-full h-full object-cover" />
-                <Store v-else class="w-8 h-8 text-[#007b93]" />
+                <Store v-else class="w-8 h-8 text-teal" />
               </div>
               <div class="flex flex-col gap-1.5">
-                <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-[#edf5f6] text-[#007b93] text-[11px] font-semibold">
+                <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-light-teal text-teal text-[11px] font-semibold">
                   {{ businessLabel }}
                 </span>
-                <h1 class="text-[24px] sm:text-[28px] font-bold text-[#2e3539]">{{ store.store_name }}</h1>
-                <p v-if="store.description" class="text-[13px] text-[#68767b] max-w-[600px]">
+                <h1 class="text-[24px] sm:text-[28px] font-bold text-charcoal">{{ store.store_name }}</h1>
+                <p v-if="store.description" class="text-[13px] text-text-secondary max-w-150">
                   {{ store.description }}
                 </p>
-                <div class="flex flex-wrap items-center gap-4 text-[12px] text-[#68767b] pt-1">
+                <div class="flex flex-wrap items-center gap-4 text-[12px] text-text-secondary pt-1">
                   <span class="inline-flex items-center gap-1">
-                    <MapPin class="w-3.5 h-3.5 text-[#007b93]" />
+                    <MapPin class="w-3.5 h-3.5 text-teal" />
                     {{ [store.address_detail, store.district, store.city].filter(Boolean).join(', ') }}
                   </span>
                   <span v-if="store.opening_time && store.closing_time" class="inline-flex items-center gap-1">
-                    <Clock class="w-3.5 h-3.5 text-[#007b93]" />
+                    <Clock class="w-3.5 h-3.5 text-teal" />
                     {{ store.opening_time.slice(0, 5) }} – {{ store.closing_time.slice(0, 5) }}
                   </span>
-                  <span class="inline-flex items-center gap-1 text-[#16845b] font-medium">
+                  <span class="inline-flex items-center gap-1 text-success font-medium">
                     <Truck class="w-3.5 h-3.5" />
                     Free {{ store.free_delivery_radius_km ?? 0 }} km · Max {{ store.max_delivery_radius_km ?? '—' }} km · Seller delivery (COD)
                   </span>
@@ -128,7 +128,7 @@ onMounted(loadStore)
 
         <!-- Catalog -->
         <section class="flex flex-col gap-4">
-          <h2 class="text-[20px] font-bold text-[#2e3539]">
+          <h2 class="text-[20px] font-bold text-charcoal">
             Store Catalog ({{ products.length }})
           </h2>
 

@@ -111,8 +111,8 @@ onMounted(async () => {
     <div class="flex flex-col gap-6">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">Overview</h1>
-          <p class="text-[14px] text-[#68767b]">A healthy marketplace starts with clear oversight.</p>
+          <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal">Overview</h1>
+          <p class="text-[14px] text-text-secondary">A healthy marketplace starts with clear oversight.</p>
         </div>
         <RouterLink to="/admin/settings">
           <BaseButton variant="primary" size="sm">Platform Settings</BaseButton>
@@ -124,61 +124,61 @@ onMounted(async () => {
       <template v-else>
         <!-- 9 Metric Cards -->
         <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div class="bg-white border border-[#e2e8ea] rounded-[14px] p-5">
-            <p class="text-[12px] text-[#68767b]">Total Users</p>
-            <p class="text-[26px] font-bold text-[#2e3539] mt-1">{{ users.length }}</p>
-            <p class="text-[11px] font-semibold text-[#007b93] mt-1">All registered accounts</p>
+          <div class="bg-white border border-border-subtle rounded-[14px] p-5">
+            <p class="text-[12px] text-text-secondary">Total Users</p>
+            <p class="text-[26px] font-bold text-charcoal mt-1">{{ users.length }}</p>
+            <p class="text-[11px] font-semibold text-teal mt-1">All registered accounts</p>
           </div>
 
-          <div class="bg-white border border-[#e2e8ea] rounded-[14px] p-5">
-            <p class="text-[12px] text-[#68767b]">Consumers</p>
-            <p class="text-[26px] font-bold text-[#2e3539] mt-1">{{ consumersCount }}</p>
-            <p class="text-[11px] font-semibold text-[#007b93] mt-1">Active marketplace shoppers</p>
+          <div class="bg-white border border-border-subtle rounded-[14px] p-5">
+            <p class="text-[12px] text-text-secondary">Consumers</p>
+            <p class="text-[26px] font-bold text-charcoal mt-1">{{ consumersCount }}</p>
+            <p class="text-[11px] font-semibold text-teal mt-1">Active marketplace shoppers</p>
           </div>
 
-          <div class="bg-white border border-[#e2e8ea] rounded-[14px] p-5">
-            <p class="text-[12px] text-[#68767b]">Sellers</p>
-            <p class="text-[26px] font-bold text-[#2e3539] mt-1">{{ sellersCount }}</p>
-            <p class="text-[11px] font-semibold text-[#007b93] mt-1">Subset of shared accounts</p>
+          <div class="bg-white border border-border-subtle rounded-[14px] p-5">
+            <p class="text-[12px] text-text-secondary">Sellers</p>
+            <p class="text-[26px] font-bold text-charcoal mt-1">{{ sellersCount }}</p>
+            <p class="text-[11px] font-semibold text-teal mt-1">Subset of shared accounts</p>
           </div>
 
-          <div class="bg-white border border-[#e2e8ea] rounded-[14px] p-5">
-            <p class="text-[12px] text-[#68767b]">Active / Suspended Stores</p>
-            <p class="text-[26px] font-bold text-[#2e3539] mt-1">
+          <div class="bg-white border border-border-subtle rounded-[14px] p-5">
+            <p class="text-[12px] text-text-secondary">Active / Suspended Stores</p>
+            <p class="text-[26px] font-bold text-charcoal mt-1">
               {{ activeStoresCount }}
-              <span class="text-[14px] font-semibold text-[#dc2626]">/ {{ suspendedStoresCount }} susp.</span>
+              <span class="text-[14px] font-semibold text-danger">/ {{ suspendedStoresCount }} susp.</span>
             </p>
-            <p class="text-[11px] font-semibold text-[#007b93] mt-1">Total {{ stores.length }} stores</p>
+            <p class="text-[11px] font-semibold text-teal mt-1">Total {{ stores.length }} stores</p>
           </div>
 
-          <div class="bg-white border border-[#e2e8ea] rounded-[14px] p-5">
-            <p class="text-[12px] text-[#68767b]">Total Products</p>
-            <p class="text-[26px] font-bold text-[#2e3539] mt-1">{{ products.length }}</p>
-            <p class="text-[11px] font-semibold text-[#007b93] mt-1">Across all neighborhood stores</p>
+          <div class="bg-white border border-border-subtle rounded-[14px] p-5">
+            <p class="text-[12px] text-text-secondary">Total Products</p>
+            <p class="text-[26px] font-bold text-charcoal mt-1">{{ products.length }}</p>
+            <p class="text-[11px] font-semibold text-teal mt-1">Across all neighborhood stores</p>
           </div>
 
-          <div class="bg-white border border-[#e2e8ea] rounded-[14px] p-5">
-            <p class="text-[12px] text-[#68767b]">Total Orders</p>
-            <p class="text-[26px] font-bold text-[#2e3539] mt-1">{{ orders.length }}</p>
-            <p class="text-[11px] font-semibold text-[#007b93] mt-1">All-time marketplace orders</p>
+          <div class="bg-white border border-border-subtle rounded-[14px] p-5">
+            <p class="text-[12px] text-text-secondary">Total Orders</p>
+            <p class="text-[26px] font-bold text-charcoal mt-1">{{ orders.length }}</p>
+            <p class="text-[11px] font-semibold text-teal mt-1">All-time marketplace orders</p>
           </div>
 
-          <div class="bg-white border border-[#e2e8ea] rounded-[14px] p-5">
-            <p class="text-[12px] text-[#68767b]">Completed Orders</p>
-            <p class="text-[26px] font-bold text-[#2e3539] mt-1">{{ completedOrdersCount }}</p>
-            <p class="text-[11px] font-semibold text-[#16845b] mt-1">Verified proof + Paid COD</p>
+          <div class="bg-white border border-border-subtle rounded-[14px] p-5">
+            <p class="text-[12px] text-text-secondary">Completed Orders</p>
+            <p class="text-[26px] font-bold text-charcoal mt-1">{{ completedOrdersCount }}</p>
+            <p class="text-[11px] font-semibold text-success mt-1">Verified proof + Paid COD</p>
           </div>
 
-          <div class="bg-white border border-[#e2e8ea] rounded-[14px] p-5">
-            <p class="text-[12px] text-[#68767b]">Cancelled / Rejected Orders</p>
-            <p class="text-[26px] font-bold text-[#2e3539] mt-1">{{ cancelledOrdersCount }}</p>
-            <p class="text-[11px] font-semibold text-[#68767b] mt-1">Stock released cleanly</p>
+          <div class="bg-white border border-border-subtle rounded-[14px] p-5">
+            <p class="text-[12px] text-text-secondary">Cancelled / Rejected Orders</p>
+            <p class="text-[26px] font-bold text-charcoal mt-1">{{ cancelledOrdersCount }}</p>
+            <p class="text-[11px] font-semibold text-text-secondary mt-1">Stock released cleanly</p>
           </div>
 
-          <div class="bg-white border border-[#e2e8ea] rounded-[14px] p-5">
-            <p class="text-[12px] text-[#68767b]">Open Reports</p>
-            <p class="text-[26px] font-bold text-[#2e3539] mt-1">{{ pendingReportsCount }}</p>
-            <RouterLink to="/admin/reports" class="text-[11px] font-semibold text-[#007b93] mt-1 inline-block">
+          <div class="bg-white border border-border-subtle rounded-[14px] p-5">
+            <p class="text-[12px] text-text-secondary">Open Reports</p>
+            <p class="text-[26px] font-bold text-charcoal mt-1">{{ pendingReportsCount }}</p>
+            <RouterLink to="/admin/reports" class="text-[11px] font-semibold text-teal mt-1 inline-block">
               Review reports →
             </RouterLink>
           </div>
@@ -186,10 +186,10 @@ onMounted(async () => {
 
         <!-- User Growth + Marketplace Activity -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-8 bg-white border border-[#e2e8ea] rounded-[16px] p-6 flex flex-col gap-3">
+          <div class="lg:col-span-8 bg-white border border-border-subtle rounded-2xl p-6 flex flex-col gap-3">
             <div>
-              <h2 class="text-[18px] font-bold text-[#2e3539]">User growth</h2>
-              <p class="text-[12px] text-[#68767b]">New account registrations by date</p>
+              <h2 class="text-[18px] font-bold text-charcoal">User growth</h2>
+              <p class="text-[12px] text-text-secondary">New account registrations by date</p>
             </div>
             <TrendLineChart
               :labels="userGrowthSeries.labels"
@@ -198,33 +198,33 @@ onMounted(async () => {
             />
           </div>
 
-          <div class="lg:col-span-4 bg-white border border-[#e2e8ea] rounded-[16px] p-6 flex flex-col gap-4">
-            <h2 class="text-[18px] font-bold text-[#2e3539]">Marketplace activity</h2>
+          <div class="lg:col-span-4 bg-white border border-border-subtle rounded-2xl p-6 flex flex-col gap-4">
+            <h2 class="text-[18px] font-bold text-charcoal">Marketplace activity</h2>
             <div class="flex flex-col gap-3 text-[13px]">
               <div class="flex justify-between">
-                <span class="text-[#68767b]">Orders today</span>
-                <span class="font-bold text-[#2e3539]">{{ todayOrdersCount }}</span>
+                <span class="text-text-secondary">Orders today</span>
+                <span class="font-bold text-charcoal">{{ todayOrdersCount }}</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-[#68767b]">Completed + Paid COD</span>
-                <span class="font-bold text-[#007b93]">{{ formatIDR(completedPaidVolume) }}</span>
+                <span class="text-text-secondary">Completed + Paid COD</span>
+                <span class="font-bold text-teal">{{ formatIDR(completedPaidVolume) }}</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-[#68767b]">Groceries share</span>
-                <span class="font-bold text-[#2e3539]">{{ categoryDistribution.groceries }}%</span>
+                <span class="text-text-secondary">Groceries share</span>
+                <span class="font-bold text-charcoal">{{ categoryDistribution.groceries }}%</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-[#68767b]">Ready to Eat share</span>
-                <span class="font-bold text-[#2e3539]">{{ categoryDistribution.readyToEat }}%</span>
+                <span class="text-text-secondary">Ready to Eat share</span>
+                <span class="font-bold text-charcoal">{{ categoryDistribution.readyToEat }}%</span>
               </div>
             </div>
           </div>
         </section>
 
         <!-- Recent Orders Activity -->
-        <section class="bg-white border border-[#e2e8ea] rounded-[16px] p-6 flex flex-col gap-4">
+        <section class="bg-white border border-border-subtle rounded-2xl p-6 flex flex-col gap-4">
           <div class="flex items-center justify-between">
-            <h2 class="text-[18px] font-bold text-[#2e3539]">Recent Order Activity</h2>
+            <h2 class="text-[18px] font-bold text-charcoal">Recent Order Activity</h2>
             <RouterLink to="/admin/orders">
               <BaseButton variant="outline" size="sm">View All Orders</BaseButton>
             </RouterLink>
@@ -232,29 +232,29 @@ onMounted(async () => {
           <div v-if="recentActivity.length" class="overflow-x-auto">
             <table class="w-full text-left text-[13px] border-collapse">
               <thead>
-                <tr class="bg-[#edf5f6] text-[#68767b] text-[12px]">
-                  <th class="p-3 rounded-l-[8px]">Order</th>
+                <tr class="bg-light-teal text-text-secondary text-[12px]">
+                  <th class="p-3 rounded-l-lg">Order</th>
                   <th class="p-3">Store</th>
                   <th class="p-3">Customer</th>
                   <th class="p-3">Total (COD)</th>
-                  <th class="p-3 rounded-r-[8px]">Status</th>
+                  <th class="p-3 rounded-r-lg">Status</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-[#e2e8ea]">
+              <tbody class="divide-y divide-border-subtle">
                 <tr v-for="o in recentActivity" :key="o.id">
-                  <td class="p-3 font-semibold text-[#2e3539]">
+                  <td class="p-3 font-semibold text-charcoal">
                     {{ o.order_number }}
-                    <span class="block text-[11px] font-normal text-[#68767b]">{{ formatDate(o.placed_at, true) }}</span>
+                    <span class="block text-[11px] font-normal text-text-secondary">{{ formatDate(o.placed_at, true) }}</span>
                   </td>
                   <td class="p-3">{{ o.seller_stores?.store_name }}</td>
                   <td class="p-3">{{ o.users?.full_name || o.recipient_name }}</td>
-                  <td class="p-3 font-bold text-[#007b93]">{{ formatIDR(o.total_amount) }}</td>
+                  <td class="p-3 font-bold text-teal">{{ formatIDR(o.total_amount) }}</td>
                   <td class="p-3"><StatusBadge :status="o.order_status" /></td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p v-else class="text-[13px] text-[#68767b]">No marketplace orders recorded yet.</p>
+          <p v-else class="text-[13px] text-text-secondary">No marketplace orders recorded yet.</p>
         </section>
       </template>
     </div>

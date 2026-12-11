@@ -79,10 +79,10 @@ onMounted(loadSettings)
 
 <template>
   <AdminLayout>
-    <div class="max-w-[820px] flex flex-col gap-6">
+    <div class="max-w-205 flex flex-col gap-6">
       <div>
-        <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">Platform Settings</h1>
-        <p class="text-[14px] text-[#68767b]">
+        <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal">Platform Settings</h1>
+        <p class="text-[14px] text-text-secondary">
           Configure platform-wide delivery tariff, Pending confirmation deadline (max 40 min), and GPS proof tolerance.
         </p>
       </div>
@@ -91,11 +91,11 @@ onMounted(loadSettings)
 
       <form
         v-else
-        class="bg-white border border-[#e2e8ea] rounded-[16px] p-6 sm:p-8 flex flex-col gap-5"
+        class="bg-white border border-border-subtle rounded-2xl p-6 sm:p-8 flex flex-col gap-5"
         @submit.prevent="requestSave"
       >
         <div class="flex flex-col gap-1.5">
-          <label class="text-[13px] font-semibold text-[#2e3539]">
+          <label class="text-[13px] font-semibold text-charcoal">
             Delivery Fee per Kilometer (IDR / km)
           </label>
           <input
@@ -104,9 +104,9 @@ onMounted(loadSettings)
             min="0"
             step="100"
             placeholder="e.g. 2000 (required for Consumer checkout)"
-            class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px]"
+            class="border border-border-subtle rounded-[9px] p-3 text-[14px]"
           />
-          <p class="text-[12px] text-[#68767b]">
+          <p class="text-[12px] text-text-secondary">
             Current stored tariff:
             <strong>
               {{
@@ -120,7 +120,7 @@ onMounted(loadSettings)
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="flex flex-col gap-1.5">
-            <label class="text-[13px] font-semibold text-[#2e3539]">
+            <label class="text-[13px] font-semibold text-charcoal">
               Pending Order Timeout (1–40 minutes)
             </label>
             <input
@@ -129,13 +129,13 @@ onMounted(loadSettings)
               min="1"
               max="40"
               required
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px]"
+              class="border border-border-subtle rounded-[9px] p-3 text-[14px]"
             />
-            <p class="text-[11px] text-[#68767b]">Maximum allowed by MVP rules is 40 minutes.</p>
+            <p class="text-[11px] text-text-secondary">Maximum allowed by MVP rules is 40 minutes.</p>
           </div>
 
           <div class="flex flex-col gap-1.5">
-            <label class="text-[13px] font-semibold text-[#2e3539]">
+            <label class="text-[13px] font-semibold text-charcoal">
               Delivery Proof GPS Tolerance (meters)
             </label>
             <input
@@ -144,13 +144,13 @@ onMounted(loadSettings)
               min="0"
               max="5000"
               required
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px]"
+              class="border border-border-subtle rounded-[9px] p-3 text-[14px]"
             />
-            <p class="text-[11px] text-[#68767b]">Allowed GPS radius from customer address (0–5000 m).</p>
+            <p class="text-[11px] text-text-secondary">Allowed GPS radius from customer address (0–5000 m).</p>
           </div>
         </div>
 
-        <div class="bg-[#f8fafa] border border-[#e2e8ea] rounded-[12px] p-4 text-[12px] text-[#68767b]">
+        <div class="bg-bg-app border border-border-subtle rounded-xl p-4 text-[12px] text-text-secondary">
           Last updated: {{ formatDate(meta?.updated_at, true) }} · Historical orders preserve their checkout snapshots.
         </div>
 

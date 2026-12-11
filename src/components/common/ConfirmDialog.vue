@@ -74,28 +74,28 @@ function submit() {
   <Teleport to="body">
     <div
       v-if="open"
-      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2e3539]/40"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/40"
       role="dialog"
       aria-modal="true"
       @click.self="!loading && emit('close')"
     >
-      <div class="w-full max-w-[400px] bg-white border border-[#e2e8ea] rounded-[16px] p-6 flex flex-col gap-4 shadow-lg">
-        <h3 class="text-[18px] font-bold text-[#2e3539]">{{ title }}</h3>
-        <p v-if="description" class="text-[13px] leading-[1.5] text-[#68767b]">
+      <div class="w-full max-w-100 bg-white border border-border-subtle rounded-2xl p-6 flex flex-col gap-4 shadow-lg">
+        <h3 class="text-[18px] font-bold text-charcoal">{{ title }}</h3>
+        <p v-if="description" class="text-[13px] leading-normal text-text-secondary">
           {{ description }}
         </p>
 
         <div v-if="requireReason" class="flex flex-col gap-1.5">
-          <label class="text-[13px] font-semibold text-[#2e3539]">
+          <label class="text-[13px] font-semibold text-charcoal">
             {{ reasonLabel }}
           </label>
           <textarea
             v-model="reason"
             rows="3"
             :placeholder="reasonPlaceholder"
-            class="w-full bg-white border border-[#e2e8ea] rounded-[10px] p-3 text-[13px] text-[#2e3539] placeholder:text-[#98a5a9] focus:outline-none focus:border-[#007b93]"
+            class="w-full bg-white border border-border-subtle rounded-[10px] p-3 text-[13px] text-charcoal placeholder:text-text-muted focus:outline-none focus:border-teal"
           />
-          <p v-if="validationError" class="text-[12px] text-[#dc2626]">
+          <p v-if="validationError" class="text-[12px] text-danger">
             {{ validationError }}
           </p>
         </div>

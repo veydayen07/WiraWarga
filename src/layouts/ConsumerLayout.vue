@@ -84,29 +84,29 @@ const sellerAction = computed(() =>
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col bg-[#f8fafa] pb-16 lg:pb-0">
+  <div class="min-h-screen flex flex-col bg-bg-app pb-16 lg:pb-0">
     <!-- Top Header -->
-    <header class="bg-white border-b border-[#e2e8ea] sticky top-0 z-30">
+    <header class="bg-white border-b border-border-subtle sticky top-0 z-30">
       <!-- Utility bar -->
-      <div class="bg-[#edf5f6] px-4 lg:px-[56px] py-2 flex items-center justify-between text-[11px] sm:text-[12px]">
-        <p class="font-medium text-[#007b93]">Dekat, Hemat, Bersahabat.</p>
-        <p class="text-[#68767b] hidden sm:block">Seller-managed delivery &nbsp;•&nbsp; Cash on Delivery</p>
+      <div class="bg-light-teal px-4 lg:px-14 py-2 flex items-center justify-between text-[11px] sm:text-[12px]">
+        <p class="font-medium text-teal">Dekat, Hemat, Bersahabat.</p>
+        <p class="text-text-secondary hidden sm:block">Seller-managed delivery &nbsp;•&nbsp; Cash on Delivery</p>
       </div>
 
       <!-- Main header -->
-      <div class="px-4 lg:px-[56px] py-3 lg:py-[14px] flex flex-wrap lg:flex-nowrap items-center gap-3 lg:gap-6">
+      <div class="px-4 lg:px-14 py-3 lg:py-3.5 flex flex-wrap lg:flex-nowrap items-center gap-3 lg:gap-6">
         <RouterLink to="/" class="shrink-0">
-          <img :src="officialLogo" alt="WiraWarga" class="h-[46px] lg:h-[68px] w-auto object-contain" />
+          <img :src="officialLogo" alt="WiraWarga" class="h-11.5 lg:h-17 w-auto object-contain" />
         </RouterLink>
 
         <RouterLink
           :to="auth.isAuthenticated ? '/addresses' : '/sign-in'"
-          class="hidden md:flex items-center gap-2 w-[210px] shrink-0 text-left hover:bg-[#f8fafa] p-2 rounded-[10px] transition-colors"
+          class="hidden md:flex items-center gap-2 w-52.5 shrink-0 text-left hover:bg-bg-app p-2 rounded-[10px] transition-colors"
         >
-          <MapPin class="w-5 h-5 text-[#007b93] shrink-0" />
+          <MapPin class="w-5 h-5 text-teal shrink-0" />
           <div class="min-w-0">
-            <p class="text-[11px] text-[#68767b] leading-tight">Deliver to</p>
-            <p class="text-[13px] font-semibold text-[#2e3539] truncate">
+            <p class="text-[11px] text-text-secondary leading-tight">Deliver to</p>
+            <p class="text-[13px] font-semibold text-charcoal truncate">
               {{ defaultAddressLabel }}
             </p>
           </div>
@@ -114,16 +114,16 @@ const sellerAction = computed(() =>
 
         <!-- Search bar -->
         <form
-          class="order-last lg:order-none w-full lg:flex-1 flex items-center gap-3 bg-[#f8fafa] border border-[#e2e8ea] rounded-[10px] px-3.5 py-2.5 focus-within:border-[#007b93] transition-colors"
+          class="order-last lg:order-none w-full lg:flex-1 flex items-center gap-3 bg-bg-app border border-border-subtle rounded-[10px] px-3.5 py-2.5 focus-within:border-teal transition-colors"
           @submit.prevent="submitSearch"
         >
-          <Search class="w-4 h-4 text-[#68767b] shrink-0" />
+          <Search class="w-4 h-4 text-text-secondary shrink-0" />
           <input
             v-model="searchQuery"
             type="search"
             placeholder="Search local products, stores…"
             aria-label="Search local products and stores"
-            class="w-full bg-transparent text-[14px] text-[#2e3539] placeholder:text-[#68767b] focus:outline-none"
+            class="w-full bg-transparent text-[14px] text-charcoal placeholder:text-text-secondary focus:outline-none"
           />
         </form>
 
@@ -132,12 +132,12 @@ const sellerAction = computed(() =>
           <RouterLink
             to="/wishlist"
             aria-label="Wishlist"
-            class="relative text-[#2e3539] hover:text-[#007b93] transition-colors"
+            class="relative text-charcoal hover:text-teal transition-colors"
           >
-            <Heart class="w-[22px] h-[22px]" />
+            <Heart class="w-5.5 h-5.5" />
             <span
               v-if="cartStore.wishlistCount > 0"
-              class="absolute -top-1.5 -right-2 min-w-[17px] h-[17px] px-1 rounded-full bg-[#df8200] text-white text-[10px] font-bold flex items-center justify-center"
+              class="absolute -top-1.5 -right-2 min-w-4.25 h-4.25 px-1 rounded-full bg-golden-orange text-white text-[10px] font-bold flex items-center justify-center"
             >
               {{ cartStore.wishlistCount }}
             </span>
@@ -146,12 +146,12 @@ const sellerAction = computed(() =>
           <RouterLink
             to="/notifications"
             aria-label="Notifications"
-            class="relative text-[#2e3539] hover:text-[#007b93] transition-colors"
+            class="relative text-charcoal hover:text-teal transition-colors"
           >
-            <Bell class="w-[22px] h-[22px]" />
+            <Bell class="w-5.5 h-5.5" />
             <span
               v-if="notificationsStore.unreadCount > 0"
-              class="absolute -top-1.5 -right-2 min-w-[17px] h-[17px] px-1 rounded-full bg-[#dc2626] text-white text-[10px] font-bold flex items-center justify-center"
+              class="absolute -top-1.5 -right-2 min-w-4.25 h-4.25 px-1 rounded-full bg-danger text-white text-[10px] font-bold flex items-center justify-center"
             >
               {{ notificationsStore.unreadCount }}
             </span>
@@ -160,12 +160,12 @@ const sellerAction = computed(() =>
           <RouterLink
             to="/cart"
             aria-label="Shopping Cart"
-            class="relative text-[#2e3539] hover:text-[#007b93] transition-colors"
+            class="relative text-charcoal hover:text-teal transition-colors"
           >
-            <ShoppingCart class="w-[22px] h-[22px]" />
+            <ShoppingCart class="w-5.5 h-5.5" />
             <span
               v-if="cartStore.totalItems > 0"
-              class="absolute -top-1.5 -right-2 min-w-[17px] h-[17px] px-1 rounded-full bg-[#007b93] text-white text-[10px] font-bold flex items-center justify-center"
+              class="absolute -top-1.5 -right-2 min-w-4.25 h-4.25 px-1 rounded-full bg-teal text-white text-[10px] font-bold flex items-center justify-center"
             >
               {{ cartStore.totalItems }}
             </span>
@@ -183,7 +183,7 @@ const sellerAction = computed(() =>
       <!-- Secondary Navigation Row (Desktop) -->
       <nav
         aria-label="Main navigation"
-        class="hidden lg:flex items-center gap-[30px] px-[56px] py-[10px] border-t border-[#e2e8ea]/60"
+        class="hidden lg:flex items-center gap-7.5 px-14 py-2.5 border-t border-border-subtle/60"
       >
         <RouterLink
           v-for="link in navLinks"
@@ -191,13 +191,13 @@ const sellerAction = computed(() =>
           :to="link.to"
           :class="[
             'text-[13px] font-semibold transition-colors',
-            link.match(route.path) ? 'text-[#007b93]' : 'text-[#68767b] hover:text-[#2e3539]',
+            link.match(route.path) ? 'text-teal' : 'text-text-secondary hover:text-charcoal',
           ]"
         >
           {{ link.label }}
         </RouterLink>
 
-        <p class="flex-1 text-[12px] text-[#007b93]">Fresh finds. Familiar neighbors.</p>
+        <p class="flex-1 text-[12px] text-teal">Fresh finds. Familiar neighbors.</p>
 
         <div class="flex items-center gap-3">
           <RouterLink v-if="auth.isAdmin" to="/admin/dashboard">
@@ -216,49 +216,49 @@ const sellerAction = computed(() =>
     </div>
 
     <!-- Footer -->
-    <footer class="bg-[#edf5f6] px-6 lg:px-[56px] py-[40px] border-t border-[#e2e8ea]">
-      <div class="max-w-[1328px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <footer class="bg-light-teal px-6 lg:px-14 py-10 border-t border-border-subtle">
+      <div class="max-w-332 mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
         <div class="flex flex-col gap-3">
-          <img :src="officialLogo" alt="WiraWarga" class="w-[120px] h-auto object-contain" />
-          <p class="text-[16px] font-semibold text-[#2e3539]">Your neighborhood, connected.</p>
-          <p class="text-[13px] text-[#68767b]">Everyday essentials from people nearby.</p>
+          <img :src="officialLogo" alt="WiraWarga" class="w-30 h-auto object-contain" />
+          <p class="text-[16px] font-semibold text-charcoal">Your neighborhood, connected.</p>
+          <p class="text-[13px] text-text-secondary">Everyday essentials from people nearby.</p>
         </div>
 
         <div class="flex flex-col gap-3">
-          <p class="text-[14px] font-semibold text-[#2e3539]">Discover</p>
-          <RouterLink to="/explore" class="text-[12px] text-[#68767b] hover:text-[#007b93]">
+          <p class="text-[14px] font-semibold text-charcoal">Discover</p>
+          <RouterLink to="/explore" class="text-[12px] text-text-secondary hover:text-teal">
             Explore Products
           </RouterLink>
-          <RouterLink to="/categories" class="text-[12px] text-[#68767b] hover:text-[#007b93]">
+          <RouterLink to="/categories" class="text-[12px] text-text-secondary hover:text-teal">
             Categories
           </RouterLink>
-          <RouterLink to="/explore?sort=highest_rated" class="text-[12px] text-[#68767b] hover:text-[#007b93]">
+          <RouterLink to="/explore?sort=highest_rated" class="text-[12px] text-text-secondary hover:text-teal">
             Top Rated Products
           </RouterLink>
         </div>
 
         <div class="flex flex-col gap-3">
-          <p class="text-[14px] font-semibold text-[#2e3539]">Your account</p>
-          <RouterLink to="/orders" class="text-[12px] text-[#68767b] hover:text-[#007b93]">
+          <p class="text-[14px] font-semibold text-charcoal">Your account</p>
+          <RouterLink to="/orders" class="text-[12px] text-text-secondary hover:text-teal">
             My Orders
           </RouterLink>
-          <RouterLink to="/wishlist" class="text-[12px] text-[#68767b] hover:text-[#007b93]">
+          <RouterLink to="/wishlist" class="text-[12px] text-text-secondary hover:text-teal">
             Wishlist
           </RouterLink>
-          <RouterLink :to="sellerAction.to" class="text-[12px] text-[#68767b] hover:text-[#007b93]">
+          <RouterLink :to="sellerAction.to" class="text-[12px] text-text-secondary hover:text-teal">
             {{ sellerAction.label }}
           </RouterLink>
         </div>
 
         <div class="flex flex-col gap-3">
-          <p class="text-[14px] font-semibold text-[#2e3539]">WiraWarga</p>
-          <RouterLink to="/addresses" class="text-[12px] text-[#68767b] hover:text-[#007b93]">
+          <p class="text-[14px] font-semibold text-charcoal">WiraWarga</p>
+          <RouterLink to="/addresses" class="text-[12px] text-text-secondary hover:text-teal">
             Delivery Addresses
           </RouterLink>
-          <RouterLink to="/notifications" class="text-[12px] text-[#68767b] hover:text-[#007b93]">
+          <RouterLink to="/notifications" class="text-[12px] text-text-secondary hover:text-teal">
             Notifications
           </RouterLink>
-          <p class="text-[12px] text-[#68767b]">© 2026 WiraWarga</p>
+          <p class="text-[12px] text-text-secondary">© 2026 WiraWarga</p>
         </div>
       </div>
     </footer>
@@ -266,13 +266,13 @@ const sellerAction = computed(() =>
     <!-- Consumer Mobile Bottom Navigation (390px / < lg) -->
     <nav
       aria-label="Mobile navigation"
-      class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-[#e2e8ea] z-40 grid grid-cols-5 h-16"
+      class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-border-subtle z-40 grid grid-cols-5 h-16"
     >
       <RouterLink
         to="/"
         :class="[
           'flex flex-col items-center justify-center gap-1 text-[10px] font-medium',
-          route.path === '/' ? 'text-[#007b93]' : 'text-[#68767b]',
+          route.path === '/' ? 'text-teal' : 'text-text-secondary',
         ]"
       >
         <Home class="w-5 h-5" />
@@ -282,7 +282,7 @@ const sellerAction = computed(() =>
         to="/categories"
         :class="[
           'flex flex-col items-center justify-center gap-1 text-[10px] font-medium',
-          route.path.startsWith('/categories') ? 'text-[#007b93]' : 'text-[#68767b]',
+          route.path.startsWith('/categories') ? 'text-teal' : 'text-text-secondary',
         ]"
       >
         <LayoutGrid class="w-5 h-5" />
@@ -292,7 +292,7 @@ const sellerAction = computed(() =>
         to="/wishlist"
         :class="[
           'flex flex-col items-center justify-center gap-1 text-[10px] font-medium',
-          route.path.startsWith('/wishlist') ? 'text-[#007b93]' : 'text-[#68767b]',
+          route.path.startsWith('/wishlist') ? 'text-teal' : 'text-text-secondary',
         ]"
       >
         <Heart class="w-5 h-5" />
@@ -302,7 +302,7 @@ const sellerAction = computed(() =>
         to="/orders"
         :class="[
           'flex flex-col items-center justify-center gap-1 text-[10px] font-medium',
-          route.path.startsWith('/orders') ? 'text-[#007b93]' : 'text-[#68767b]',
+          route.path.startsWith('/orders') ? 'text-teal' : 'text-text-secondary',
         ]"
       >
         <Package class="w-5 h-5" />
@@ -312,7 +312,7 @@ const sellerAction = computed(() =>
         :to="auth.isAuthenticated ? '/profile' : '/sign-in'"
         :class="[
           'flex flex-col items-center justify-center gap-1 text-[10px] font-medium',
-          route.path.startsWith('/profile') || route.path === '/sign-in' ? 'text-[#007b93]' : 'text-[#68767b]',
+          route.path.startsWith('/profile') || route.path === '/sign-in' ? 'text-teal' : 'text-text-secondary',
         ]"
       >
         <User class="w-5 h-5" />

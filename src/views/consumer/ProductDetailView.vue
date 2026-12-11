@@ -127,7 +127,7 @@ onMounted(loadProduct)
 
 <template>
   <ConsumerLayout>
-    <div class="max-w-[1328px] mx-auto px-4 sm:px-6 lg:px-[56px] py-6 lg:py-10">
+    <div class="max-w-332 mx-auto px-4 sm:px-6 lg:px-14 py-6 lg:py-10">
       <LoadingSkeleton v-if="loading" variant="list" :rows="3" />
 
       <EmptyState
@@ -145,14 +145,14 @@ onMounted(loadProduct)
       <div v-else class="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <!-- Images -->
         <div class="lg:col-span-5 flex flex-col gap-3">
-          <div class="aspect-[4/3] w-full bg-white border border-[#e2e8ea] rounded-[16px] overflow-hidden flex items-center justify-center">
+          <div class="aspect-4/3 w-full bg-white border border-border-subtle rounded-2xl overflow-hidden flex items-center justify-center">
             <img
               v-if="activeImageUrl"
               :src="activeImageUrl"
               :alt="product.name"
               class="w-full h-full object-cover"
             />
-            <Package v-else class="w-16 h-16 text-[#98a5a9]" />
+            <Package v-else class="w-16 h-16 text-text-muted" />
           </div>
 
           <div v-if="product.images?.length > 1" class="flex gap-2.5 overflow-x-auto">
@@ -162,7 +162,7 @@ onMounted(loadProduct)
               type="button"
               :class="[
                 'w-16 h-16 rounded-[10px] overflow-hidden border-2 shrink-0 cursor-pointer',
-                selectedImageIndex === idx ? 'border-[#007b93]' : 'border-[#e2e8ea]',
+                selectedImageIndex === idx ? 'border-teal' : 'border-border-subtle',
               ]"
               @click="selectedImageIndex = idx"
             >
@@ -177,15 +177,15 @@ onMounted(loadProduct)
 
         <!-- Product Info & Actions -->
         <div class="lg:col-span-7 flex flex-col gap-5">
-          <div class="bg-white border border-[#e2e8ea] rounded-[16px] p-6 sm:p-8 flex flex-col gap-4">
+          <div class="bg-white border border-border-subtle rounded-2xl p-6 sm:p-8 flex flex-col gap-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-[#edf5f6] text-[#007b93] text-[11px] font-semibold">
+              <span class="px-3 py-1 rounded-full bg-light-teal text-teal text-[11px] font-semibold">
                 {{ getCategoryGroupLabel(product.categories?.category_group) }} · {{ getCategoryLabel(product.categories) }}
               </span>
               <button
                 v-if="auth.isAuthenticated"
                 type="button"
-                class="inline-flex items-center gap-1.5 text-[12px] text-[#68767b] hover:text-[#dc2626] bg-transparent border-0 cursor-pointer"
+                class="inline-flex items-center gap-1.5 text-[12px] text-text-secondary hover:text-danger bg-transparent border-0 cursor-pointer"
                 @click="reportDialogOpen = true"
               >
                 <Flag class="w-3.5 h-3.5" />
@@ -193,49 +193,49 @@ onMounted(loadProduct)
               </button>
             </div>
 
-            <h1 class="text-[26px] sm:text-[32px] font-bold text-[#2e3539] leading-tight">
+            <h1 class="text-[26px] sm:text-[32px] font-bold text-charcoal leading-tight">
               {{ product.name }}
             </h1>
 
             <div class="flex flex-wrap items-center gap-4 text-[13px]">
-              <span v-if="product.rating_count > 0" class="font-semibold text-[#df8200]">
+              <span v-if="product.rating_count > 0" class="font-semibold text-golden-orange">
                 ★ {{ Number(product.average_rating).toFixed(1) }} ({{ product.rating_count }} ratings)
               </span>
-              <span v-else class="text-[#98a5a9]">No ratings yet</span>
-              <span class="text-[#68767b]">• {{ product.completed_units_sold }} sold (all-time)</span>
-              <span v-if="product.weight_gram" class="text-[#68767b]">• {{ product.weight_gram }} g</span>
+              <span v-else class="text-text-muted">No ratings yet</span>
+              <span class="text-text-secondary">• {{ product.completed_units_sold }} sold (all-time)</span>
+              <span v-if="product.weight_gram" class="text-text-secondary">• {{ product.weight_gram }} g</span>
             </div>
 
-            <p class="text-[28px] font-bold text-[#007b93]">{{ formatIDR(product.price) }}</p>
+            <p class="text-[28px] font-bold text-teal">{{ formatIDR(product.price) }}</p>
 
             <p
               :class="[
                 'text-[13px] font-semibold',
-                availableStock > 0 ? 'text-[#16845b]' : 'text-[#dc2626]',
+                availableStock > 0 ? 'text-success' : 'text-danger',
               ]"
             >
               {{ availableStock > 0 ? `${availableStock} units available` : 'Out of Stock' }}
             </p>
 
-            <p v-if="product.description" class="text-[14px] text-[#68767b] leading-[1.6] whitespace-pre-line">
+            <p v-if="product.description" class="text-[14px] text-text-secondary leading-[1.6] whitespace-pre-line">
               {{ product.description }}
             </p>
 
             <!-- Quantity & Cart -->
-            <div class="pt-3 border-t border-[#e2e8ea] flex flex-wrap items-center gap-4">
-              <div class="inline-flex items-center border border-[#e2e8ea] rounded-[10px] bg-[#f8fafa]">
+            <div class="pt-3 border-t border-border-subtle flex flex-wrap items-center gap-4">
+              <div class="inline-flex items-center border border-border-subtle rounded-[10px] bg-bg-app">
                 <button
                   type="button"
-                  class="p-3 text-[#2e3539] bg-transparent border-0 cursor-pointer disabled:opacity-40"
+                  class="p-3 text-charcoal bg-transparent border-0 cursor-pointer disabled:opacity-40"
                   :disabled="quantity <= 1 || availableStock <= 0"
                   @click="quantity = Math.max(1, quantity - 1)"
                 >
                   <Minus class="w-4 h-4" />
                 </button>
-                <span class="px-4 text-[14px] font-semibold text-[#2e3539]">{{ quantity }}</span>
+                <span class="px-4 text-[14px] font-semibold text-charcoal">{{ quantity }}</span>
                 <button
                   type="button"
-                  class="p-3 text-[#2e3539] bg-transparent border-0 cursor-pointer disabled:opacity-40"
+                  class="p-3 text-charcoal bg-transparent border-0 cursor-pointer disabled:opacity-40"
                   :disabled="quantity >= availableStock || availableStock <= 0"
                   @click="quantity = Math.min(availableStock, quantity + 1)"
                 >
@@ -256,7 +256,7 @@ onMounted(loadProduct)
                 <Heart
                   :class="[
                     'w-4 h-4',
-                    cartStore.isWishlisted(product.id) ? 'fill-[#dc2626] text-[#dc2626]' : '',
+                    cartStore.isWishlisted(product.id) ? 'fill-danger text-danger' : '',
                   ]"
                 />
                 {{ cartStore.isWishlisted(product.id) ? 'Wishlisted' : 'Save' }}
@@ -265,23 +265,23 @@ onMounted(loadProduct)
           </div>
 
           <!-- Store Info Card -->
-          <div class="bg-white border border-[#e2e8ea] rounded-[16px] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="bg-white border border-border-subtle rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-start gap-3.5">
-              <div class="w-12 h-12 rounded-[12px] bg-[#edf5f6] text-[#007b93] flex items-center justify-center shrink-0">
+              <div class="w-12 h-12 rounded-xl bg-light-teal text-teal flex items-center justify-center shrink-0">
                 <Store class="w-6 h-6" />
               </div>
               <div>
                 <RouterLink
                   :to="`/stores/${product.seller_stores?.slug}`"
-                  class="text-[16px] font-bold text-[#2e3539] hover:text-[#007b93]"
+                  class="text-[16px] font-bold text-charcoal hover:text-teal"
                 >
                   {{ product.seller_stores?.store_name }}
                 </RouterLink>
-                <p class="text-[12px] text-[#68767b] flex items-center gap-1 mt-0.5">
+                <p class="text-[12px] text-text-secondary flex items-center gap-1 mt-0.5">
                   <MapPin class="w-3.5 h-3.5" />
                   {{ [product.seller_stores?.district, product.seller_stores?.city].filter(Boolean).join(', ') }}
                 </p>
-                <p class="text-[12px] text-[#16845b] flex items-center gap-1 mt-1">
+                <p class="text-[12px] text-success flex items-center gap-1 mt-1">
                   <Truck class="w-3.5 h-3.5" />
                   Free delivery within {{ product.seller_stores?.free_delivery_radius_km ?? 0 }} km • Max {{ product.seller_stores?.max_delivery_radius_km ?? '—' }} km • COD
                 </p>

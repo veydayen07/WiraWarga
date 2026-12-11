@@ -110,23 +110,23 @@ onMounted(async () => {
 
 <template>
   <ConsumerLayout>
-    <div class="max-w-[1328px] mx-auto px-4 sm:px-6 lg:px-[56px] py-6 lg:py-10 flex flex-col gap-6">
+    <div class="max-w-332 mx-auto px-4 sm:px-6 lg:px-14 py-6 lg:py-10 flex flex-col gap-6">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">Explore Products</h1>
-          <p class="text-[14px] text-[#68767b]">
+          <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal">Explore Products</h1>
+          <p class="text-[14px] text-text-secondary">
             Browse active groceries and ready-to-eat meals from neighborhood stores.
           </p>
         </div>
-        <p class="text-[13px] font-medium text-[#68767b]">
+        <p class="text-[13px] font-medium text-text-secondary">
           {{ products.length }} {{ products.length === 1 ? 'product' : 'products' }} found
         </p>
       </div>
 
       <!-- Filter Bar -->
-      <section class="bg-white border border-[#e2e8ea] rounded-[16px] p-4 sm:p-5 flex flex-col gap-4">
-        <div class="flex items-center gap-2 text-[13px] font-semibold text-[#2e3539]">
-          <SlidersHorizontal class="w-4 h-4 text-[#007b93]" />
+      <section class="bg-white border border-border-subtle rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
+        <div class="flex items-center gap-2 text-[13px] font-semibold text-charcoal">
+          <SlidersHorizontal class="w-4 h-4 text-teal" />
           <span>Filters & Sorting</span>
         </div>
 
@@ -135,13 +135,13 @@ onMounted(async () => {
             v-model="search"
             type="search"
             placeholder="Keyword..."
-            class="bg-[#f8fafa] border border-[#e2e8ea] rounded-[9px] px-3 py-2.5 text-[13px] text-[#2e3539] focus:outline-none focus:border-[#007b93]"
+            class="bg-bg-app border border-border-subtle rounded-[9px] px-3 py-2.5 text-[13px] text-charcoal focus:outline-none focus:border-teal"
             @keyup.enter="fetchProducts"
           />
 
           <select
             v-model="categoryGroup"
-            class="bg-[#f8fafa] border border-[#e2e8ea] rounded-[9px] px-3 py-2.5 text-[13px] text-[#2e3539] focus:outline-none focus:border-[#007b93]"
+            class="bg-bg-app border border-border-subtle rounded-[9px] px-3 py-2.5 text-[13px] text-charcoal focus:outline-none focus:border-teal"
             @change="categoryId = ''; fetchProducts()"
           >
             <option value="">All Groups</option>
@@ -151,7 +151,7 @@ onMounted(async () => {
 
           <select
             v-model="categoryId"
-            class="bg-[#f8fafa] border border-[#e2e8ea] rounded-[9px] px-3 py-2.5 text-[13px] text-[#2e3539] focus:outline-none focus:border-[#007b93]"
+            class="bg-bg-app border border-border-subtle rounded-[9px] px-3 py-2.5 text-[13px] text-charcoal focus:outline-none focus:border-teal"
             @change="fetchProducts"
           >
             <option value="">All Categories</option>
@@ -162,7 +162,7 @@ onMounted(async () => {
 
           <select
             v-model="storeId"
-            class="bg-[#f8fafa] border border-[#e2e8ea] rounded-[9px] px-3 py-2.5 text-[13px] text-[#2e3539] focus:outline-none focus:border-[#007b93]"
+            class="bg-bg-app border border-border-subtle rounded-[9px] px-3 py-2.5 text-[13px] text-charcoal focus:outline-none focus:border-teal"
             @change="fetchProducts"
           >
             <option value="">All Stores</option>
@@ -177,20 +177,20 @@ onMounted(async () => {
               type="number"
               min="0"
               placeholder="Min Rp"
-              class="w-full bg-[#f8fafa] border border-[#e2e8ea] rounded-[9px] px-2.5 py-2.5 text-[13px] text-[#2e3539] focus:outline-none focus:border-[#007b93]"
+              class="w-full bg-bg-app border border-border-subtle rounded-[9px] px-2.5 py-2.5 text-[13px] text-charcoal focus:outline-none focus:border-teal"
             />
             <input
               v-model="maxPrice"
               type="number"
               min="0"
               placeholder="Max Rp"
-              class="w-full bg-[#f8fafa] border border-[#e2e8ea] rounded-[9px] px-2.5 py-2.5 text-[13px] text-[#2e3539] focus:outline-none focus:border-[#007b93]"
+              class="w-full bg-bg-app border border-border-subtle rounded-[9px] px-2.5 py-2.5 text-[13px] text-charcoal focus:outline-none focus:border-teal"
             />
           </div>
 
           <select
             v-model="sort"
-            class="bg-[#f8fafa] border border-[#e2e8ea] rounded-[9px] px-3 py-2.5 text-[13px] text-[#2e3539] focus:outline-none focus:border-[#007b93]"
+            class="bg-bg-app border border-border-subtle rounded-[9px] px-3 py-2.5 text-[13px] text-charcoal focus:outline-none focus:border-teal"
             @change="fetchProducts"
           >
             <option value="highest_rated">Highest Rated (All-Time)</option>

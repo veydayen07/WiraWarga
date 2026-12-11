@@ -63,11 +63,11 @@ async function handleSignOut() {
 
 <template>
   <ConsumerLayout>
-    <div class="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10 flex flex-col gap-6">
+    <div class="max-w-240 mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10 flex flex-col gap-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">My Profile</h1>
-          <p class="text-[14px] text-[#68767b]">Manage your WiraWarga account details and roles.</p>
+          <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal">My Profile</h1>
+          <p class="text-[14px] text-text-secondary">Manage your WiraWarga account details and roles.</p>
         </div>
         <BaseButton variant="outline" size="sm" @click="handleSignOut">
           <LogOut class="w-4 h-4" />
@@ -79,29 +79,29 @@ async function handleSignOut() {
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <RouterLink
           to="/addresses"
-          class="bg-white border border-[#e2e8ea] rounded-[14px] p-5 flex items-center gap-3.5 hover:border-[#007b93]"
+          class="bg-white border border-border-subtle rounded-[14px] p-5 flex items-center gap-3.5 hover:border-teal"
         >
-          <div class="w-10 h-10 rounded-[10px] bg-[#edf5f6] text-[#007b93] flex items-center justify-center">
+          <div class="w-10 h-10 rounded-[10px] bg-light-teal text-teal flex items-center justify-center">
             <MapPin class="w-5 h-5" />
           </div>
           <div>
-            <p class="text-[14px] font-bold text-[#2e3539]">My Addresses</p>
-            <p class="text-[12px] text-[#68767b]">Delivery locations & GPS</p>
+            <p class="text-[14px] font-bold text-charcoal">My Addresses</p>
+            <p class="text-[12px] text-text-secondary">Delivery locations & GPS</p>
           </div>
         </RouterLink>
 
         <RouterLink
           :to="auth.isSeller ? '/seller/dashboard' : '/seller/register'"
-          class="bg-white border border-[#e2e8ea] rounded-[14px] p-5 flex items-center gap-3.5 hover:border-[#007b93]"
+          class="bg-white border border-border-subtle rounded-[14px] p-5 flex items-center gap-3.5 hover:border-teal"
         >
-          <div class="w-10 h-10 rounded-[10px] bg-[#edf5f6] text-[#007b93] flex items-center justify-center">
+          <div class="w-10 h-10 rounded-[10px] bg-light-teal text-teal flex items-center justify-center">
             <Store class="w-5 h-5" />
           </div>
           <div>
-            <p class="text-[14px] font-bold text-[#2e3539]">
+            <p class="text-[14px] font-bold text-charcoal">
               {{ auth.isSeller ? 'Seller Dashboard' : 'Start Selling' }}
             </p>
-            <p class="text-[12px] text-[#68767b]">
+            <p class="text-[12px] text-text-secondary">
               {{ auth.isSeller ? auth.store?.store_name : 'Open your local store' }}
             </p>
           </div>
@@ -109,34 +109,34 @@ async function handleSignOut() {
 
         <RouterLink
           to="/settings"
-          class="bg-white border border-[#e2e8ea] rounded-[14px] p-5 flex items-center gap-3.5 hover:border-[#007b93]"
+          class="bg-white border border-border-subtle rounded-[14px] p-5 flex items-center gap-3.5 hover:border-teal"
         >
-          <div class="w-10 h-10 rounded-[10px] bg-[#edf5f6] text-[#007b93] flex items-center justify-center">
+          <div class="w-10 h-10 rounded-[10px] bg-light-teal text-teal flex items-center justify-center">
             <Shield class="w-5 h-5" />
           </div>
           <div>
-            <p class="text-[14px] font-bold text-[#2e3539]">Account Settings</p>
-            <p class="text-[12px] text-[#68767b]">Change password & security</p>
+            <p class="text-[14px] font-bold text-charcoal">Account Settings</p>
+            <p class="text-[12px] text-text-secondary">Change password & security</p>
           </div>
         </RouterLink>
       </div>
 
       <!-- Profile Form -->
       <form
-        class="bg-white border border-[#e2e8ea] rounded-[16px] p-6 sm:p-8 flex flex-col gap-5"
+        class="bg-white border border-border-subtle rounded-2xl p-6 sm:p-8 flex flex-col gap-5"
         @submit.prevent="handleSaveProfile"
       >
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#e2e8ea]">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border-subtle">
           <div>
-            <h2 class="text-[18px] font-bold text-[#2e3539]">Account Information</h2>
-            <p class="text-[12px] text-[#68767b]">{{ auth.userEmail }}</p>
+            <h2 class="text-[18px] font-bold text-charcoal">Account Information</h2>
+            <p class="text-[12px] text-text-secondary">{{ auth.userEmail }}</p>
           </div>
           <div class="flex items-center gap-2">
             <StatusBadge :status="auth.profile?.status || 'active'" />
             <span
               v-for="role in auth.roles"
               :key="role"
-              class="px-2.5 py-1 rounded-full bg-[#edf5f6] text-[#007b93] text-[11px] font-semibold capitalize"
+              class="px-2.5 py-1 rounded-full bg-light-teal text-teal text-[11px] font-semibold capitalize"
             >
               {{ role }}
             </span>
@@ -145,24 +145,24 @@ async function handleSignOut() {
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="flex flex-col gap-1.5">
-            <label for="profile-name" class="text-[13px] font-semibold text-[#2e3539]">Full name</label>
+            <label for="profile-name" class="text-[13px] font-semibold text-charcoal">Full name</label>
             <input
               id="profile-name"
               v-model="fullName"
               type="text"
               required
-              class="w-full bg-white border border-[#e2e8ea] rounded-[10px] p-3 text-[14px] text-[#2e3539] focus:outline-none focus:border-[#007b93]"
+              class="w-full bg-white border border-border-subtle rounded-[10px] p-3 text-[14px] text-charcoal focus:outline-none focus:border-teal"
             />
           </div>
 
           <div class="flex flex-col gap-1.5">
-            <label for="profile-phone" class="text-[13px] font-semibold text-[#2e3539]">Phone / WhatsApp</label>
+            <label for="profile-phone" class="text-[13px] font-semibold text-charcoal">Phone / WhatsApp</label>
             <input
               id="profile-phone"
               v-model="phone"
               type="tel"
               placeholder="+6281234567890"
-              class="w-full bg-white border border-[#e2e8ea] rounded-[10px] p-3 text-[14px] text-[#2e3539] focus:outline-none focus:border-[#007b93]"
+              class="w-full bg-white border border-border-subtle rounded-[10px] p-3 text-[14px] text-charcoal focus:outline-none focus:border-teal"
             />
           </div>
         </div>

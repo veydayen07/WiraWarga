@@ -89,20 +89,20 @@ onMounted(async () => {
     <div class="flex flex-col gap-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">Sales Report</h1>
-          <p class="text-[14px] text-[#68767b]">
+          <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal">Sales Report</h1>
+          <p class="text-[14px] text-text-secondary">
             Realized revenue reflects Completed orders with Paid COD only.
           </p>
         </div>
 
-        <div class="inline-flex bg-white border border-[#e2e8ea] rounded-[10px] p-1">
+        <div class="inline-flex bg-white border border-border-subtle rounded-[10px] p-1">
           <button
             v-for="p in ['daily', 'weekly', 'monthly']"
             :key="p"
             type="button"
             :class="[
-              'px-3 py-1.5 rounded-[8px] text-[12px] font-semibold capitalize border-0 cursor-pointer',
-              period === p ? 'bg-[#edf5f6] text-[#007b93]' : 'bg-transparent text-[#68767b]',
+              'px-3 py-1.5 rounded-lg text-[12px] font-semibold capitalize border-0 cursor-pointer',
+              period === p ? 'bg-light-teal text-teal' : 'bg-transparent text-text-secondary',
             ]"
             @click="period = p"
           >
@@ -115,28 +115,28 @@ onMounted(async () => {
 
       <template v-else>
         <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-white border border-[#e2e8ea] rounded-[14px] p-5">
-            <p class="text-[12px] text-[#68767b]">Realized Revenue</p>
-            <p class="text-[24px] font-bold text-[#007b93] mt-1">{{ formatIDR(realizedRevenue) }}</p>
-            <p class="text-[11px] text-[#68767b] mt-1">Completed + Paid COD</p>
+          <div class="bg-white border border-border-subtle rounded-[14px] p-5">
+            <p class="text-[12px] text-text-secondary">Realized Revenue</p>
+            <p class="text-[24px] font-bold text-teal mt-1">{{ formatIDR(realizedRevenue) }}</p>
+            <p class="text-[11px] text-text-secondary mt-1">Completed + Paid COD</p>
           </div>
-          <div class="bg-white border border-[#e2e8ea] rounded-[14px] p-5">
-            <p class="text-[12px] text-[#68767b]">Total Order Value (Active Pipeline)</p>
-            <p class="text-[24px] font-bold text-[#2e3539] mt-1">{{ formatIDR(grossOrderValue) }}</p>
-            <p class="text-[11px] text-[#68767b] mt-1">Excludes cancelled/rejected</p>
+          <div class="bg-white border border-border-subtle rounded-[14px] p-5">
+            <p class="text-[12px] text-text-secondary">Total Order Value (Active Pipeline)</p>
+            <p class="text-[24px] font-bold text-charcoal mt-1">{{ formatIDR(grossOrderValue) }}</p>
+            <p class="text-[11px] text-text-secondary mt-1">Excludes cancelled/rejected</p>
           </div>
-          <div class="bg-white border border-[#e2e8ea] rounded-[14px] p-5">
-            <p class="text-[12px] text-[#68767b]">Realized Product Sales</p>
-            <p class="text-[24px] font-bold text-[#2e3539] mt-1">{{ formatIDR(productRevenue) }}</p>
+          <div class="bg-white border border-border-subtle rounded-[14px] p-5">
+            <p class="text-[12px] text-text-secondary">Realized Product Sales</p>
+            <p class="text-[24px] font-bold text-charcoal mt-1">{{ formatIDR(productRevenue) }}</p>
           </div>
-          <div class="bg-white border border-[#e2e8ea] rounded-[14px] p-5">
-            <p class="text-[12px] text-[#68767b]">Delivery Fees Collected</p>
-            <p class="text-[24px] font-bold text-[#2e3539] mt-1">{{ formatIDR(deliveryCollected) }}</p>
+          <div class="bg-white border border-border-subtle rounded-[14px] p-5">
+            <p class="text-[12px] text-text-secondary">Delivery Fees Collected</p>
+            <p class="text-[24px] font-bold text-charcoal mt-1">{{ formatIDR(deliveryCollected) }}</p>
           </div>
         </section>
 
-        <section class="bg-white border border-[#e2e8ea] rounded-[16px] p-6 flex flex-col gap-3">
-          <h2 class="text-[18px] font-bold text-[#2e3539] capitalize">{{ period }} Realized Revenue Trend</h2>
+        <section class="bg-white border border-border-subtle rounded-2xl p-6 flex flex-col gap-3">
+          <h2 class="text-[18px] font-bold text-charcoal capitalize">{{ period }} Realized Revenue Trend</h2>
           <TrendLineChart
             :labels="chartSeries.labels"
             :values="chartSeries.values"
@@ -145,27 +145,27 @@ onMounted(async () => {
           />
         </section>
 
-        <section class="bg-white border border-[#e2e8ea] rounded-[16px] p-6 flex flex-col gap-4">
-          <h2 class="text-[18px] font-bold text-[#2e3539]">Product Sales Breakdown</h2>
+        <section class="bg-white border border-border-subtle rounded-2xl p-6 flex flex-col gap-4">
+          <h2 class="text-[18px] font-bold text-charcoal">Product Sales Breakdown</h2>
           <div v-if="productBreakdown.length" class="overflow-x-auto">
             <table class="w-full text-left text-[13px] border-collapse">
               <thead>
-                <tr class="bg-[#edf5f6] text-[#68767b] text-[12px]">
-                  <th class="p-3 rounded-l-[8px]">Product</th>
+                <tr class="bg-light-teal text-text-secondary text-[12px]">
+                  <th class="p-3 rounded-l-lg">Product</th>
                   <th class="p-3">Completed Units Sold</th>
-                  <th class="p-3 rounded-r-[8px]">Subtotal Revenue</th>
+                  <th class="p-3 rounded-r-lg">Subtotal Revenue</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-[#e2e8ea]">
+              <tbody class="divide-y divide-border-subtle">
                 <tr v-for="row in productBreakdown" :key="row.name">
-                  <td class="p-3 font-semibold text-[#2e3539]">{{ row.name }}</td>
+                  <td class="p-3 font-semibold text-charcoal">{{ row.name }}</td>
                   <td class="p-3">{{ row.units }}</td>
-                  <td class="p-3 font-bold text-[#007b93]">{{ formatIDR(row.revenue) }}</td>
+                  <td class="p-3 font-bold text-teal">{{ formatIDR(row.revenue) }}</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p v-else class="text-[13px] text-[#68767b]">No completed & paid sales yet.</p>
+          <p v-else class="text-[13px] text-text-secondary">No completed & paid sales yet.</p>
         </section>
       </template>
     </div>

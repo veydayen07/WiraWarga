@@ -50,8 +50,8 @@ onMounted(async () => {
   <AdminLayout>
     <div class="flex flex-col gap-6">
       <div>
-        <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">Delivery Monitoring</h1>
-        <p class="text-[14px] text-[#68767b]">
+        <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal">Delivery Monitoring</h1>
+        <p class="text-[14px] text-text-secondary">
           Inspect Seller-managed deliveries, GPS verification offsets, and private proof photos.
         </p>
       </div>
@@ -62,24 +62,24 @@ onMounted(async () => {
         <article
           v-for="d in deliveries"
           :key="d.id"
-          class="bg-white border border-[#e2e8ea] rounded-[14px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          class="bg-white border border-border-subtle rounded-[14px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <p class="text-[15px] font-bold text-[#2e3539]">{{ d.orders?.order_number }}</p>
+              <p class="text-[15px] font-bold text-charcoal">{{ d.orders?.order_number }}</p>
               <StatusBadge :status="d.delivery_status" />
               <StatusBadge :status="d.orders?.payments?.[0]?.payment_status || d.orders?.payments?.payment_status || 'unpaid'" />
             </div>
-            <p class="text-[13px] text-[#2e3539] mt-1">
+            <p class="text-[13px] text-charcoal mt-1">
               Store: <strong>{{ d.orders?.seller_stores?.store_name }}</strong> → {{ d.orders?.recipient_name }}
             </p>
-            <p class="text-[12px] text-[#68767b]">
+            <p class="text-[12px] text-text-secondary">
               Distance: {{ d.orders?.delivery_distance_km ?? '—' }} km · Fee: {{ formatIDR(d.orders?.delivery_fee) }}
               <span v-if="d.proof_distance_m !== null && d.proof_distance_m !== undefined">
                 · Proof GPS Offset: {{ d.proof_distance_m }} m
               </span>
             </p>
-            <p v-if="d.courier_name" class="text-[11px] text-[#68767b]">
+            <p v-if="d.courier_name" class="text-[11px] text-text-secondary">
               Courier: {{ d.courier_name }} ({{ d.courier_phone || '—' }})
             </p>
           </div>
@@ -95,7 +95,7 @@ onMounted(async () => {
               <Camera class="w-4 h-4" />
               View Proof
             </BaseButton>
-            <span v-else class="text-[12px] text-[#98a5a9]">No proof uploaded yet</span>
+            <span v-else class="text-[12px] text-text-muted">No proof uploaded yet</span>
           </div>
         </article>
       </div>
@@ -110,20 +110,20 @@ onMounted(async () => {
       <Teleport to="body">
         <div
           v-if="previewProof"
-          class="fixed inset-0 z-50 bg-[#2e3539]/40 flex items-center justify-center p-4"
+          class="fixed inset-0 z-50 bg-charcoal/40 flex items-center justify-center p-4"
           @click.self="previewProof = null"
         >
-          <div class="w-full max-w-[480px] bg-white border border-[#e2e8ea] rounded-[16px] p-6 flex flex-col gap-4">
+          <div class="w-full max-w-120 bg-white border border-border-subtle rounded-2xl p-6 flex flex-col gap-4">
             <div class="flex items-center justify-between">
-              <h3 class="text-[18px] font-bold text-[#2e3539]">Proof: {{ previewProof.orderNumber }}</h3>
+              <h3 class="text-[18px] font-bold text-charcoal">Proof: {{ previewProof.orderNumber }}</h3>
               <BaseButton variant="outline" size="sm" @click="previewProof = null">Close</BaseButton>
             </div>
             <img
               :src="previewProof.url"
               alt="Delivery proof"
-              class="w-full max-h-[320px] object-contain rounded-[12px] border border-[#e2e8ea] bg-[#f8fafa]"
+              class="w-full max-h-80 object-contain rounded-xl border border-border-subtle bg-bg-app"
             />
-            <div class="text-[12px] text-[#68767b] flex flex-col gap-1">
+            <div class="text-[12px] text-text-secondary flex flex-col gap-1">
               <p>GPS Coordinates: {{ previewProof.delivery.proof_latitude }}, {{ previewProof.delivery.proof_longitude }}</p>
               <p>Offset from Destination: {{ previewProof.delivery.proof_distance_m }} m</p>
               <p>Confirmed At: {{ formatDate(previewProof.delivery.seller_confirmed_at, true) }}</p>

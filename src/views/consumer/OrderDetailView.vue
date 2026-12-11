@@ -113,7 +113,7 @@ onMounted(loadOrder)
 
 <template>
   <ConsumerLayout>
-    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-[56px] py-6 lg:py-10 flex flex-col gap-6">
+    <div class="max-w-290 mx-auto px-4 sm:px-6 lg:px-14 py-6 lg:py-10 flex flex-col gap-6">
       <LoadingSkeleton v-if="loading" variant="list" :rows="4" />
 
       <EmptyState
@@ -132,15 +132,15 @@ onMounted(loadOrder)
         <!-- Header -->
         <div class="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <RouterLink to="/orders" class="text-[12px] font-semibold text-[#007b93] hover:underline">
+            <RouterLink to="/orders" class="text-[12px] font-semibold text-teal hover:underline">
               ← Back to My Orders
             </RouterLink>
-            <h1 class="text-[26px] sm:text-[30px] font-bold text-[#2e3539] mt-1">
+            <h1 class="text-[26px] sm:text-[30px] font-bold text-charcoal mt-1">
               Order {{ order.order_number }}
             </h1>
-            <p class="text-[13px] text-[#68767b]">
+            <p class="text-[13px] text-text-secondary">
               Placed {{ formatDate(order.placed_at, true) }} · Store:
-              <RouterLink :to="`/stores/${order.seller_stores?.slug}`" class="font-semibold text-[#007b93]">
+              <RouterLink :to="`/stores/${order.seller_stores?.slug}`" class="font-semibold text-teal">
                 {{ order.seller_stores?.store_name }}
               </RouterLink>
             </p>
@@ -171,7 +171,7 @@ onMounted(loadOrder)
           v-if="order.order_status === 'pending' && order.pending_expires_at"
           :class="[
             'rounded-[14px] p-4 border flex flex-wrap items-center justify-between gap-3',
-            isUrgent ? 'bg-[#fef2f2] border-[#fecaca] text-[#dc2626]' : 'bg-[#fff4df] border-[#df8200]/30 text-[#a85d00]',
+            isUrgent ? 'bg-[#fef2f2] border-[#fecaca] text-danger' : 'bg-warm-gold border-golden-orange/30 text-warning',
           ]"
         >
           <div class="flex items-center gap-2.5">
@@ -193,9 +193,9 @@ onMounted(loadOrder)
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <!-- Items + Ratings + Delivery Proof -->
           <div class="lg:col-span-7 flex flex-col gap-6">
-            <section class="bg-white border border-[#e2e8ea] rounded-[16px] p-6 flex flex-col gap-4">
-              <h2 class="text-[18px] font-bold text-[#2e3539]">Ordered Items</h2>
-              <div class="divide-y divide-[#e2e8ea]">
+            <section class="bg-white border border-border-subtle rounded-2xl p-6 flex flex-col gap-4">
+              <h2 class="text-[18px] font-bold text-charcoal">Ordered Items</h2>
+              <div class="divide-y divide-border-subtle">
                 <div
                   v-for="item in order.order_items"
                   :key="item.id"
@@ -203,24 +203,24 @@ onMounted(loadOrder)
                 >
                   <div class="flex items-center justify-between gap-4">
                     <div>
-                      <p class="text-[14px] font-semibold text-[#2e3539]">{{ item.product_name }}</p>
-                      <p class="text-[12px] text-[#68767b]">
+                      <p class="text-[14px] font-semibold text-charcoal">{{ item.product_name }}</p>
+                      <p class="text-[12px] text-text-secondary">
                         {{ item.quantity }} × {{ formatIDR(item.product_price) }}
                       </p>
                     </div>
-                    <p class="text-[15px] font-bold text-[#2e3539]">{{ formatIDR(item.subtotal) }}</p>
+                    <p class="text-[15px] font-bold text-charcoal">{{ formatIDR(item.subtotal) }}</p>
                   </div>
 
                   <!-- Star-only Rating (only when order is Completed) -->
                   <div
                     v-if="order.order_status === 'completed'"
-                    class="bg-[#f8fafa] border border-[#e2e8ea] rounded-[12px] p-3.5 flex flex-wrap items-center justify-between gap-3"
+                    class="bg-bg-app border border-border-subtle rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3"
                   >
                     <div>
-                      <p class="text-[12px] font-semibold text-[#2e3539]">
+                      <p class="text-[12px] font-semibold text-charcoal">
                         {{ item.review ? 'Your Star Rating (editable anytime)' : 'Rate this product (star-only)' }}
                       </p>
-                      <p v-if="item.review" class="text-[11px] text-[#68767b]">
+                      <p v-if="item.review" class="text-[11px] text-text-secondary">
                         Created {{ formatDate(item.review.created_at, true) }} · Updated {{ formatDate(item.review.updated_at, true) }}
                       </p>
                     </div>
@@ -249,63 +249,63 @@ onMounted(loadOrder)
             <!-- Delivery Proof Section -->
             <section
               v-if="order.delivery?.proof_photo_path || order.order_status === 'completed'"
-              class="bg-white border border-[#e2e8ea] rounded-[16px] p-6 flex flex-col gap-4"
+              class="bg-white border border-border-subtle rounded-2xl p-6 flex flex-col gap-4"
             >
               <div class="flex items-center gap-2">
-                <Camera class="w-5 h-5 text-[#16845b]" />
-                <h2 class="text-[18px] font-bold text-[#2e3539]">Seller Delivery Proof</h2>
+                <Camera class="w-5 h-5 text-success" />
+                <h2 class="text-[18px] font-bold text-charcoal">Seller Delivery Proof</h2>
               </div>
 
-              <div v-if="proofSignedUrl" class="rounded-[12px] overflow-hidden border border-[#e2e8ea] max-h-[320px] bg-[#f8fafa]">
-                <img :src="proofSignedUrl" alt="Delivery proof" class="w-full h-full object-contain max-h-[320px]" />
+              <div v-if="proofSignedUrl" class="rounded-xl overflow-hidden border border-border-subtle max-h-80 bg-bg-app">
+                <img :src="proofSignedUrl" alt="Delivery proof" class="w-full h-full object-contain max-h-80" />
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px] bg-[#e8f6f0]/60 rounded-[12px] p-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px] bg-[#e8f6f0]/60 rounded-xl p-4">
                 <div>
-                  <p class="text-[#68767b]">GPS Verification Distance</p>
-                  <p class="font-semibold text-[#2e3539]">
+                  <p class="text-text-secondary">GPS Verification Distance</p>
+                  <p class="font-semibold text-charcoal">
                     {{ order.delivery?.proof_distance_m !== null ? `${order.delivery.proof_distance_m} m from destination` : 'Verified' }}
                   </p>
                 </div>
                 <div>
-                  <p class="text-[#68767b]">Confirmed By Seller</p>
-                  <p class="font-semibold text-[#2e3539]">
+                  <p class="text-text-secondary">Confirmed By Seller</p>
+                  <p class="font-semibold text-charcoal">
                     {{ formatDate(order.delivery?.seller_confirmed_at, true) }}
                   </p>
                 </div>
                 <div>
-                  <p class="text-[#68767b]">COD Payment Status</p>
-                  <p class="font-semibold text-[#16845b]">
+                  <p class="text-text-secondary">COD Payment Status</p>
+                  <p class="font-semibold text-success">
                     {{ (order.payment?.payment_status || '').toUpperCase() }}
                   </p>
                 </div>
                 <div>
-                  <p class="text-[#68767b]">Completion State</p>
-                  <p class="font-semibold text-[#16845b]">Completed</p>
+                  <p class="text-text-secondary">Completion State</p>
+                  <p class="font-semibold text-success">Completed</p>
                 </div>
               </div>
             </section>
 
             <!-- Status Timeline -->
-            <section class="bg-white border border-[#e2e8ea] rounded-[16px] p-6 flex flex-col gap-4">
-              <h2 class="text-[18px] font-bold text-[#2e3539]">Order Timeline</h2>
+            <section class="bg-white border border-border-subtle rounded-2xl p-6 flex flex-col gap-4">
+              <h2 class="text-[18px] font-bold text-charcoal">Order Timeline</h2>
               <div class="flex flex-col gap-3">
                 <div
                   v-for="entry in order.order_status_histories"
                   :key="entry.id"
                   class="flex items-start gap-3 text-[13px]"
                 >
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#007b93] mt-1.5 shrink-0" />
+                  <span class="w-2.5 h-2.5 rounded-full bg-teal mt-1.5 shrink-0" />
                   <div class="flex-1">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                      <span class="font-semibold text-[#2e3539] capitalize">
+                      <span class="font-semibold text-charcoal capitalize">
                         {{ entry.new_status.replace('_', ' ') }}
                       </span>
-                      <span class="text-[11px] text-[#68767b]">
+                      <span class="text-[11px] text-text-secondary">
                         {{ formatDate(entry.created_at, true) }}
                       </span>
                     </div>
-                    <p v-if="entry.note" class="text-[12px] text-[#68767b]">{{ entry.note }}</p>
+                    <p v-if="entry.note" class="text-[12px] text-text-secondary">{{ entry.note }}</p>
                   </div>
                 </div>
               </div>
@@ -314,57 +314,57 @@ onMounted(loadOrder)
 
           <!-- Right column: Address & Fee Snapshot -->
           <div class="lg:col-span-5 flex flex-col gap-6">
-            <section class="bg-white border border-[#e2e8ea] rounded-[16px] p-6 flex flex-col gap-3">
+            <section class="bg-white border border-border-subtle rounded-2xl p-6 flex flex-col gap-3">
               <div class="flex items-center gap-2">
-                <MapPin class="w-5 h-5 text-[#007b93]" />
-                <h2 class="text-[18px] font-bold text-[#2e3539]">Delivery Address Snapshot</h2>
+                <MapPin class="w-5 h-5 text-teal" />
+                <h2 class="text-[18px] font-bold text-charcoal">Delivery Address Snapshot</h2>
               </div>
-              <p class="text-[14px] font-semibold text-[#2e3539]">
+              <p class="text-[14px] font-semibold text-charcoal">
                 {{ order.recipient_name }} · {{ order.recipient_phone }}
               </p>
-              <p class="text-[13px] text-[#68767b] leading-[1.5]">
+              <p class="text-[13px] text-text-secondary leading-normal">
                 {{ order.address_detail }}, {{ order.district }}, {{ order.city }}, {{ order.province }} {{ order.postal_code }}
               </p>
-              <p v-if="order.notes" class="text-[12px] text-[#68767b] bg-[#f8fafa] p-3 rounded-[10px]">
+              <p v-if="order.notes" class="text-[12px] text-text-secondary bg-bg-app p-3 rounded-[10px]">
                 Note: {{ order.notes }}
               </p>
             </section>
 
-            <section class="bg-white border border-[#e2e8ea] rounded-[16px] p-6 flex flex-col gap-3">
+            <section class="bg-white border border-border-subtle rounded-2xl p-6 flex flex-col gap-3">
               <div class="flex items-center gap-2">
-                <ShieldCheck class="w-5 h-5 text-[#007b93]" />
-                <h2 class="text-[18px] font-bold text-[#2e3539]">Fee Snapshot (COD)</h2>
+                <ShieldCheck class="w-5 h-5 text-teal" />
+                <h2 class="text-[18px] font-bold text-charcoal">Fee Snapshot (COD)</h2>
               </div>
               <div class="flex flex-col gap-2 text-[13px]">
                 <div class="flex justify-between">
-                  <span class="text-[#68767b]">Measured Distance</span>
+                  <span class="text-text-secondary">Measured Distance</span>
                   <span class="font-semibold">{{ order.delivery_distance_km ?? '—' }} km</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-[#68767b]">Free Radius Snapshot</span>
+                  <span class="text-text-secondary">Free Radius Snapshot</span>
                   <span class="font-semibold">{{ order.free_delivery_radius_snapshot_km ?? 0 }} km</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-[#68767b]">Max Radius Snapshot</span>
+                  <span class="text-text-secondary">Max Radius Snapshot</span>
                   <span class="font-semibold">{{ order.max_delivery_radius_snapshot_km ?? '—' }} km</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-[#68767b]">Admin Rate Snapshot</span>
+                  <span class="text-text-secondary">Admin Rate Snapshot</span>
                   <span class="font-semibold">{{ formatIDR(order.delivery_fee_rate_snapshot) }}/km</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-[#68767b]">Billable Extra km</span>
+                  <span class="text-text-secondary">Billable Extra km</span>
                   <span class="font-semibold">{{ order.billable_extra_km }} km</span>
                 </div>
-                <div class="border-t border-[#e2e8ea] pt-2 flex justify-between">
-                  <span class="text-[#68767b]">Subtotal</span>
+                <div class="border-t border-border-subtle pt-2 flex justify-between">
+                  <span class="text-text-secondary">Subtotal</span>
                   <span class="font-semibold">{{ formatIDR(order.subtotal) }}</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-[#68767b]">Delivery Fee</span>
+                  <span class="text-text-secondary">Delivery Fee</span>
                   <span class="font-semibold">{{ formatIDR(order.delivery_fee) }}</span>
                 </div>
-                <div class="border-t border-[#e2e8ea] pt-2 flex justify-between text-[17px] font-bold text-[#007b93]">
+                <div class="border-t border-border-subtle pt-2 flex justify-between text-[17px] font-bold text-teal">
                   <span>Total COD</span>
                   <span>{{ formatIDR(order.total_amount) }}</span>
                 </div>

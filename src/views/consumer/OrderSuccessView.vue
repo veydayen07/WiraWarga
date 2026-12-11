@@ -28,37 +28,37 @@ onMounted(async () => {
 
 <template>
   <ConsumerLayout>
-    <div class="max-w-[720px] mx-auto px-4 py-10">
+    <div class="max-w-180 mx-auto px-4 py-10">
       <LoadingSkeleton v-if="loading" variant="list" :rows="2" />
 
       <section
         v-else-if="order"
-        class="bg-white border border-[#e2e8ea] rounded-[20px] p-8 flex flex-col items-center text-center gap-4"
+        class="bg-white border border-border-subtle rounded-[20px] p-8 flex flex-col items-center text-center gap-4"
       >
-        <div class="w-14 h-14 rounded-full bg-[#e8f6f0] text-[#16845b] flex items-center justify-center">
+        <div class="w-14 h-14 rounded-full bg-[#e8f6f0] text-success flex items-center justify-center">
           <CheckCircle2 class="w-8 h-8" />
         </div>
 
-        <h1 class="text-[28px] font-bold text-[#2e3539]">Order Placed Successfully!</h1>
-        <p class="text-[14px] text-[#68767b] max-w-[460px]">
-          Your Cash on Delivery order <strong class="text-[#2e3539]">{{ order.order_number }}</strong> from
-          <strong class="text-[#2e3539]">{{ order.seller_stores?.store_name }}</strong> has been submitted and stock is reserved.
+        <h1 class="text-[28px] font-bold text-charcoal">Order Placed Successfully!</h1>
+        <p class="text-[14px] text-text-secondary max-w-115">
+          Your Cash on Delivery order <strong class="text-charcoal">{{ order.order_number }}</strong> from
+          <strong class="text-charcoal">{{ order.seller_stores?.store_name }}</strong> has been submitted and stock is reserved.
         </p>
 
-        <div class="w-full bg-[#edf5f6] rounded-[14px] p-5 flex flex-col gap-2 text-[14px] text-left mt-2">
+        <div class="w-full bg-light-teal rounded-[14px] p-5 flex flex-col gap-2 text-[14px] text-left mt-2">
           <div class="flex justify-between">
-            <span class="text-[#68767b]">Total COD Payment</span>
-            <span class="font-bold text-[#007b93]">{{ formatIDR(order.total_amount) }}</span>
+            <span class="text-text-secondary">Total COD Payment</span>
+            <span class="font-bold text-teal">{{ formatIDR(order.total_amount) }}</span>
           </div>
           <div class="flex justify-between">
-            <span class="text-[#68767b]">Status</span>
-            <span class="font-semibold text-[#a85d00]">Pending Seller Confirmation</span>
+            <span class="text-text-secondary">Status</span>
+            <span class="font-semibold text-warning">Pending Seller Confirmation</span>
           </div>
           <div v-if="order.pending_expires_at" class="flex justify-between items-center">
-            <span class="text-[#68767b] inline-flex items-center gap-1">
+            <span class="text-text-secondary inline-flex items-center gap-1">
               <Clock class="w-4 h-4" /> Confirmation Deadline
             </span>
-            <span class="font-bold text-[#2e3539]">
+            <span class="font-bold text-charcoal">
               {{ isExpired ? 'Expired' : formatted }}
             </span>
           </div>

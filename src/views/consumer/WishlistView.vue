@@ -63,10 +63,10 @@ onMounted(loadWishlist)
 
 <template>
   <ConsumerLayout>
-    <div class="max-w-[1328px] mx-auto px-4 sm:px-6 lg:px-[56px] py-6 lg:py-10 flex flex-col gap-6">
+    <div class="max-w-332 mx-auto px-4 sm:px-6 lg:px-14 py-6 lg:py-10 flex flex-col gap-6">
       <div>
-        <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">My Wishlist</h1>
-        <p class="text-[14px] text-[#68767b]">Saved products from your neighborhood stores.</p>
+        <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal">My Wishlist</h1>
+        <p class="text-[14px] text-text-secondary">Saved products from your neighborhood stores.</p>
       </div>
 
       <LoadingSkeleton v-if="loading" :rows="4" />
@@ -75,10 +75,10 @@ onMounted(loadWishlist)
         <div
           v-for="item in items"
           :key="item.id"
-          class="bg-white border border-[#e2e8ea] rounded-[14px] overflow-hidden flex flex-col justify-between"
+          class="bg-white border border-border-subtle rounded-[14px] overflow-hidden flex flex-col justify-between"
         >
           <RouterLink :to="`/products/${item.slug}`" class="block">
-            <div class="h-[166px] bg-[#edf5f6] overflow-hidden flex items-center justify-center">
+            <div class="h-41.5 bg-light-teal overflow-hidden flex items-center justify-center">
               <img
                 v-if="item.primaryImageUrl"
                 :src="item.primaryImageUrl"
@@ -87,9 +87,9 @@ onMounted(loadWishlist)
               />
             </div>
             <div class="p-4 flex flex-col gap-1.5">
-              <h3 class="text-[14px] font-semibold text-[#2e3539]">{{ item.name }}</h3>
-              <p class="text-[11px] text-[#68767b]">{{ item.seller_stores?.store_name }}</p>
-              <p class="text-[18px] font-bold text-[#007b93]">{{ formatIDR(item.price) }}</p>
+              <h3 class="text-[14px] font-semibold text-charcoal">{{ item.name }}</h3>
+              <p class="text-[11px] text-text-secondary">{{ item.seller_stores?.store_name }}</p>
+              <p class="text-[18px] font-bold text-teal">{{ formatIDR(item.price) }}</p>
             </div>
           </RouterLink>
           <div class="px-4 pb-4 flex items-center gap-2">
@@ -104,7 +104,7 @@ onMounted(loadWishlist)
               {{ item.available_stock > 0 ? 'Add to Cart' : 'Out of Stock' }}
             </BaseButton>
             <BaseButton variant="outline" size="sm" @click="removeTarget = item">
-              <Trash2 class="w-3.5 h-3.5 text-[#dc2626]" />
+              <Trash2 class="w-3.5 h-3.5 text-danger" />
             </BaseButton>
           </div>
         </div>

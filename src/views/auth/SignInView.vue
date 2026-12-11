@@ -50,16 +50,16 @@ async function handleSignIn() {
 
 <template>
   <AuthLayout>
-    <form class="flex flex-col gap-[18px] items-start w-full" novalidate @submit.prevent="handleSignIn">
-      <h2 class="text-[28px] lg:text-[32px] font-bold leading-[1.4] text-[#2e3539]">
+    <form class="flex flex-col gap-4.5 items-start w-full" novalidate @submit.prevent="handleSignIn">
+      <h2 class="text-[28px] lg:text-[32px] font-bold leading-[1.4] text-charcoal">
         Welcome back.
       </h2>
-      <p class="text-[14px] font-normal leading-[1.5] text-[#68767b]">
+      <p class="text-[14px] font-normal leading-normal text-text-secondary">
         Sign in to discover good things nearby.
       </p>
 
-      <div class="flex flex-col gap-[8px] items-start w-full">
-        <label for="signin-email" class="text-[13px] font-semibold text-[#2e3539]">
+      <div class="flex flex-col gap-2 items-start w-full">
+        <label for="signin-email" class="text-[13px] font-semibold text-charcoal">
           Email address
         </label>
         <input
@@ -69,16 +69,16 @@ async function handleSignIn() {
           autocomplete="email"
           placeholder="example@email.com"
           required
-          class="w-full bg-white border border-[#e2e8ea] rounded-[9px] p-3.5 text-[14px] text-[#2e3539] placeholder:text-[#98a5a9] focus:outline-none focus:border-[#007b93]"
+          class="w-full bg-white border border-border-subtle rounded-[9px] p-3.5 text-[14px] text-charcoal placeholder:text-text-muted focus:outline-none focus:border-teal"
         />
       </div>
 
-      <div class="flex flex-col gap-[8px] items-start w-full">
-        <label for="signin-password" class="text-[13px] font-semibold text-[#2e3539]">
+      <div class="flex flex-col gap-2 items-start w-full">
+        <label for="signin-password" class="text-[13px] font-semibold text-charcoal">
           Password
         </label>
         <div
-          class="w-full bg-white border border-[#e2e8ea] rounded-[9px] p-[14px] flex items-center gap-[8px] focus-within:border-[#007b93]"
+          class="w-full bg-white border border-border-subtle rounded-[9px] p-3.5 flex items-center gap-2 focus-within:border-teal"
         >
           <input
             id="signin-password"
@@ -87,7 +87,7 @@ async function handleSignIn() {
             autocomplete="current-password"
             placeholder="••••••••••"
             required
-            class="flex-1 min-w-0 bg-transparent text-[14px] text-[#2e3539] placeholder:text-[#98a5a9] focus:outline-none"
+            class="flex-1 min-w-0 bg-transparent text-[14px] text-charcoal placeholder:text-text-muted focus:outline-none"
           />
           <button
             type="button"
@@ -103,7 +103,7 @@ async function handleSignIn() {
       <p
         v-if="errorMessage"
         role="alert"
-        class="w-full text-[13px] text-[#dc2626] bg-[#fef2f2] border border-[#fecaca] rounded-[10px] px-3.5 py-2.5"
+        class="w-full text-[13px] text-danger bg-[#fef2f2] border border-[#fecaca] rounded-[10px] px-3.5 py-2.5"
       >
         {{ errorMessage }}
       </p>

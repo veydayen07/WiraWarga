@@ -47,7 +47,7 @@ function selectStar(star) {
       <Star
         :class="[
           sizeClass[size] || sizeClass.md,
-          star <= modelValue ? 'fill-[#df8200] text-[#df8200]' : 'text-[#e2e8ea]',
+          star <= modelValue ? 'fill-golden-orange text-golden-orange' : 'text-border-subtle',
         ]"
       />
     </button>

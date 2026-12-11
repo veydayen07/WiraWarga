@@ -51,21 +51,21 @@ onMounted(async () => {
 
 <template>
   <ConsumerLayout>
-    <div class="max-w-[1328px] mx-auto px-4 sm:px-6 lg:px-[56px] py-6 lg:py-10 flex flex-col gap-8">
+    <div class="max-w-332 mx-auto px-4 sm:px-6 lg:px-14 py-6 lg:py-10 flex flex-col gap-8">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">Product Categories</h1>
-          <p class="text-[14px] text-[#68767b]">
+          <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal">Product Categories</h1>
+          <p class="text-[14px] text-text-secondary">
             Explore 11 Groceries categories and 8 Ready to Eat categories from local stores.
           </p>
         </div>
 
-        <div class="flex items-center gap-2 bg-white border border-[#e2e8ea] rounded-[10px] p-1">
+        <div class="flex items-center gap-2 bg-white border border-border-subtle rounded-[10px] p-1">
           <button
             type="button"
             :class="[
-              'px-3.5 py-2 rounded-[8px] text-[13px] font-semibold cursor-pointer border-0 transition-colors',
-              activeGroup === 'all' ? 'bg-[#007b93] text-white' : 'bg-transparent text-[#68767b]',
+              'px-3.5 py-2 rounded-lg text-[13px] font-semibold cursor-pointer border-0 transition-colors',
+              activeGroup === 'all' ? 'bg-teal text-white' : 'bg-transparent text-text-secondary',
             ]"
             @click="activeGroup = 'all'"
           >
@@ -74,8 +74,8 @@ onMounted(async () => {
           <button
             type="button"
             :class="[
-              'px-3.5 py-2 rounded-[8px] text-[13px] font-semibold cursor-pointer border-0 transition-colors',
-              activeGroup === 'groceries' ? 'bg-[#007b93] text-white' : 'bg-transparent text-[#68767b]',
+              'px-3.5 py-2 rounded-lg text-[13px] font-semibold cursor-pointer border-0 transition-colors',
+              activeGroup === 'groceries' ? 'bg-teal text-white' : 'bg-transparent text-text-secondary',
             ]"
             @click="activeGroup = 'groceries'"
           >
@@ -84,8 +84,8 @@ onMounted(async () => {
           <button
             type="button"
             :class="[
-              'px-3.5 py-2 rounded-[8px] text-[13px] font-semibold cursor-pointer border-0 transition-colors',
-              activeGroup === 'ready_to_eat' ? 'bg-[#007b93] text-white' : 'bg-transparent text-[#68767b]',
+              'px-3.5 py-2 rounded-lg text-[13px] font-semibold cursor-pointer border-0 transition-colors',
+              activeGroup === 'ready_to_eat' ? 'bg-teal text-white' : 'bg-transparent text-text-secondary',
             ]"
             @click="activeGroup = 'ready_to_eat'"
           >
@@ -99,12 +99,12 @@ onMounted(async () => {
       <template v-else>
         <section v-if="activeGroup === 'all' || activeGroup === 'groceries'" class="flex flex-col gap-4">
           <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-[10px] bg-[#edf5f6] text-[#007b93] flex items-center justify-center">
+            <div class="w-9 h-9 rounded-[10px] bg-light-teal text-teal flex items-center justify-center">
               <ShoppingBag class="w-5 h-5" />
             </div>
             <div>
-              <h2 class="text-[20px] font-bold text-[#2e3539]">Groceries</h2>
-              <p class="text-[12px] text-[#68767b]">Everyday pantry & household staples</p>
+              <h2 class="text-[20px] font-bold text-charcoal">Groceries</h2>
+              <p class="text-[12px] text-text-secondary">Everyday pantry & household staples</p>
             </div>
           </div>
 
@@ -113,23 +113,23 @@ onMounted(async () => {
               v-for="cat in groceriesCategories"
               :key="cat.id"
               :to="`/explore?category=${cat.id}`"
-              class="bg-white border border-[#e2e8ea] rounded-[14px] p-5 flex flex-col gap-1.5 hover:border-[#007b93] transition-colors"
+              class="bg-white border border-border-subtle rounded-[14px] p-5 flex flex-col gap-1.5 hover:border-teal transition-colors"
             >
-              <span class="text-[11px] font-semibold text-[#007b93] uppercase">Groceries</span>
-              <h3 class="text-[15px] font-semibold text-[#2e3539]">{{ getCategoryLabel(cat) }}</h3>
-              <span class="text-[12px] text-[#68767b]">Browse products →</span>
+              <span class="text-[11px] font-semibold text-teal uppercase">Groceries</span>
+              <h3 class="text-[15px] font-semibold text-charcoal">{{ getCategoryLabel(cat) }}</h3>
+              <span class="text-[12px] text-text-secondary">Browse products →</span>
             </RouterLink>
           </div>
         </section>
 
         <section v-if="activeGroup === 'all' || activeGroup === 'ready_to_eat'" class="flex flex-col gap-4">
           <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-[10px] bg-[#fff4df] text-[#df8200] flex items-center justify-center">
+            <div class="w-9 h-9 rounded-[10px] bg-warm-gold text-golden-orange flex items-center justify-center">
               <UtensilsCrossed class="w-5 h-5" />
             </div>
             <div>
-              <h2 class="text-[20px] font-bold text-[#2e3539]">Ready to Eat</h2>
-              <p class="text-[12px] text-[#68767b]">Freshly prepared meals & beverages</p>
+              <h2 class="text-[20px] font-bold text-charcoal">Ready to Eat</h2>
+              <p class="text-[12px] text-text-secondary">Freshly prepared meals & beverages</p>
             </div>
           </div>
 
@@ -138,11 +138,11 @@ onMounted(async () => {
               v-for="cat in readyToEatCategories"
               :key="cat.id"
               :to="`/explore?category=${cat.id}`"
-              class="bg-white border border-[#e2e8ea] rounded-[14px] p-5 flex flex-col gap-1.5 hover:border-[#007b93] transition-colors"
+              class="bg-white border border-border-subtle rounded-[14px] p-5 flex flex-col gap-1.5 hover:border-teal transition-colors"
             >
-              <span class="text-[11px] font-semibold text-[#df8200] uppercase">Ready to Eat</span>
-              <h3 class="text-[15px] font-semibold text-[#2e3539]">{{ getCategoryLabel(cat) }}</h3>
-              <span class="text-[12px] text-[#68767b]">Browse products →</span>
+              <span class="text-[11px] font-semibold text-golden-orange uppercase">Ready to Eat</span>
+              <h3 class="text-[15px] font-semibold text-charcoal">{{ getCategoryLabel(cat) }}</h3>
+              <span class="text-[12px] text-text-secondary">Browse products →</span>
             </RouterLink>
           </div>
         </section>

@@ -151,11 +151,11 @@ onMounted(loadStore)
 
 <template>
   <SellerLayout>
-    <div class="max-w-[920px] flex flex-col gap-6">
+    <div class="max-w-230 flex flex-col gap-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">My Store & Delivery Settings</h1>
-          <p class="text-[14px] text-[#68767b]">
+          <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal">My Store & Delivery Settings</h1>
+          <p class="text-[14px] text-text-secondary">
             Manage store profile, WhatsApp contact, location, and delivery coverage radius.
           </p>
         </div>
@@ -166,116 +166,116 @@ onMounted(loadStore)
 
       <form
         v-else
-        class="bg-white border border-[#e2e8ea] rounded-[16px] p-6 sm:p-8 flex flex-col gap-6"
+        class="bg-white border border-border-subtle rounded-2xl p-6 sm:p-8 flex flex-col gap-6"
         @submit.prevent="handleSave"
       >
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="flex flex-col gap-1.5">
-            <label class="text-[13px] font-semibold text-[#2e3539]">Store Name *</label>
-            <input v-model="form.store_name" type="text" required class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px]" />
+            <label class="text-[13px] font-semibold text-charcoal">Store Name *</label>
+            <input v-model="form.store_name" type="text" required class="border border-border-subtle rounded-[9px] p-3 text-[14px]" />
           </div>
           <div class="flex flex-col gap-1.5">
-            <label class="text-[13px] font-semibold text-[#2e3539]">WhatsApp Number *</label>
-            <input v-model="form.whatsapp_number" type="tel" required class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px]" />
+            <label class="text-[13px] font-semibold text-charcoal">WhatsApp Number *</label>
+            <input v-model="form.whatsapp_number" type="tel" required class="border border-border-subtle rounded-[9px] p-3 text-[14px]" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="flex flex-col gap-1.5">
-            <label class="text-[13px] font-semibold text-[#2e3539]">Business Type</label>
-            <select v-model="form.business_type" class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px] bg-white">
+            <label class="text-[13px] font-semibold text-charcoal">Business Type</label>
+            <select v-model="form.business_type" class="border border-border-subtle rounded-[9px] p-3 text-[14px] bg-white">
               <option value="groceries">Groceries</option>
               <option value="food">Ready to Eat</option>
               <option value="both">Both</option>
             </select>
           </div>
           <div class="flex flex-col gap-1.5">
-            <label class="text-[13px] font-semibold text-[#2e3539]">Opening Time</label>
-            <input v-model="form.opening_time" type="time" class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px]" />
+            <label class="text-[13px] font-semibold text-charcoal">Opening Time</label>
+            <input v-model="form.opening_time" type="time" class="border border-border-subtle rounded-[9px] p-3 text-[14px]" />
           </div>
           <div class="flex flex-col gap-1.5">
-            <label class="text-[13px] font-semibold text-[#2e3539]">Closing Time</label>
-            <input v-model="form.closing_time" type="time" class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px]" />
+            <label class="text-[13px] font-semibold text-charcoal">Closing Time</label>
+            <input v-model="form.closing_time" type="time" class="border border-border-subtle rounded-[9px] p-3 text-[14px]" />
           </div>
         </div>
 
         <div class="flex flex-col gap-1.5">
-          <label class="text-[13px] font-semibold text-[#2e3539]">Description</label>
-          <textarea v-model="form.description" rows="2" class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px]" />
+          <label class="text-[13px] font-semibold text-charcoal">Description</label>
+          <textarea v-model="form.description" rows="2" class="border border-border-subtle rounded-[9px] p-3 text-[14px]" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="flex flex-col gap-1.5">
-            <label class="text-[13px] font-semibold text-[#2e3539]">Replace Store Logo</label>
+            <label class="text-[13px] font-semibold text-charcoal">Replace Store Logo</label>
             <input type="file" accept="image/jpeg,image/png,image/webp" class="text-[13px]" @change="(e) => (logoFile = e.target.files?.[0] || null)" />
           </div>
           <div class="flex flex-col gap-1.5">
-            <label class="text-[13px] font-semibold text-[#2e3539]">Replace Cover Image</label>
+            <label class="text-[13px] font-semibold text-charcoal">Replace Cover Image</label>
             <input type="file" accept="image/jpeg,image/png,image/webp" class="text-[13px]" @change="(e) => (coverFile = e.target.files?.[0] || null)" />
           </div>
         </div>
 
         <!-- Location -->
-        <div class="border-t border-[#e2e8ea] pt-5 flex flex-col gap-4">
-          <h2 class="text-[18px] font-bold text-[#2e3539]">Store Location</h2>
-          <input v-model="form.address_detail" type="text" required class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px]" />
+        <div class="border-t border-border-subtle pt-5 flex flex-col gap-4">
+          <h2 class="text-[18px] font-bold text-charcoal">Store Location</h2>
+          <input v-model="form.address_detail" type="text" required class="border border-border-subtle rounded-[9px] p-3 text-[14px]" />
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <input v-model="form.district" type="text" placeholder="District" class="border border-[#e2e8ea] rounded-[9px] p-3 text-[13px]" />
-            <input v-model="form.city" type="text" placeholder="City" class="border border-[#e2e8ea] rounded-[9px] p-3 text-[13px]" />
-            <input v-model="form.province" type="text" placeholder="Province" class="border border-[#e2e8ea] rounded-[9px] p-3 text-[13px]" />
+            <input v-model="form.district" type="text" placeholder="District" class="border border-border-subtle rounded-[9px] p-3 text-[13px]" />
+            <input v-model="form.city" type="text" placeholder="City" class="border border-border-subtle rounded-[9px] p-3 text-[13px]" />
+            <input v-model="form.province" type="text" placeholder="Province" class="border border-border-subtle rounded-[9px] p-3 text-[13px]" />
           </div>
-          <div class="bg-[#edf5f6]/70 rounded-[12px] p-4 flex flex-col gap-3">
+          <div class="bg-light-teal/70 rounded-xl p-4 flex flex-col gap-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <p class="text-[13px] font-bold text-[#2e3539]">GPS Coordinates</p>
+              <p class="text-[13px] font-bold text-charcoal">GPS Coordinates</p>
               <BaseButton variant="secondary" size="sm" :disabled="geo.loading.value" @click="handleCaptureGps">
                 <LocateFixed class="w-4 h-4" />
                 {{ geo.loading.value ? 'Capturing...' : 'Capture Current GPS' }}
               </BaseButton>
             </div>
             <div class="grid grid-cols-2 gap-3">
-              <input v-model="form.latitude" type="number" step="0.0000001" required class="bg-white border border-[#e2e8ea] rounded-[9px] p-2.5 text-[13px]" />
-              <input v-model="form.longitude" type="number" step="0.0000001" required class="bg-white border border-[#e2e8ea] rounded-[9px] p-2.5 text-[13px]" />
+              <input v-model="form.latitude" type="number" step="0.0000001" required class="bg-white border border-border-subtle rounded-[9px] p-2.5 text-[13px]" />
+              <input v-model="form.longitude" type="number" step="0.0000001" required class="bg-white border border-border-subtle rounded-[9px] p-2.5 text-[13px]" />
             </div>
           </div>
         </div>
 
         <!-- Delivery Coverage -->
-        <div class="border-t border-[#e2e8ea] pt-5 flex flex-col gap-4">
+        <div class="border-t border-border-subtle pt-5 flex flex-col gap-4">
           <div class="flex items-center gap-2">
-            <Truck class="w-5 h-5 text-[#007b93]" />
-            <h2 class="text-[18px] font-bold text-[#2e3539]">Delivery Coverage & Fee Preview</h2>
+            <Truck class="w-5 h-5 text-teal" />
+            <h2 class="text-[18px] font-bold text-charcoal">Delivery Coverage & Fee Preview</h2>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="flex flex-col gap-1.5">
-              <label class="text-[13px] font-semibold text-[#2e3539]">Free Delivery Radius (km)</label>
-              <input v-model="form.free_delivery_radius_km" type="number" min="0" step="0.5" required class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px]" />
+              <label class="text-[13px] font-semibold text-charcoal">Free Delivery Radius (km)</label>
+              <input v-model="form.free_delivery_radius_km" type="number" min="0" step="0.5" required class="border border-border-subtle rounded-[9px] p-3 text-[14px]" />
             </div>
             <div class="flex flex-col gap-1.5">
-              <label class="text-[13px] font-semibold text-[#2e3539]">Maximum Delivery Radius (km)</label>
-              <input v-model="form.max_delivery_radius_km" type="number" min="0.5" step="0.5" required class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px]" />
+              <label class="text-[13px] font-semibold text-charcoal">Maximum Delivery Radius (km)</label>
+              <input v-model="form.max_delivery_radius_km" type="number" min="0.5" step="0.5" required class="border border-border-subtle rounded-[9px] p-3 text-[14px]" />
             </div>
             <div class="flex flex-col gap-1.5">
-              <label class="text-[13px] font-semibold text-[#2e3539]">Admin Fee per km (read-only)</label>
-              <div class="border border-[#e2e8ea] bg-[#f8fafa] rounded-[9px] p-3 text-[14px] text-[#68767b]">
+              <label class="text-[13px] font-semibold text-charcoal">Admin Fee per km (read-only)</label>
+              <div class="border border-border-subtle bg-bg-app rounded-[9px] p-3 text-[14px] text-text-secondary">
                 {{ adminFeePerKm !== null ? `${formatIDR(adminFeePerKm)} / km` : 'Not configured by Admin' }}
               </div>
             </div>
           </div>
 
-          <div class="bg-[#edf5f6] rounded-[12px] p-4 text-[13px] text-[#2e3539] flex flex-col gap-1">
+          <div class="bg-light-teal rounded-xl p-4 text-[13px] text-charcoal flex flex-col gap-1">
             <p class="font-semibold">Coverage Preview</p>
-            <p class="text-[#68767b]">
+            <p class="text-text-secondary">
               • Orders within <strong>0 – {{ coverageSummary.free }} km</strong>: Consumer pays <strong>Rp0</strong> delivery fee.
             </p>
-            <p class="text-[#68767b]">
+            <p class="text-text-secondary">
               • Orders between <strong>{{ coverageSummary.free }} – {{ coverageSummary.max }} km</strong>:
               <span v-if="coverageSummary.maxEdgeFee !== null">
                 up to <strong>{{ formatIDR(coverageSummary.maxEdgeFee) }}</strong> ({{ formatIDR(adminFeePerKm) }} per extra started km).
               </span>
               <span v-else>waiting for Admin rate configuration.</span>
             </p>
-            <p class="text-[#68767b]">
+            <p class="text-text-secondary">
               • Orders beyond <strong>{{ coverageSummary.max }} km</strong>: checkout blocked automatically.
             </p>
           </div>

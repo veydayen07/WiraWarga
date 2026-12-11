@@ -120,10 +120,10 @@ onMounted(loadCheckout)
 
 <template>
   <ConsumerLayout>
-    <div class="max-w-[1328px] mx-auto px-4 sm:px-6 lg:px-[56px] py-6 lg:py-10 flex flex-col gap-6">
+    <div class="max-w-332 mx-auto px-4 sm:px-6 lg:px-14 py-6 lg:py-10 flex flex-col gap-6">
       <div>
-        <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">Checkout</h1>
-        <p class="text-[14px] text-[#68767b]">
+        <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal">Checkout</h1>
+        <p class="text-[14px] text-text-secondary">
           Fulfillment is handled by the Seller with Cash on Delivery (COD) only.
         </p>
       </div>
@@ -146,11 +146,11 @@ onMounted(loadCheckout)
         <!-- Left column: Address, Items, Notes -->
         <div class="lg:col-span-7 flex flex-col gap-5">
           <!-- Delivery Address -->
-          <section class="bg-white border border-[#e2e8ea] rounded-[16px] p-6 flex flex-col gap-4">
+          <section class="bg-white border border-border-subtle rounded-2xl p-6 flex flex-col gap-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-2">
-                <MapPin class="w-5 h-5 text-[#007b93]" />
-                <h2 class="text-[18px] font-bold text-[#2e3539]">Delivery Address</h2>
+                <MapPin class="w-5 h-5 text-teal" />
+                <h2 class="text-[18px] font-bold text-charcoal">Delivery Address</h2>
               </div>
               <RouterLink to="/addresses">
                 <BaseButton variant="outline" size="sm">Manage Addresses</BaseButton>
@@ -162,35 +162,35 @@ onMounted(loadCheckout)
                 v-for="addr in addresses"
                 :key="addr.id"
                 :class="[
-                  'border rounded-[12px] p-4 flex items-start gap-3 cursor-pointer transition-colors',
+                  'border rounded-xl p-4 flex items-start gap-3 cursor-pointer transition-colors',
                   selectedAddressId === addr.id
-                    ? 'border-[#007b93] bg-[#edf5f6]/50'
-                    : 'border-[#e2e8ea] hover:bg-[#f8fafa]',
+                    ? 'border-teal bg-light-teal/50'
+                    : 'border-border-subtle hover:bg-bg-app',
                 ]"
               >
                 <input
                   v-model="selectedAddressId"
                   type="radio"
                   :value="addr.id"
-                  class="mt-1 accent-[#007b93]"
+                  class="mt-1 accent-teal"
                 />
                 <div class="flex-1 min-w-0">
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-[14px] font-bold text-[#2e3539]">{{ addr.label }}</span>
-                    <span v-if="addr.is_default" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#edf5f6] text-[#007b93]">
+                    <span class="text-[14px] font-bold text-charcoal">{{ addr.label }}</span>
+                    <span v-if="addr.is_default" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-light-teal text-teal">
                       Default
                     </span>
                     <span
                       v-if="addr.latitude === null || addr.longitude === null"
-                      class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#fef2f2] text-[#dc2626]"
+                      class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#fef2f2] text-danger"
                     >
                       Missing coordinates
                     </span>
                   </div>
-                  <p class="text-[13px] font-medium text-[#2e3539] mt-0.5">
+                  <p class="text-[13px] font-medium text-charcoal mt-0.5">
                     {{ addr.recipient_name }} · {{ addr.recipient_phone }}
                   </p>
-                  <p class="text-[12px] text-[#68767b] mt-0.5">
+                  <p class="text-[12px] text-text-secondary mt-0.5">
                     {{ addr.address_detail }}, {{ addr.district }}, {{ addr.city }}, {{ addr.province }} {{ addr.postal_code }}
                   </p>
                 </div>
@@ -211,30 +211,30 @@ onMounted(loadCheckout)
           </section>
 
           <!-- Order Items -->
-          <section class="bg-white border border-[#e2e8ea] rounded-[16px] p-6 flex flex-col gap-4">
-            <h2 class="text-[18px] font-bold text-[#2e3539]">
+          <section class="bg-white border border-border-subtle rounded-2xl p-6 flex flex-col gap-4">
+            <h2 class="text-[18px] font-bold text-charcoal">
               Items from {{ activeCart.seller_stores?.store_name }}
             </h2>
-            <div class="divide-y divide-[#e2e8ea]">
+            <div class="divide-y divide-border-subtle">
               <div
                 v-for="item in activeCart.items"
                 :key="item.id"
                 class="py-3 flex items-center justify-between gap-4"
               >
                 <div>
-                  <p class="text-[14px] font-semibold text-[#2e3539]">{{ item.product?.name }}</p>
-                  <p class="text-[12px] text-[#68767b]">
+                  <p class="text-[14px] font-semibold text-charcoal">{{ item.product?.name }}</p>
+                  <p class="text-[12px] text-text-secondary">
                     {{ item.quantity }} × {{ formatIDR(item.product?.price) }}
                   </p>
                 </div>
-                <p class="text-[14px] font-bold text-[#2e3539]">
+                <p class="text-[14px] font-bold text-charcoal">
                   {{ formatIDR(Number(item.product?.price || 0) * item.quantity) }}
                 </p>
               </div>
             </div>
 
             <div class="flex flex-col gap-1.5 pt-2">
-              <label for="checkout-notes" class="text-[13px] font-semibold text-[#2e3539]">
+              <label for="checkout-notes" class="text-[13px] font-semibold text-charcoal">
                 Order Notes (optional)
               </label>
               <textarea
@@ -242,53 +242,53 @@ onMounted(loadCheckout)
                 v-model="notes"
                 rows="2"
                 placeholder="Landmark, gate instructions, or preparation notes..."
-                class="w-full bg-[#f8fafa] border border-[#e2e8ea] rounded-[10px] p-3 text-[13px] text-[#2e3539] focus:outline-none focus:border-[#007b93]"
+                class="w-full bg-bg-app border border-border-subtle rounded-[10px] p-3 text-[13px] text-charcoal focus:outline-none focus:border-teal"
               />
             </div>
           </section>
         </div>
 
         <!-- Right column: Fee Breakdown & COD Summary -->
-        <aside class="lg:col-span-5 bg-white border border-[#e2e8ea] rounded-[16px] p-6 flex flex-col gap-4">
+        <aside class="lg:col-span-5 bg-white border border-border-subtle rounded-2xl p-6 flex flex-col gap-4">
           <div class="flex items-center gap-2">
-            <Truck class="w-5 h-5 text-[#007b93]" />
-            <h2 class="text-[18px] font-bold text-[#2e3539]">Delivery & Payment Summary</h2>
+            <Truck class="w-5 h-5 text-teal" />
+            <h2 class="text-[18px] font-bold text-charcoal">Delivery & Payment Summary</h2>
           </div>
 
-          <div class="bg-[#edf5f6]/70 rounded-[12px] p-4 flex flex-col gap-2 text-[13px]">
+          <div class="bg-light-teal/70 rounded-xl p-4 flex flex-col gap-2 text-[13px]">
             <div class="flex justify-between">
-              <span class="text-[#68767b]">Fulfillment</span>
-              <span class="font-semibold text-[#2e3539]">Seller-managed delivery</span>
+              <span class="text-text-secondary">Fulfillment</span>
+              <span class="font-semibold text-charcoal">Seller-managed delivery</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-[#68767b]">Payment Method</span>
-              <span class="font-semibold text-[#2e3539]">Cash on Delivery (COD)</span>
+              <span class="text-text-secondary">Payment Method</span>
+              <span class="font-semibold text-charcoal">Cash on Delivery (COD)</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-[#68767b]">Distance from Store</span>
-              <span class="font-semibold text-[#2e3539]">
+              <span class="text-text-secondary">Distance from Store</span>
+              <span class="font-semibold text-charcoal">
                 {{ deliveryPreview.distanceKm !== null ? `${deliveryPreview.distanceKm} km` : '—' }}
               </span>
             </div>
             <div class="flex justify-between">
-              <span class="text-[#68767b]">Seller Free Delivery Radius</span>
-              <span class="font-semibold text-[#2e3539]">
+              <span class="text-text-secondary">Seller Free Delivery Radius</span>
+              <span class="font-semibold text-charcoal">
                 {{ activeCart.seller_stores?.free_delivery_radius_km ?? 0 }} km
               </span>
             </div>
             <div class="flex justify-between">
-              <span class="text-[#68767b]">Seller Max Radius</span>
-              <span class="font-semibold text-[#2e3539]">
+              <span class="text-text-secondary">Seller Max Radius</span>
+              <span class="font-semibold text-charcoal">
                 {{ activeCart.seller_stores?.max_delivery_radius_km ?? 'Not set' }} km
               </span>
             </div>
             <div class="flex justify-between">
-              <span class="text-[#68767b]">Additional Billable Distance</span>
-              <span class="font-semibold text-[#2e3539]">{{ deliveryPreview.billableKm }} km</span>
+              <span class="text-text-secondary">Additional Billable Distance</span>
+              <span class="font-semibold text-charcoal">{{ deliveryPreview.billableKm }} km</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-[#68767b]">Admin Rate per km</span>
-              <span class="font-semibold text-[#2e3539]">
+              <span class="text-text-secondary">Admin Rate per km</span>
+              <span class="font-semibold text-charcoal">
                 {{
                   platformSettings?.delivery_fee_per_km !== null &&
                   platformSettings?.delivery_fee_per_km !== undefined
@@ -302,7 +302,7 @@ onMounted(loadCheckout)
           <!-- Coverage / Tariff Status Banner -->
           <div
             v-if="deliveryPreview.status === 'free'"
-            class="bg-[#e8f6f0] border border-[#16845b]/30 rounded-[12px] p-3.5 flex items-center gap-2.5 text-[13px] font-semibold text-[#16845b]"
+            class="bg-[#e8f6f0] border border-success/30 rounded-xl p-3.5 flex items-center gap-2.5 text-[13px] font-semibold text-success"
           >
             <CheckCircle2 class="w-4 h-4 shrink-0" />
             <span>{{ deliveryPreview.message }}</span>
@@ -310,24 +310,24 @@ onMounted(loadCheckout)
 
           <div
             v-else-if="!deliveryPreview.canCheckout"
-            class="bg-[#fef2f2] border border-[#fecaca] rounded-[12px] p-3.5 flex items-start gap-2.5 text-[13px] text-[#dc2626]"
+            class="bg-[#fef2f2] border border-[#fecaca] rounded-xl p-3.5 flex items-start gap-2.5 text-[13px] text-danger"
           >
             <AlertTriangle class="w-4 h-4 shrink-0 mt-0.5" />
             <span>{{ deliveryPreview.message }}</span>
           </div>
 
-          <div class="border-t border-[#e2e8ea] pt-4 flex flex-col gap-2 text-[14px]">
+          <div class="border-t border-border-subtle pt-4 flex flex-col gap-2 text-[14px]">
             <div class="flex justify-between">
-              <span class="text-[#68767b]">Product Subtotal</span>
-              <span class="font-semibold text-[#2e3539]">{{ formatIDR(activeCart.subtotal) }}</span>
+              <span class="text-text-secondary">Product Subtotal</span>
+              <span class="font-semibold text-charcoal">{{ formatIDR(activeCart.subtotal) }}</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-[#68767b]">Delivery Fee</span>
-              <span class="font-semibold text-[#2e3539]">
+              <span class="text-text-secondary">Delivery Fee</span>
+              <span class="font-semibold text-charcoal">
                 {{ deliveryPreview.deliveryFee !== null ? formatIDR(deliveryPreview.deliveryFee) : '—' }}
               </span>
             </div>
-            <div class="flex justify-between text-[18px] font-bold text-[#007b93] pt-2 border-t border-[#e2e8ea]">
+            <div class="flex justify-between text-[18px] font-bold text-teal pt-2 border-t border-border-subtle">
               <span>Total Payment (COD)</span>
               <span>{{ formatIDR(totalCodAmount) }}</span>
             </div>
@@ -336,7 +336,7 @@ onMounted(loadCheckout)
           <p
             v-if="checkoutError"
             role="alert"
-            class="text-[13px] text-[#dc2626] bg-[#fef2f2] border border-[#fecaca] rounded-[10px] p-3"
+            class="text-[13px] text-danger bg-[#fef2f2] border border-[#fecaca] rounded-[10px] p-3"
           >
             {{ checkoutError }}
           </p>
@@ -352,7 +352,7 @@ onMounted(loadCheckout)
             {{ submitting ? 'Placing COD Order...' : 'Place COD Order' }}
           </BaseButton>
 
-          <p class="text-[11px] text-[#68767b] leading-[1.45]">
+          <p class="text-[11px] text-text-secondary leading-[1.45]">
             By placing this order, stock is reserved atomically and the Seller must confirm within
             {{ platformSettings?.pending_order_timeout_minutes ?? 40 }} minutes.
           </p>

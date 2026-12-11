@@ -163,12 +163,12 @@ async function handleDeleteImage(img) {
 
 <template>
   <SellerLayout>
-    <div class="max-w-[880px] flex flex-col gap-6">
+    <div class="max-w-220 flex flex-col gap-6">
       <div>
-        <RouterLink to="/seller/products" class="text-[12px] font-semibold text-[#007b93] hover:underline">
+        <RouterLink to="/seller/products" class="text-[12px] font-semibold text-teal hover:underline">
           ← Back to Products
         </RouterLink>
-        <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539] mt-1">
+        <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal mt-1">
           {{ isEdit ? 'Edit Product' : 'Add Product' }}
         </h1>
       </div>
@@ -177,38 +177,38 @@ async function handleDeleteImage(img) {
 
       <form
         v-else
-        class="bg-white border border-[#e2e8ea] rounded-[16px] p-6 sm:p-8 flex flex-col gap-5"
+        class="bg-white border border-border-subtle rounded-2xl p-6 sm:p-8 flex flex-col gap-5"
         @submit.prevent="handleSave"
       >
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="flex flex-col gap-1.5">
-            <label class="text-[13px] font-semibold text-[#2e3539]">Product Name *</label>
+            <label class="text-[13px] font-semibold text-charcoal">Product Name *</label>
             <input
               v-model="form.name"
               type="text"
               required
               placeholder="Beras Pandan Wangi 5 kg"
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px]"
+              class="border border-border-subtle rounded-[9px] p-3 text-[14px]"
             />
           </div>
           <div class="flex flex-col gap-1.5">
-            <label class="text-[13px] font-semibold text-[#2e3539]">URL Slug *</label>
+            <label class="text-[13px] font-semibold text-charcoal">URL Slug *</label>
             <input
               v-model="form.slug"
               type="text"
               required
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px] bg-[#f8fafa]"
+              class="border border-border-subtle rounded-[9px] p-3 text-[14px] bg-bg-app"
             />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="flex flex-col gap-1.5">
-            <label class="text-[13px] font-semibold text-[#2e3539]">Category *</label>
+            <label class="text-[13px] font-semibold text-charcoal">Category *</label>
             <select
               v-model="form.category_id"
               required
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px] bg-white"
+              class="border border-border-subtle rounded-[9px] p-3 text-[14px] bg-white"
             >
               <option v-for="cat in categories" :key="cat.id" :value="cat.id">
                 {{ getCategoryGroupLabel(cat.category_group) }} — {{ getCategoryLabel(cat) }}
@@ -216,11 +216,11 @@ async function handleDeleteImage(img) {
             </select>
           </div>
           <div class="flex flex-col gap-1.5">
-            <label class="text-[13px] font-semibold text-[#2e3539]">Status</label>
+            <label class="text-[13px] font-semibold text-charcoal">Status</label>
             <select
               v-model="form.status"
               :disabled="['under_review', 'rejected', 'hidden'].includes(form.status)"
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px] bg-white"
+              class="border border-border-subtle rounded-[9px] p-3 text-[14px] bg-white"
             >
               <option value="active">Active (Published)</option>
               <option value="draft">Draft (Hidden from catalog)</option>
@@ -232,29 +232,29 @@ async function handleDeleteImage(img) {
         </div>
 
         <div class="flex flex-col gap-1.5">
-          <label class="text-[13px] font-semibold text-[#2e3539]">Description</label>
+          <label class="text-[13px] font-semibold text-charcoal">Description</label>
           <textarea
             v-model="form.description"
             rows="3"
             placeholder="Describe ingredients, portion size, or freshness details..."
-            class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px]"
+            class="border border-border-subtle rounded-[9px] p-3 text-[14px]"
           />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
           <div class="flex flex-col gap-1.5">
-            <label class="text-[13px] font-semibold text-[#2e3539]">Price (IDR) *</label>
+            <label class="text-[13px] font-semibold text-charcoal">Price (IDR) *</label>
             <input
               v-model="form.price"
               type="number"
               min="0"
               required
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px]"
+              class="border border-border-subtle rounded-[9px] p-3 text-[14px]"
             />
           </div>
 
           <div class="flex flex-col gap-1.5">
-            <label class="text-[13px] font-semibold text-[#2e3539]">
+            <label class="text-[13px] font-semibold text-charcoal">
               {{ isEdit ? 'Stock on Hand (via Inventory)' : 'Initial Stock *' }}
             </label>
             <input
@@ -263,40 +263,40 @@ async function handleDeleteImage(img) {
               min="0"
               :disabled="isEdit"
               required
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px] disabled:bg-[#f8fafa]"
+              class="border border-border-subtle rounded-[9px] p-3 text-[14px] disabled:bg-bg-app"
             />
           </div>
 
           <div class="flex flex-col gap-1.5">
-            <label class="text-[13px] font-semibold text-[#2e3539]">Low Stock Threshold</label>
+            <label class="text-[13px] font-semibold text-charcoal">Low Stock Threshold</label>
             <input
               v-model="form.low_stock_threshold"
               type="number"
               min="0"
               required
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px]"
+              class="border border-border-subtle rounded-[9px] p-3 text-[14px]"
             />
           </div>
 
           <div class="flex flex-col gap-1.5">
-            <label class="text-[13px] font-semibold text-[#2e3539]">Weight (gram, optional)</label>
+            <label class="text-[13px] font-semibold text-charcoal">Weight (gram, optional)</label>
             <input
               v-model="form.weight_gram"
               type="number"
               min="0"
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px]"
+              class="border border-border-subtle rounded-[9px] p-3 text-[14px]"
             />
           </div>
         </div>
 
         <!-- Product Images -->
-        <div class="border border-[#e2e8ea] rounded-[12px] p-4 flex flex-col gap-3">
+        <div class="border border-border-subtle rounded-xl p-4 flex flex-col gap-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p class="text-[13px] font-bold text-[#2e3539]">Product Images</p>
-              <p class="text-[12px] text-[#68767b]">JPG, PNG, or WEBP up to 5 MB each.</p>
+              <p class="text-[13px] font-bold text-charcoal">Product Images</p>
+              <p class="text-[12px] text-text-secondary">JPG, PNG, or WEBP up to 5 MB each.</p>
             </div>
-            <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] bg-[#edf5f6] text-[#007b93] text-[12px] font-semibold cursor-pointer">
+            <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] bg-light-teal text-teal text-[12px] font-semibold cursor-pointer">
               <Upload class="w-4 h-4" />
               {{ uploading ? 'Uploading...' : 'Attach Images' }}
               <input
@@ -313,7 +313,7 @@ async function handleDeleteImage(img) {
             <div
               v-for="img in existingImages"
               :key="img.id"
-              class="border border-[#e2e8ea] rounded-[10px] overflow-hidden bg-[#f8fafa]"
+              class="border border-border-subtle rounded-[10px] overflow-hidden bg-bg-app"
             >
               <img :src="img.publicUrl" alt="" class="w-full h-24 object-cover" />
               <div class="p-2 flex items-center justify-between gap-1 text-[11px]">
@@ -321,7 +321,7 @@ async function handleDeleteImage(img) {
                   type="button"
                   :class="[
                     'inline-flex items-center gap-1 border-0 bg-transparent cursor-pointer font-semibold',
-                    img.is_primary ? 'text-[#df8200]' : 'text-[#68767b]',
+                    img.is_primary ? 'text-golden-orange' : 'text-text-secondary',
                   ]"
                   @click="handleSetPrimary(img)"
                 >
@@ -330,7 +330,7 @@ async function handleDeleteImage(img) {
                 </button>
                 <button
                   type="button"
-                  class="text-[#dc2626] border-0 bg-transparent cursor-pointer"
+                  class="text-danger border-0 bg-transparent cursor-pointer"
                   @click="handleDeleteImage(img)"
                 >
                   <Trash2 class="w-3.5 h-3.5" />
@@ -339,7 +339,7 @@ async function handleDeleteImage(img) {
             </div>
           </div>
 
-          <p v-if="!isEdit && pendingFiles.length" class="text-[12px] text-[#007b93]">
+          <p v-if="!isEdit && pendingFiles.length" class="text-[12px] text-teal">
             {{ pendingFiles.length }} file(s) selected: {{ pendingFiles.map((f) => f.name).join(', ') }}
           </p>
         </div>

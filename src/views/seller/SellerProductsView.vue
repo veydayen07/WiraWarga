@@ -80,8 +80,8 @@ onMounted(loadProducts)
     <div class="flex flex-col gap-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">Products</h1>
-          <p class="text-[14px] text-[#68767b]">Manage your store catalog, pricing, and publication status.</p>
+          <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal">Products</h1>
+          <p class="text-[14px] text-text-secondary">Manage your store catalog, pricing, and publication status.</p>
         </div>
         <RouterLink to="/seller/products/new">
           <BaseButton variant="primary" size="sm">
@@ -97,29 +97,29 @@ onMounted(loadProducts)
         <article
           v-for="product in products"
           :key="product.id"
-          class="bg-white border border-[#e2e8ea] rounded-[14px] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+          class="bg-white border border-border-subtle rounded-[14px] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
         >
           <div class="flex items-center gap-4 min-w-0">
-            <div class="w-16 h-16 rounded-[12px] bg-[#edf5f6] overflow-hidden shrink-0 flex items-center justify-center">
+            <div class="w-16 h-16 rounded-xl bg-light-teal overflow-hidden shrink-0 flex items-center justify-center">
               <img
                 v-if="product.primaryImageUrl"
                 :src="product.primaryImageUrl"
                 :alt="product.name"
                 class="w-full h-full object-cover"
               />
-              <Package v-else class="w-6 h-6 text-[#98a5a9]" />
+              <Package v-else class="w-6 h-6 text-text-muted" />
             </div>
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
-                <h2 class="text-[15px] font-bold text-[#2e3539] truncate">{{ product.name }}</h2>
+                <h2 class="text-[15px] font-bold text-charcoal truncate">{{ product.name }}</h2>
                 <StatusBadge :status="product.status" />
               </div>
-              <p class="text-[12px] text-[#68767b] mt-0.5">
+              <p class="text-[12px] text-text-secondary mt-0.5">
                 {{ getCategoryLabel(product.categories) }} · {{ formatIDR(product.price) }}
               </p>
               <p class="text-[12px] mt-0.5">
-                <span class="font-semibold text-[#2e3539]">Available: {{ product.available_stock }}</span>
-                <span class="text-[#68767b]"> (On hand: {{ product.stock_on_hand }}, Reserved: {{ product.reserved_stock }})</span>
+                <span class="font-semibold text-charcoal">Available: {{ product.available_stock }}</span>
+                <span class="text-text-secondary"> (On hand: {{ product.stock_on_hand }}, Reserved: {{ product.reserved_stock }})</span>
               </p>
             </div>
           </div>
@@ -141,7 +141,7 @@ onMounted(loadProducts)
               </BaseButton>
             </RouterLink>
             <BaseButton variant="outline" size="sm" @click="deleteTarget = product">
-              <Trash2 class="w-3.5 h-3.5 text-[#dc2626]" />
+              <Trash2 class="w-3.5 h-3.5 text-danger" />
             </BaseButton>
           </div>
         </article>

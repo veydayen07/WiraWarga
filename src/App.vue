@@ -16,11 +16,11 @@ onMounted(() => {
 
   <div
     v-if="!auth.initialized"
-    class="min-h-screen w-full bg-[#f8fafa] flex items-center justify-center p-6"
+    class="min-h-screen w-full bg-bg-app flex items-center justify-center p-6"
   >
     <div class="flex flex-col items-center gap-3 text-center">
-      <div class="w-9 h-9 rounded-full border-3 border-[#edf5f6] border-t-[#007b93] animate-spin" />
-      <p class="text-[13px] font-semibold text-[#68767b]">Loading WiraWarga...</p>
+      <div class="w-9 h-9 rounded-full border-3 border-light-teal border-t-teal animate-spin" />
+      <p class="text-[13px] font-semibold text-text-secondary">Loading WiraWarga...</p>
     </div>
   </div>
 

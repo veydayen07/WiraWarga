@@ -147,54 +147,54 @@ async function handleSubmit() {
 
 <template>
   <ConsumerLayout>
-    <div class="max-w-[920px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10 flex flex-col gap-6">
+    <div class="max-w-230 mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10 flex flex-col gap-6">
       <div class="flex items-start gap-3">
-        <div class="w-11 h-11 rounded-[12px] bg-[#edf5f6] text-[#007b93] flex items-center justify-center shrink-0">
+        <div class="w-11 h-11 rounded-xl bg-light-teal text-teal flex items-center justify-center shrink-0">
           <Store class="w-6 h-6" />
         </div>
         <div>
-          <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">Open Your Seller Store</h1>
-          <p class="text-[14px] text-[#68767b]">
+          <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal">Open Your Seller Store</h1>
+          <p class="text-[14px] text-text-secondary">
             Register once with your existing WiraWarga account. Onboarding is immediate—no manual approval required.
           </p>
         </div>
       </div>
 
-      <form class="bg-white border border-[#e2e8ea] rounded-[20px] p-6 sm:p-8 flex flex-col gap-6" @submit.prevent="handleSubmit">
+      <form class="bg-white border border-border-subtle rounded-[20px] p-6 sm:p-8 flex flex-col gap-6" @submit.prevent="handleSubmit">
         <!-- Store Basics -->
         <section class="flex flex-col gap-4">
-          <h2 class="text-[18px] font-bold text-[#2e3539] border-b border-[#e2e8ea] pb-2">
+          <h2 class="text-[18px] font-bold text-charcoal border-b border-border-subtle pb-2">
             1. Store Information
           </h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="flex flex-col gap-1.5">
-              <label class="text-[13px] font-semibold text-[#2e3539]">Store Name *</label>
+              <label class="text-[13px] font-semibold text-charcoal">Store Name *</label>
               <input
                 v-model="form.store_name"
                 type="text"
                 placeholder="Warung Bu Sari"
                 required
-                class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px] focus:outline-none focus:border-[#007b93]"
+                class="border border-border-subtle rounded-[9px] p-3 text-[14px] focus:outline-none focus:border-teal"
               />
             </div>
             <div class="flex flex-col gap-1.5">
-              <label class="text-[13px] font-semibold text-[#2e3539]">Store Slug *</label>
+              <label class="text-[13px] font-semibold text-charcoal">Store Slug *</label>
               <input
                 v-model="form.slug"
                 type="text"
                 placeholder="warung-bu-sari"
                 required
-                class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px] bg-[#f8fafa] focus:outline-none focus:border-[#007b93]"
+                class="border border-border-subtle rounded-[9px] p-3 text-[14px] bg-bg-app focus:outline-none focus:border-teal"
               />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="flex flex-col gap-1.5">
-              <label class="text-[13px] font-semibold text-[#2e3539]">Business Type *</label>
+              <label class="text-[13px] font-semibold text-charcoal">Business Type *</label>
               <select
                 v-model="form.business_type"
-                class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px] bg-white focus:outline-none focus:border-[#007b93]"
+                class="border border-border-subtle rounded-[9px] p-3 text-[14px] bg-white focus:outline-none focus:border-teal"
               >
                 <option value="groceries">Groceries</option>
                 <option value="food">Ready to Eat</option>
@@ -202,43 +202,43 @@ async function handleSubmit() {
               </select>
             </div>
             <div class="flex flex-col gap-1.5">
-              <label class="text-[13px] font-semibold text-[#2e3539]">WhatsApp Number *</label>
+              <label class="text-[13px] font-semibold text-charcoal">WhatsApp Number *</label>
               <input
                 v-model="form.whatsapp_number"
                 type="tel"
                 placeholder="081234567890"
                 required
-                class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px] focus:outline-none focus:border-[#007b93]"
+                class="border border-border-subtle rounded-[9px] p-3 text-[14px] focus:outline-none focus:border-teal"
               />
             </div>
           </div>
 
           <div class="flex flex-col gap-1.5">
-            <label class="text-[13px] font-semibold text-[#2e3539]">Store Description</label>
+            <label class="text-[13px] font-semibold text-charcoal">Store Description</label>
             <textarea
               v-model="form.description"
               rows="2"
               placeholder="Everyday groceries and fresh neighborhood favorites..."
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px] focus:outline-none focus:border-[#007b93]"
+              class="border border-border-subtle rounded-[9px] p-3 text-[14px] focus:outline-none focus:border-teal"
             />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="flex flex-col gap-1.5">
-              <label class="text-[13px] font-semibold text-[#2e3539]">Store Logo (JPG/PNG/WEBP, max 5MB)</label>
+              <label class="text-[13px] font-semibold text-charcoal">Store Logo (JPG/PNG/WEBP, max 5MB)</label>
               <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
-                class="text-[13px] text-[#68767b]"
+                class="text-[13px] text-text-secondary"
                 @change="(e) => (logoFile = e.target.files?.[0] || null)"
               />
             </div>
             <div class="flex flex-col gap-1.5">
-              <label class="text-[13px] font-semibold text-[#2e3539]">Store Cover Image (optional)</label>
+              <label class="text-[13px] font-semibold text-charcoal">Store Cover Image (optional)</label>
               <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
-                class="text-[13px] text-[#68767b]"
+                class="text-[13px] text-text-secondary"
                 @change="(e) => (coverFile = e.target.files?.[0] || null)"
               />
             </div>
@@ -247,18 +247,18 @@ async function handleSubmit() {
 
         <!-- Location & Hours -->
         <section class="flex flex-col gap-4">
-          <h2 class="text-[18px] font-bold text-[#2e3539] border-b border-[#e2e8ea] pb-2">
+          <h2 class="text-[18px] font-bold text-charcoal border-b border-border-subtle pb-2">
             2. Store Location & Operating Hours
           </h2>
 
           <div class="flex flex-col gap-1.5">
-            <label class="text-[13px] font-semibold text-[#2e3539]">Full Address *</label>
+            <label class="text-[13px] font-semibold text-charcoal">Full Address *</label>
             <input
               v-model="form.address_detail"
               type="text"
               required
               placeholder="Jl. Tubagus Ismail No. 15"
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px] focus:outline-none focus:border-[#007b93]"
+              class="border border-border-subtle rounded-[9px] p-3 text-[14px] focus:outline-none focus:border-teal"
             />
           </div>
 
@@ -267,33 +267,33 @@ async function handleSubmit() {
               v-model="form.province"
               type="text"
               placeholder="Province"
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[13px]"
+              class="border border-border-subtle rounded-[9px] p-3 text-[13px]"
             />
             <input
               v-model="form.city"
               type="text"
               placeholder="City *"
               required
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[13px]"
+              class="border border-border-subtle rounded-[9px] p-3 text-[13px]"
             />
             <input
               v-model="form.district"
               type="text"
               placeholder="District *"
               required
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[13px]"
+              class="border border-border-subtle rounded-[9px] p-3 text-[13px]"
             />
             <input
               v-model="form.postal_code"
               type="text"
               placeholder="Postal Code"
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[13px]"
+              class="border border-border-subtle rounded-[9px] p-3 text-[13px]"
             />
           </div>
 
-          <div class="bg-[#edf5f6]/70 rounded-[12px] p-4 flex flex-col gap-3">
+          <div class="bg-light-teal/70 rounded-xl p-4 flex flex-col gap-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <p class="text-[13px] font-bold text-[#2e3539]">Store GPS Coordinates *</p>
+              <p class="text-[13px] font-bold text-charcoal">Store GPS Coordinates *</p>
               <BaseButton variant="secondary" size="sm" :disabled="geo.loading.value" @click="handleCaptureGps">
                 <LocateFixed class="w-4 h-4" />
                 {{ geo.loading.value ? 'Capturing...' : 'Use Current GPS' }}
@@ -306,7 +306,7 @@ async function handleSubmit() {
                 step="0.0000001"
                 placeholder="Latitude (e.g. -6.8891234)"
                 required
-                class="bg-white border border-[#e2e8ea] rounded-[9px] p-2.5 text-[13px]"
+                class="bg-white border border-border-subtle rounded-[9px] p-2.5 text-[13px]"
               />
               <input
                 v-model="form.longitude"
@@ -314,54 +314,54 @@ async function handleSubmit() {
                 step="0.0000001"
                 placeholder="Longitude (e.g. 107.6145678)"
                 required
-                class="bg-white border border-[#e2e8ea] rounded-[9px] p-2.5 text-[13px]"
+                class="bg-white border border-border-subtle rounded-[9px] p-2.5 text-[13px]"
               />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="flex flex-col gap-1.5">
-              <label class="text-[13px] font-semibold text-[#2e3539]">Opening Time</label>
-              <input v-model="form.opening_time" type="time" class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px]" />
+              <label class="text-[13px] font-semibold text-charcoal">Opening Time</label>
+              <input v-model="form.opening_time" type="time" class="border border-border-subtle rounded-[9px] p-3 text-[14px]" />
             </div>
             <div class="flex flex-col gap-1.5">
-              <label class="text-[13px] font-semibold text-[#2e3539]">Closing Time</label>
-              <input v-model="form.closing_time" type="time" class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px]" />
+              <label class="text-[13px] font-semibold text-charcoal">Closing Time</label>
+              <input v-model="form.closing_time" type="time" class="border border-border-subtle rounded-[9px] p-3 text-[14px]" />
             </div>
           </div>
         </section>
 
         <!-- Delivery Radius -->
         <section class="flex flex-col gap-4">
-          <h2 class="text-[18px] font-bold text-[#2e3539] border-b border-[#e2e8ea] pb-2">
+          <h2 class="text-[18px] font-bold text-charcoal border-b border-border-subtle pb-2">
             3. Seller Delivery Coverage
           </h2>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="flex flex-col gap-1.5">
-              <label class="text-[13px] font-semibold text-[#2e3539]">Free Delivery Radius (km)</label>
+              <label class="text-[13px] font-semibold text-charcoal">Free Delivery Radius (km)</label>
               <input
                 v-model="form.free_delivery_radius_km"
                 type="number"
                 min="0"
                 step="0.5"
                 required
-                class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px]"
+                class="border border-border-subtle rounded-[9px] p-3 text-[14px]"
               />
             </div>
             <div class="flex flex-col gap-1.5">
-              <label class="text-[13px] font-semibold text-[#2e3539]">Maximum Delivery Radius (km)</label>
+              <label class="text-[13px] font-semibold text-charcoal">Maximum Delivery Radius (km)</label>
               <input
                 v-model="form.max_delivery_radius_km"
                 type="number"
                 min="0.5"
                 step="0.5"
                 required
-                class="border border-[#e2e8ea] rounded-[9px] p-3 text-[14px]"
+                class="border border-border-subtle rounded-[9px] p-3 text-[14px]"
               />
             </div>
             <div class="flex flex-col gap-1.5">
-              <label class="text-[13px] font-semibold text-[#2e3539]">Admin Rate per km (read-only)</label>
-              <div class="border border-[#e2e8ea] bg-[#f8fafa] rounded-[9px] p-3 text-[14px] text-[#68767b]">
+              <label class="text-[13px] font-semibold text-charcoal">Admin Rate per km (read-only)</label>
+              <div class="border border-border-subtle bg-bg-app rounded-[9px] p-3 text-[14px] text-text-secondary">
                 {{ adminFeePerKm !== null ? `${formatIDR(adminFeePerKm)} / km` : 'Pending Admin setup' }}
               </div>
             </div>
@@ -371,7 +371,7 @@ async function handleSubmit() {
         <p
           v-if="errorMessage"
           role="alert"
-          class="text-[13px] text-[#dc2626] bg-[#fef2f2] border border-[#fecaca] rounded-[10px] p-3"
+          class="text-[13px] text-danger bg-[#fef2f2] border border-[#fecaca] rounded-[10px] p-3"
         >
           {{ errorMessage }}
         </p>

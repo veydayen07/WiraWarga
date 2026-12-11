@@ -54,10 +54,10 @@ async function confirmRemove() {
 
 <template>
   <ConsumerLayout>
-    <div class="max-w-[1328px] mx-auto px-4 sm:px-6 lg:px-[56px] py-6 lg:py-10 flex flex-col gap-6">
+    <div class="max-w-332 mx-auto px-4 sm:px-6 lg:px-14 py-6 lg:py-10 flex flex-col gap-6">
       <div>
-        <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">Shopping Cart</h1>
-        <p class="text-[14px] text-[#68767b]">
+        <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal">Shopping Cart</h1>
+        <p class="text-[14px] text-text-secondary">
           Each checkout transaction belongs to one Seller store and is delivered by the Seller with Cash on Delivery.
         </p>
       </div>
@@ -68,88 +68,88 @@ async function confirmRemove() {
         <section
           v-for="cart in cartStore.carts"
           :key="cart.id"
-          class="bg-white border border-[#e2e8ea] rounded-[16px] overflow-hidden"
+          class="bg-white border border-border-subtle rounded-2xl overflow-hidden"
         >
           <!-- Store Header -->
-          <div class="bg-[#edf5f6]/60 px-6 py-4 border-b border-[#e2e8ea] flex flex-wrap items-center justify-between gap-3">
+          <div class="bg-light-teal/60 px-6 py-4 border-b border-border-subtle flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
-              <Store class="w-5 h-5 text-[#007b93]" />
+              <Store class="w-5 h-5 text-teal" />
               <div>
                 <RouterLink
                   :to="`/stores/${cart.seller_stores?.slug}`"
-                  class="text-[15px] font-bold text-[#2e3539] hover:text-[#007b93]"
+                  class="text-[15px] font-bold text-charcoal hover:text-teal"
                 >
                   {{ cart.seller_stores?.store_name }}
                 </RouterLink>
-                <p class="text-[12px] text-[#68767b]">
+                <p class="text-[12px] text-text-secondary">
                   Free delivery within {{ cart.seller_stores?.free_delivery_radius_km ?? 0 }} km · Max {{ cart.seller_stores?.max_delivery_radius_km ?? '—' }} km
                 </p>
               </div>
             </div>
-            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-[#e2e8ea] text-[#007b93]">
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-border-subtle text-teal">
               Single-store checkout · COD
             </span>
           </div>
 
           <!-- Items -->
-          <div class="divide-y divide-[#e2e8ea]">
+          <div class="divide-y divide-border-subtle">
             <div
               v-for="item in cart.items"
               :key="item.id"
               class="p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center gap-4"
             >
-              <div class="w-20 h-20 rounded-[12px] bg-[#edf5f6] overflow-hidden shrink-0 flex items-center justify-center">
+              <div class="w-20 h-20 rounded-xl bg-light-teal overflow-hidden shrink-0 flex items-center justify-center">
                 <img
                   v-if="item.product?.primaryImageUrl"
                   :src="item.product.primaryImageUrl"
                   :alt="item.product?.name"
                   class="w-full h-full object-cover"
                 />
-                <Package v-else class="w-7 h-7 text-[#98a5a9]" />
+                <Package v-else class="w-7 h-7 text-text-muted" />
               </div>
 
               <div class="flex-1 min-w-0">
                 <RouterLink
                   :to="`/products/${item.product?.slug}`"
-                  class="text-[15px] font-semibold text-[#2e3539] hover:text-[#007b93]"
+                  class="text-[15px] font-semibold text-charcoal hover:text-teal"
                 >
                   {{ item.product?.name }}
                 </RouterLink>
-                <p class="text-[13px] font-bold text-[#007b93] mt-0.5">
+                <p class="text-[13px] font-bold text-teal mt-0.5">
                   {{ formatIDR(item.product?.price) }}
                 </p>
-                <p class="text-[11px] text-[#68767b] mt-0.5">
+                <p class="text-[11px] text-text-secondary mt-0.5">
                   {{ item.product?.available_stock ?? 0 }} available
                 </p>
               </div>
 
               <div class="flex items-center justify-between sm:justify-end gap-4">
-                <div class="inline-flex items-center border border-[#e2e8ea] rounded-[10px] bg-[#f8fafa]">
+                <div class="inline-flex items-center border border-border-subtle rounded-[10px] bg-bg-app">
                   <button
                     type="button"
-                    class="p-2.5 bg-transparent border-0 cursor-pointer text-[#2e3539]"
+                    class="p-2.5 bg-transparent border-0 cursor-pointer text-charcoal"
                     @click="changeQty(item, item.quantity - 1)"
                   >
                     <Minus class="w-3.5 h-3.5" />
                   </button>
-                  <span class="px-3 text-[13px] font-semibold text-[#2e3539]">{{ item.quantity }}</span>
+                  <span class="px-3 text-[13px] font-semibold text-charcoal">{{ item.quantity }}</span>
                   <button
                     type="button"
-                    class="p-2.5 bg-transparent border-0 cursor-pointer text-[#2e3539]"
+                    class="p-2.5 bg-transparent border-0 cursor-pointer text-charcoal"
                     @click="changeQty(item, item.quantity + 1)"
                   >
                     <Plus class="w-3.5 h-3.5" />
                   </button>
                 </div>
 
-                <p class="text-[15px] font-bold text-[#2e3539] min-w-[96px] text-right">
+                <p class="text-[15px] font-bold text-charcoal min-w-24 text-right">
                   {{ formatIDR(Number(item.product?.price || 0) * item.quantity) }}
                 </p>
 
                 <button
                   type="button"
                   aria-label="Remove item"
-                  class="p-2 text-[#68767b] hover:text-[#dc2626] bg-transparent border-0 cursor-pointer"
+                  class="p-2 text-text-secondary hover:text-danger bg-transparent border-0 cursor-pointer"
                   @click="removeTarget = item"
                 >
                   <Trash2 class="w-4 h-4" />
@@ -159,10 +159,10 @@ async function confirmRemove() {
           </div>
 
           <!-- Cart Footer -->
-          <div class="px-6 py-4 bg-[#f8fafa] border-t border-[#e2e8ea] flex flex-wrap items-center justify-between gap-4">
+          <div class="px-6 py-4 bg-bg-app border-t border-border-subtle flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p class="text-[12px] text-[#68767b]">Product subtotal (delivery fee calculated at checkout)</p>
-              <p class="text-[20px] font-bold text-[#007b93]">{{ formatIDR(cart.subtotal) }}</p>
+              <p class="text-[12px] text-text-secondary">Product subtotal (delivery fee calculated at checkout)</p>
+              <p class="text-[20px] font-bold text-teal">{{ formatIDR(cart.subtotal) }}</p>
             </div>
             <RouterLink :to="`/checkout?cartId=${cart.id}`">
               <BaseButton variant="primary">Checkout {{ cart.seller_stores?.store_name }}</BaseButton>

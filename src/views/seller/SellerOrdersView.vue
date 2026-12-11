@@ -52,8 +52,8 @@ onMounted(async () => {
   <SellerLayout>
     <div class="flex flex-col gap-6">
       <div>
-        <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">Orders</h1>
-        <p class="text-[14px] text-[#68767b]">Confirm incoming orders before deadline, process stock, and manage delivery.</p>
+        <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal">Orders</h1>
+        <p class="text-[14px] text-text-secondary">Confirm incoming orders before deadline, process stock, and manage delivery.</p>
       </div>
 
       <div class="flex flex-wrap gap-2">
@@ -64,8 +64,8 @@ onMounted(async () => {
           :class="[
             'px-3.5 py-2 rounded-[10px] text-[12px] font-semibold border cursor-pointer',
             filter === t.value
-              ? 'bg-[#007b93] border-[#007b93] text-white'
-              : 'bg-white border-[#e2e8ea] text-[#68767b]',
+              ? 'bg-teal border-teal text-white'
+              : 'bg-white border-border-subtle text-text-secondary',
           ]"
           @click="filter = t.value"
         >
@@ -79,20 +79,20 @@ onMounted(async () => {
         <article
           v-for="o in filteredOrders"
           :key="o.id"
-          class="bg-white border border-[#e2e8ea] rounded-[14px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          class="bg-white border border-border-subtle rounded-[14px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <p class="text-[15px] font-bold text-[#2e3539]">{{ o.order_number }}</p>
+              <p class="text-[15px] font-bold text-charcoal">{{ o.order_number }}</p>
               <StatusBadge :status="o.order_status" />
               <StatusBadge :status="o.payment?.payment_status || 'unpaid'" />
             </div>
-            <p class="text-[13px] text-[#2e3539] mt-1">
+            <p class="text-[13px] text-charcoal mt-1">
               {{ o.recipient_name }} · {{ o.district }}, {{ o.city }}
             </p>
-            <p class="text-[12px] text-[#68767b]">
+            <p class="text-[12px] text-text-secondary">
               Placed {{ formatDate(o.placed_at, true) }} · {{ o.order_items?.length || 0 }} item(s)
-              <span v-if="o.order_status === 'pending' && o.pending_expires_at" class="text-[#a85d00] font-semibold">
+              <span v-if="o.order_status === 'pending' && o.pending_expires_at" class="text-warning font-semibold">
                 · Expires {{ formatDate(o.pending_expires_at, true) }}
               </span>
             </p>
@@ -100,8 +100,8 @@ onMounted(async () => {
 
           <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
             <div class="text-right">
-              <p class="text-[11px] text-[#68767b]">COD Total</p>
-              <p class="text-[17px] font-bold text-[#007b93]">{{ formatIDR(o.total_amount) }}</p>
+              <p class="text-[11px] text-text-secondary">COD Total</p>
+              <p class="text-[17px] font-bold text-teal">{{ formatIDR(o.total_amount) }}</p>
             </div>
             <RouterLink :to="`/seller/orders/${o.id}`">
               <BaseButton variant="primary" size="sm">Manage Order</BaseButton>

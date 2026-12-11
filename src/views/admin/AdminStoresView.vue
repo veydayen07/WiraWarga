@@ -62,20 +62,20 @@ onMounted(loadStores)
   <AdminLayout>
     <div class="flex flex-col gap-6">
       <div>
-        <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">Store Management</h1>
-        <p class="text-[14px] text-[#68767b]">
+        <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal">Store Management</h1>
+        <p class="text-[14px] text-text-secondary">
           Inspect Seller stores, delivery coverage settings, and issue warnings or suspensions.
         </p>
       </div>
 
-      <div class="bg-white border border-[#e2e8ea] rounded-[14px] p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="bg-white border border-border-subtle rounded-[14px] p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
         <input
           v-model="search"
           type="search"
           placeholder="Search store name or city..."
-          class="bg-[#f8fafa] border border-[#e2e8ea] rounded-[9px] px-3 py-2.5 text-[13px]"
+          class="bg-bg-app border border-border-subtle rounded-[9px] px-3 py-2.5 text-[13px]"
         />
-        <select v-model="statusFilter" class="bg-[#f8fafa] border border-[#e2e8ea] rounded-[9px] px-3 py-2.5 text-[13px]">
+        <select v-model="statusFilter" class="bg-bg-app border border-border-subtle rounded-[9px] px-3 py-2.5 text-[13px]">
           <option value="">All Statuses</option>
           <option value="active">Active</option>
           <option value="inactive">Inactive</option>
@@ -89,20 +89,20 @@ onMounted(loadStores)
         <article
           v-for="s in filteredStores"
           :key="s.id"
-          class="bg-white border border-[#e2e8ea] rounded-[14px] p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+          class="bg-white border border-border-subtle rounded-[14px] p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
         >
           <div class="flex flex-col gap-1">
             <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-[16px] font-bold text-[#2e3539]">{{ s.store_name }}</h2>
+              <h2 class="text-[16px] font-bold text-charcoal">{{ s.store_name }}</h2>
               <StatusBadge :status="s.status" />
-              <span class="px-2 py-0.5 rounded-full bg-[#edf5f6] text-[#007b93] text-[10px] font-bold uppercase">
+              <span class="px-2 py-0.5 rounded-full bg-light-teal text-teal text-[10px] font-bold uppercase">
                 {{ s.business_type }}
               </span>
             </div>
-            <p class="text-[13px] text-[#2e3539]">
+            <p class="text-[13px] text-charcoal">
               Owner: {{ s.users?.full_name || '—' }} ({{ s.users?.email || '—' }}) · WhatsApp: {{ s.whatsapp_number }}
             </p>
-            <p class="text-[12px] text-[#68767b]">
+            <p class="text-[12px] text-text-secondary">
               {{ s.address_detail }}, {{ s.district }}, {{ s.city }} · Free: {{ s.free_delivery_radius_km }} km · Max: {{ s.max_delivery_radius_km ?? '—' }} km · Products: {{ s.productCount }}
             </p>
           </div>

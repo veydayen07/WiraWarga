@@ -169,11 +169,11 @@ onMounted(loadAddresses)
 
 <template>
   <ConsumerLayout>
-    <div class="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10 flex flex-col gap-6">
+    <div class="max-w-240 mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10 flex flex-col gap-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">My Addresses</h1>
-          <p class="text-[14px] text-[#68767b]">
+          <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal">My Addresses</h1>
+          <p class="text-[14px] text-text-secondary">
             Save your delivery addresses with GPS coordinates for accurate distance and fee calculation.
           </p>
         </div>
@@ -186,11 +186,11 @@ onMounted(loadAddresses)
       <!-- Add / Edit Form -->
       <form
         v-if="formOpen"
-        class="bg-white border border-[#007b93]/40 rounded-[16px] p-6 flex flex-col gap-4"
+        class="bg-white border border-teal/40 rounded-2xl p-6 flex flex-col gap-4"
         @submit.prevent="handleSave"
       >
         <div class="flex items-center justify-between">
-          <h2 class="text-[18px] font-bold text-[#2e3539]">
+          <h2 class="text-[18px] font-bold text-charcoal">
             {{ editingId ? 'Edit Address' : 'Add New Address' }}
           </h2>
           <BaseButton variant="outline" size="sm" @click="formOpen = false">Cancel</BaseButton>
@@ -198,94 +198,94 @@ onMounted(loadAddresses)
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="flex flex-col gap-1">
-            <label class="text-[12px] font-semibold text-[#2e3539]">Label</label>
+            <label class="text-[12px] font-semibold text-charcoal">Label</label>
             <input
               v-model="form.label"
               type="text"
               placeholder="Home / Office"
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[13px] focus:outline-none focus:border-[#007b93]"
+              class="border border-border-subtle rounded-[9px] p-3 text-[13px] focus:outline-none focus:border-teal"
             />
           </div>
           <div class="flex flex-col gap-1">
-            <label class="text-[12px] font-semibold text-[#2e3539]">Recipient Name *</label>
+            <label class="text-[12px] font-semibold text-charcoal">Recipient Name *</label>
             <input
               v-model="form.recipient_name"
               type="text"
               required
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[13px] focus:outline-none focus:border-[#007b93]"
+              class="border border-border-subtle rounded-[9px] p-3 text-[13px] focus:outline-none focus:border-teal"
             />
           </div>
           <div class="flex flex-col gap-1">
-            <label class="text-[12px] font-semibold text-[#2e3539]">Recipient Phone *</label>
+            <label class="text-[12px] font-semibold text-charcoal">Recipient Phone *</label>
             <input
               v-model="form.recipient_phone"
               type="tel"
               required
               placeholder="081234567890"
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[13px] focus:outline-none focus:border-[#007b93]"
+              class="border border-border-subtle rounded-[9px] p-3 text-[13px] focus:outline-none focus:border-teal"
             />
           </div>
         </div>
 
         <div class="flex flex-col gap-1">
-          <label class="text-[12px] font-semibold text-[#2e3539]">Street / Full Address Detail *</label>
+          <label class="text-[12px] font-semibold text-charcoal">Street / Full Address Detail *</label>
           <textarea
             v-model="form.address_detail"
             rows="2"
             required
             placeholder="Jl. Ir. H. Juanda No. 120, RT 02 / RW 05"
-            class="border border-[#e2e8ea] rounded-[9px] p-3 text-[13px] focus:outline-none focus:border-[#007b93]"
+            class="border border-border-subtle rounded-[9px] p-3 text-[13px] focus:outline-none focus:border-teal"
           />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
           <div class="flex flex-col gap-1">
-            <label class="text-[12px] font-semibold text-[#2e3539]">Province *</label>
+            <label class="text-[12px] font-semibold text-charcoal">Province *</label>
             <input
               v-model="form.province"
               type="text"
               required
               placeholder="Jawa Barat"
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[13px] focus:outline-none focus:border-[#007b93]"
+              class="border border-border-subtle rounded-[9px] p-3 text-[13px] focus:outline-none focus:border-teal"
             />
           </div>
           <div class="flex flex-col gap-1">
-            <label class="text-[12px] font-semibold text-[#2e3539]">City / Regency *</label>
+            <label class="text-[12px] font-semibold text-charcoal">City / Regency *</label>
             <input
               v-model="form.city"
               type="text"
               required
               placeholder="Bandung"
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[13px] focus:outline-none focus:border-[#007b93]"
+              class="border border-border-subtle rounded-[9px] p-3 text-[13px] focus:outline-none focus:border-teal"
             />
           </div>
           <div class="flex flex-col gap-1">
-            <label class="text-[12px] font-semibold text-[#2e3539]">District *</label>
+            <label class="text-[12px] font-semibold text-charcoal">District *</label>
             <input
               v-model="form.district"
               type="text"
               required
               placeholder="Coblong"
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[13px] focus:outline-none focus:border-[#007b93]"
+              class="border border-border-subtle rounded-[9px] p-3 text-[13px] focus:outline-none focus:border-teal"
             />
           </div>
           <div class="flex flex-col gap-1">
-            <label class="text-[12px] font-semibold text-[#2e3539]">Postal Code</label>
+            <label class="text-[12px] font-semibold text-charcoal">Postal Code</label>
             <input
               v-model="form.postal_code"
               type="text"
               placeholder="40132"
-              class="border border-[#e2e8ea] rounded-[9px] p-3 text-[13px] focus:outline-none focus:border-[#007b93]"
+              class="border border-border-subtle rounded-[9px] p-3 text-[13px] focus:outline-none focus:border-teal"
             />
           </div>
         </div>
 
         <!-- Coordinates -->
-        <div class="bg-[#edf5f6]/70 rounded-[12px] p-4 flex flex-col gap-3">
+        <div class="bg-light-teal/70 rounded-xl p-4 flex flex-col gap-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p class="text-[13px] font-bold text-[#2e3539]">Delivery Coordinates (Required for Checkout)</p>
-              <p class="text-[12px] text-[#68767b]">Used to calculate distance from Seller store and delivery fee.</p>
+              <p class="text-[13px] font-bold text-charcoal">Delivery Coordinates (Required for Checkout)</p>
+              <p class="text-[12px] text-text-secondary">Used to calculate distance from Seller store and delivery fee.</p>
             </div>
             <BaseButton variant="secondary" size="sm" :disabled="geo.loading.value" @click="handleCaptureGps">
               <LocateFixed class="w-4 h-4" />
@@ -299,7 +299,7 @@ onMounted(loadAddresses)
               step="0.0000001"
               placeholder="Latitude (e.g. -6.8891234)"
               required
-              class="bg-white border border-[#e2e8ea] rounded-[9px] p-2.5 text-[13px]"
+              class="bg-white border border-border-subtle rounded-[9px] p-2.5 text-[13px]"
             />
             <input
               v-model="form.longitude"
@@ -307,13 +307,13 @@ onMounted(loadAddresses)
               step="0.0000001"
               placeholder="Longitude (e.g. 107.6145678)"
               required
-              class="bg-white border border-[#e2e8ea] rounded-[9px] p-2.5 text-[13px]"
+              class="bg-white border border-border-subtle rounded-[9px] p-2.5 text-[13px]"
             />
           </div>
         </div>
 
-        <label class="inline-flex items-center gap-2 text-[13px] font-medium text-[#2e3539] cursor-pointer">
-          <input v-model="form.is_default" type="checkbox" class="accent-[#007b93]" />
+        <label class="inline-flex items-center gap-2 text-[13px] font-medium text-charcoal cursor-pointer">
+          <input v-model="form.is_default" type="checkbox" class="accent-teal" />
           Set as my default delivery address
         </label>
 
@@ -330,22 +330,22 @@ onMounted(loadAddresses)
         <article
           v-for="addr in addresses"
           :key="addr.id"
-          class="bg-white border border-[#e2e8ea] rounded-[16px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          class="bg-white border border-border-subtle rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div class="flex flex-col gap-1">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[15px] font-bold text-[#2e3539]">{{ addr.label }}</span>
-              <span v-if="addr.is_default" class="px-2.5 py-0.5 rounded-full bg-[#edf5f6] text-[#007b93] text-[11px] font-semibold">
+              <span class="text-[15px] font-bold text-charcoal">{{ addr.label }}</span>
+              <span v-if="addr.is_default" class="px-2.5 py-0.5 rounded-full bg-light-teal text-teal text-[11px] font-semibold">
                 Default
               </span>
             </div>
-            <p class="text-[13px] font-semibold text-[#2e3539]">
+            <p class="text-[13px] font-semibold text-charcoal">
               {{ addr.recipient_name }} · {{ addr.recipient_phone }}
             </p>
-            <p class="text-[13px] text-[#68767b]">
+            <p class="text-[13px] text-text-secondary">
               {{ addr.address_detail }}, {{ addr.district }}, {{ addr.city }}, {{ addr.province }} {{ addr.postal_code }}
             </p>
-            <p class="text-[11px] text-[#68767b]">
+            <p class="text-[11px] text-text-secondary">
               GPS: {{ addr.latitude ?? '—' }}, {{ addr.longitude ?? '—' }}
             </p>
           </div>
@@ -365,7 +365,7 @@ onMounted(loadAddresses)
               Edit
             </BaseButton>
             <BaseButton variant="outline" size="sm" @click="deleteTarget = addr">
-              <Trash2 class="w-3.5 h-3.5 text-[#dc2626]" />
+              <Trash2 class="w-3.5 h-3.5 text-danger" />
             </BaseButton>
           </div>
         </article>

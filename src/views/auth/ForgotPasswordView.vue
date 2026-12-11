@@ -37,13 +37,13 @@ async function handleSubmit() {
 
 <template>
   <AuthLayout>
-    <form class="flex flex-col gap-[18px] items-start w-full" novalidate @submit.prevent="handleSubmit">
-      <h2 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">Forgot Password?</h2>
-      <p class="text-[14px] text-[#68767b]">
+    <form class="flex flex-col gap-4.5 items-start w-full" novalidate @submit.prevent="handleSubmit">
+      <h2 class="text-[28px] lg:text-[32px] font-bold text-charcoal">Forgot Password?</h2>
+      <p class="text-[14px] text-text-secondary">
         Enter your registered email address and we will send you a password reset link.
       </p>
 
-      <div class="flex flex-col gap-[8px] w-full">
+      <div class="flex flex-col gap-2 w-full">
         <label for="forgot-email" class="text-[13px] font-semibold text-charcoal">Email address</label>
         <input
           id="forgot-email"

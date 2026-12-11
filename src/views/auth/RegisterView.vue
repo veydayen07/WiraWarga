@@ -76,16 +76,16 @@ async function handleRegister() {
     headline-line2="neighborhood market."
     subheadline="Create one account to shop from nearby stores or start selling your own products."
   >
-    <form class="flex flex-col gap-[16px] items-start w-full" novalidate @submit.prevent="handleRegister">
-      <h2 class="text-[28px] lg:text-[32px] font-bold leading-[1.4] text-[#2e3539]">
+    <form class="flex flex-col gap-4 items-start w-full" novalidate @submit.prevent="handleRegister">
+      <h2 class="text-[28px] lg:text-[32px] font-bold leading-[1.4] text-charcoal">
         Create Account
       </h2>
-      <p class="text-[14px] text-[#68767b]">
+      <p class="text-[14px] text-text-secondary">
         New accounts receive Consumer access automatically. You can open a Seller store anytime.
       </p>
 
-      <div class="flex flex-col gap-[6px] w-full">
-        <label for="reg-name" class="text-[13px] font-semibold text-[#2e3539]">Full name</label>
+      <div class="flex flex-col gap-1.5 w-full">
+        <label for="reg-name" class="text-[13px] font-semibold text-charcoal">Full name</label>
         <input
           id="reg-name"
           v-model="fullName"
@@ -93,13 +93,13 @@ async function handleRegister() {
           autocomplete="name"
           placeholder="Example Name"
           required
-          class="w-full bg-white border border-[#e2e8ea] rounded-[9px] p-[14px] text-[14px] text-[#2e3539] placeholder:text-[#98a5a9] focus:outline-none focus:border-[#007b93]"
+          class="w-full bg-white border border-border-subtle rounded-[9px] p-3.5 text-[14px] text-charcoal placeholder:text-text-muted focus:outline-none focus:border-teal"
         />
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
-        <div class="flex flex-col gap-[6px]">
-          <label for="reg-email" class="text-[13px] font-semibold text-[#2e3539]">Email address</label>
+        <div class="flex flex-col gap-1.5">
+          <label for="reg-email" class="text-[13px] font-semibold text-charcoal">Email address</label>
           <input
             id="reg-email"
             v-model="email"
@@ -107,26 +107,26 @@ async function handleRegister() {
             autocomplete="email"
             placeholder="example@email.com"
             required
-            class="w-full bg-white border border-[#e2e8ea] rounded-[9px] p-[14px] text-[14px] text-[#2e3539] placeholder:text-[#98a5a9] focus:outline-none focus:border-[#007b93]"
+            class="w-full bg-white border border-border-subtle rounded-[9px] p-3.5 text-[14px] text-charcoal placeholder:text-text-muted focus:outline-none focus:border-teal"
           />
         </div>
-        <div class="flex flex-col gap-[6px]">
-          <label for="reg-phone" class="text-[13px] font-semibold text-[#2e3539]">Phone / WhatsApp (optional)</label>
+        <div class="flex flex-col gap-1.5">
+          <label for="reg-phone" class="text-[13px] font-semibold text-charcoal">Phone / WhatsApp (optional)</label>
           <input
             id="reg-phone"
             v-model="phone"
             type="tel"
             autocomplete="tel"
             placeholder="081234567890"
-            class="w-full bg-white border border-[#e2e8ea] rounded-[9px] p-[14px] text-[14px] text-[#2e3539] placeholder:text-[#98a5a9] focus:outline-none focus:border-[#007b93]"
+            class="w-full bg-white border border-border-subtle rounded-[9px] p-3.5 text-[14px] text-charcoal placeholder:text-text-muted focus:outline-none focus:border-teal"
           />
         </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
-        <div class="flex flex-col gap-[6px]">
-          <label for="reg-password" class="text-[13px] font-semibold text-[#2e3539]">Password</label>
-          <div class="w-full bg-white border border-[#e2e8ea] rounded-[9px] p-[14px] flex items-center gap-2 focus-within:border-[#007b93]">
+        <div class="flex flex-col gap-1.5">
+          <label for="reg-password" class="text-[13px] font-semibold text-charcoal">Password</label>
+          <div class="w-full bg-white border border-border-subtle rounded-[9px] p-3.5 flex items-center gap-2 focus-within:border-teal">
             <input
               id="reg-password"
               v-model="password"
@@ -134,7 +134,7 @@ async function handleRegister() {
               autocomplete="new-password"
               placeholder="Minimum 6 characters"
               required
-              class="flex-1 min-w-0 bg-transparent text-[14px] text-[#2e3539] placeholder:text-[#98a5a9] focus:outline-none"
+              class="flex-1 min-w-0 bg-transparent text-[14px] text-charcoal placeholder:text-text-muted focus:outline-none"
             />
             <button
               type="button"
@@ -148,9 +148,9 @@ async function handleRegister() {
           </div>
         </div>
 
-        <div class="flex flex-col gap-[6px]">
-          <label for="reg-confirm" class="text-[13px] font-semibold text-[#2e3539]">Confirm password</label>
-          <div class="w-full bg-white border border-[#e2e8ea] rounded-[9px] p-[14px] flex items-center gap-2 focus-within:border-[#007b93]">
+        <div class="flex flex-col gap-1.5">
+          <label for="reg-confirm" class="text-[13px] font-semibold text-charcoal">Confirm password</label>
+          <div class="w-full bg-white border border-border-subtle rounded-[9px] p-3.5 flex items-center gap-2 focus-within:border-teal">
             <input
               id="reg-confirm"
               v-model="confirmPassword"
@@ -158,7 +158,7 @@ async function handleRegister() {
               autocomplete="new-password"
               placeholder="Confirm password"
               required
-              class="flex-1 min-w-0 bg-transparent text-[14px] text-[#2e3539] placeholder:text-[#98a5a9] focus:outline-none"
+              class="flex-1 min-w-0 bg-transparent text-[14px] text-charcoal placeholder:text-text-muted focus:outline-none"
             />
             <button
               type="button"
@@ -177,7 +177,7 @@ async function handleRegister() {
       <p
         v-if="errorMessage"
         role="alert"
-        class="w-full text-[13px] text-[#dc2626] bg-[#fef2f2] border border-[#fecaca] rounded-[10px] px-3.5 py-2.5"
+        class="w-full text-[13px] text-danger bg-[#fef2f2] border border-[#fecaca] rounded-[10px] px-3.5 py-2.5"
       >
         {{ errorMessage }}
       </p>
@@ -185,7 +185,7 @@ async function handleRegister() {
       <p
         v-if="successMessage"
         role="status"
-        class="w-full text-[13px] text-[#16845b] bg-[#e8f6f0] border border-[#a7f3d0] rounded-[10px] px-3.5 py-2.5"
+        class="w-full text-[13px] text-success bg-[#e8f6f0] border border-[#a7f3d0] rounded-[10px] px-3.5 py-2.5"
       >
         {{ successMessage }}
       </p>

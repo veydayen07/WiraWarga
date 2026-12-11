@@ -108,8 +108,8 @@ onMounted(loadCategories)
     <div class="flex flex-col gap-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">Category Management</h1>
-          <p class="text-[14px] text-[#68767b]">
+          <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal">Category Management</h1>
+          <p class="text-[14px] text-text-secondary">
             Manage activation and display order for Groceries (11) and Ready to Eat (8) categories.
           </p>
         </div>
@@ -122,15 +122,15 @@ onMounted(loadCategories)
       <LoadingSkeleton v-if="loading" variant="list" :rows="4" />
 
       <div v-else class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <section class="bg-white border border-[#e2e8ea] rounded-[16px] p-6 flex flex-col gap-4">
-          <h2 class="text-[18px] font-bold text-[#2e3539]">Groceries ({{ groceries.length }})</h2>
-          <div class="divide-y divide-[#e2e8ea]">
+        <section class="bg-white border border-border-subtle rounded-2xl p-6 flex flex-col gap-4">
+          <h2 class="text-[18px] font-bold text-charcoal">Groceries ({{ groceries.length }})</h2>
+          <div class="divide-y divide-border-subtle">
             <div v-for="cat in groceries" :key="cat.id" class="py-3 flex items-center justify-between gap-3">
               <div>
-                <p class="text-[14px] font-semibold text-[#2e3539]">
+                <p class="text-[14px] font-semibold text-charcoal">
                   {{ cat.sort_order }}. {{ getCategoryLabel(cat) }}
                 </p>
-                <p class="text-[11px] text-[#68767b]">DB: {{ cat.name }} ({{ cat.slug }})</p>
+                <p class="text-[11px] text-text-secondary">DB: {{ cat.name }} ({{ cat.slug }})</p>
               </div>
               <div class="flex items-center gap-2">
                 <StatusBadge :status="cat.is_active ? 'active' : 'inactive'" />
@@ -145,15 +145,15 @@ onMounted(loadCategories)
           </div>
         </section>
 
-        <section class="bg-white border border-[#e2e8ea] rounded-[16px] p-6 flex flex-col gap-4">
-          <h2 class="text-[18px] font-bold text-[#2e3539]">Ready to Eat ({{ readyToEat.length }})</h2>
-          <div class="divide-y divide-[#e2e8ea]">
+        <section class="bg-white border border-border-subtle rounded-2xl p-6 flex flex-col gap-4">
+          <h2 class="text-[18px] font-bold text-charcoal">Ready to Eat ({{ readyToEat.length }})</h2>
+          <div class="divide-y divide-border-subtle">
             <div v-for="cat in readyToEat" :key="cat.id" class="py-3 flex items-center justify-between gap-3">
               <div>
-                <p class="text-[14px] font-semibold text-[#2e3539]">
+                <p class="text-[14px] font-semibold text-charcoal">
                   {{ cat.sort_order }}. {{ getCategoryLabel(cat) }}
                 </p>
-                <p class="text-[11px] text-[#68767b]">DB: {{ cat.name }} ({{ cat.slug }})</p>
+                <p class="text-[11px] text-text-secondary">DB: {{ cat.name }} ({{ cat.slug }})</p>
               </div>
               <div class="flex items-center gap-2">
                 <StatusBadge :status="cat.is_active ? 'active' : 'inactive'" />
@@ -172,37 +172,37 @@ onMounted(loadCategories)
       <Teleport to="body">
         <div
           v-if="modalOpen"
-          class="fixed inset-0 z-50 bg-[#2e3539]/40 flex items-center justify-center p-4"
+          class="fixed inset-0 z-50 bg-charcoal/40 flex items-center justify-center p-4"
           @click.self="!saving && (modalOpen = false)"
         >
           <form
-            class="w-full max-w-[400px] bg-white border border-[#e2e8ea] rounded-[16px] p-6 flex flex-col gap-4"
+            class="w-full max-w-100 bg-white border border-border-subtle rounded-2xl p-6 flex flex-col gap-4"
             @submit.prevent="handleSave"
           >
-            <h3 class="text-[18px] font-bold text-[#2e3539]">
+            <h3 class="text-[18px] font-bold text-charcoal">
               {{ editingId ? 'Edit Category' : 'Add Category' }}
             </h3>
             <div class="flex flex-col gap-1">
               <label class="text-[12px] font-semibold">Category Group</label>
-              <select v-model="form.category_group" class="border border-[#e2e8ea] rounded-[9px] p-2.5 text-[13px]">
+              <select v-model="form.category_group" class="border border-border-subtle rounded-[9px] p-2.5 text-[13px]">
                 <option value="groceries">Groceries</option>
                 <option value="ready_to_eat">Ready to Eat</option>
               </select>
             </div>
             <div class="flex flex-col gap-1">
               <label class="text-[12px] font-semibold">Name *</label>
-              <input v-model="form.name" type="text" required class="border border-[#e2e8ea] rounded-[9px] p-2.5 text-[13px]" />
+              <input v-model="form.name" type="text" required class="border border-border-subtle rounded-[9px] p-2.5 text-[13px]" />
             </div>
             <div class="flex flex-col gap-1">
               <label class="text-[12px] font-semibold">Slug</label>
-              <input v-model="form.slug" type="text" class="border border-[#e2e8ea] rounded-[9px] p-2.5 text-[13px]" />
+              <input v-model="form.slug" type="text" class="border border-border-subtle rounded-[9px] p-2.5 text-[13px]" />
             </div>
             <div class="flex flex-col gap-1">
               <label class="text-[12px] font-semibold">Sort Order</label>
-              <input v-model="form.sort_order" type="number" class="border border-[#e2e8ea] rounded-[9px] p-2.5 text-[13px]" />
+              <input v-model="form.sort_order" type="number" class="border border-border-subtle rounded-[9px] p-2.5 text-[13px]" />
             </div>
             <label class="inline-flex items-center gap-2 text-[13px]">
-              <input v-model="form.is_active" type="checkbox" class="accent-[#007b93]" />
+              <input v-model="form.is_active" type="checkbox" class="accent-teal" />
               Active in marketplace
             </label>
             <div class="flex justify-end gap-2 pt-2">

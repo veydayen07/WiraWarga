@@ -35,10 +35,10 @@ onMounted(async () => {
     <div class="flex flex-col gap-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 class="text-[28px] lg:text-[32px] font-bold text-[#2e3539]">Audit Logs (Read-Only)</h1>
-          <p class="text-[14px] text-[#68767b]">Database-level audit trail for critical marketplace changes.</p>
+          <h1 class="text-[28px] lg:text-[32px] font-bold text-charcoal">Audit Logs (Read-Only)</h1>
+          <p class="text-[14px] text-text-secondary">Database-level audit trail for critical marketplace changes.</p>
         </div>
-        <select v-model="entityFilter" class="bg-white border border-[#e2e8ea] rounded-[9px] px-3 py-2 text-[13px]">
+        <select v-model="entityFilter" class="bg-white border border-border-subtle rounded-[9px] px-3 py-2 text-[13px]">
           <option value="">All Entities</option>
           <option value="orders">Orders</option>
           <option value="seller_stores">Seller Stores</option>
@@ -50,24 +50,24 @@ onMounted(async () => {
 
       <LoadingSkeleton v-if="loading" variant="list" :rows="4" />
 
-      <div v-else-if="filteredLogs.length" class="bg-white border border-[#e2e8ea] rounded-[16px] p-5 overflow-x-auto">
+      <div v-else-if="filteredLogs.length" class="bg-white border border-border-subtle rounded-2xl p-5 overflow-x-auto">
         <table class="w-full text-left text-[12px] border-collapse">
           <thead>
-            <tr class="bg-[#edf5f6] text-[#68767b]">
-              <th class="p-3 rounded-l-[8px]">Time</th>
+            <tr class="bg-light-teal text-text-secondary">
+              <th class="p-3 rounded-l-lg">Time</th>
               <th class="p-3">Actor</th>
               <th class="p-3">Action</th>
               <th class="p-3">Entity</th>
-              <th class="p-3 rounded-r-[8px]">Details</th>
+              <th class="p-3 rounded-r-lg">Details</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-[#e2e8ea]">
+          <tbody class="divide-y divide-border-subtle">
             <tr v-for="log in filteredLogs" :key="log.id">
-              <td class="p-3 text-[#68767b] whitespace-nowrap">{{ formatDate(log.created_at, true) }}</td>
-              <td class="p-3 font-semibold text-[#2e3539]">{{ log.actor?.full_name || 'System' }}</td>
-              <td class="p-3 font-semibold text-[#007b93]">{{ log.action }}</td>
+              <td class="p-3 text-text-secondary whitespace-nowrap">{{ formatDate(log.created_at, true) }}</td>
+              <td class="p-3 font-semibold text-charcoal">{{ log.actor?.full_name || 'System' }}</td>
+              <td class="p-3 font-semibold text-teal">{{ log.action }}</td>
               <td class="p-3">{{ log.entity_type }}</td>
-              <td class="p-3 text-[#68767b] max-w-[340px] truncate">
+              <td class="p-3 text-text-secondary max-w-85 truncate">
                 {{ log.new_values ? JSON.stringify(log.new_values) : '—' }}
               </td>
             </tr>

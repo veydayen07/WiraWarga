@@ -97,14 +97,14 @@ onMounted(() => {
 </script>
 
 <template>
-  <main class="min-h-screen w-full bg-[#f8fafa] flex items-center justify-center p-6 sm:p-10">
-    <section class="w-full max-w-[680px] bg-white border border-[#e2e8ea] rounded-[20px] p-8 sm:p-10 flex flex-col gap-6">
+  <main class="min-h-screen w-full bg-bg-app flex items-center justify-center p-6 sm:p-10">
+    <section class="w-full max-w-170 bg-white border border-border-subtle rounded-[20px] p-8 sm:p-10 flex flex-col gap-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#007b93]">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-teal">
             Diagnostics
           </p>
-          <h1 class="text-[28px] font-bold leading-[1.3] text-[#2e3539] mt-1">
+          <h1 class="text-[28px] font-bold leading-[1.3] text-charcoal mt-1">
             Testing API Supabase
           </h1>
         </div>
@@ -116,7 +116,7 @@ onMounted(() => {
               ? 'bg-[#e6f6f0] text-[#0f7b53]'
               : status === 'error'
                 ? 'bg-[#fdecec] text-[#b42318]'
-                : 'bg-[#edf5f6] text-[#007b93]',
+                : 'bg-light-teal text-teal',
           ]"
         >
           <span
@@ -126,7 +126,7 @@ onMounted(() => {
                 ? 'bg-[#12b76a]'
                 : status === 'error'
                   ? 'bg-[#f04438]'
-                  : 'bg-[#007b93] animate-pulse',
+                  : 'bg-teal animate-pulse',
             ]"
           />
           {{
@@ -139,16 +139,16 @@ onMounted(() => {
         </span>
       </div>
 
-      <p class="text-[14px] leading-[1.5] text-[#68767b]">
+      <p class="text-[14px] leading-normal text-text-secondary">
         Halaman ini memverifikasi apakah konfigurasi environment dan endpoint API Supabase pada project ini sudah terhubung dengan benar.
       </p>
 
       <!-- Detail hasil pengecekan -->
       <div class="flex flex-col gap-3">
-        <div class="border border-[#e2e8ea] rounded-[12px] p-4 flex items-start justify-between gap-4">
+        <div class="border border-border-subtle rounded-xl p-4 flex items-start justify-between gap-4">
           <div>
-            <p class="text-[13px] font-semibold text-[#2e3539]">1. Environment Variables (.env)</p>
-            <p class="text-[13px] text-[#68767b] mt-0.5">
+            <p class="text-[13px] font-semibold text-charcoal">1. Environment Variables (.env)</p>
+            <p class="text-[13px] text-text-secondary mt-0.5">
               {{ checks.env.detail || (hasAnonKey ? 'Memeriksa...' : 'Tidak ditemukan') }}
             </p>
           </div>
@@ -162,16 +162,16 @@ onMounted(() => {
           </span>
         </div>
 
-        <div class="border border-[#e2e8ea] rounded-[12px] p-4 flex items-start justify-between gap-4">
+        <div class="border border-border-subtle rounded-xl p-4 flex items-start justify-between gap-4">
           <div>
-            <p class="text-[13px] font-semibold text-[#2e3539]">2. Supabase API Gateway</p>
-            <p class="text-[13px] text-[#68767b] mt-0.5">{{ checks.rest.detail }}</p>
+            <p class="text-[13px] font-semibold text-charcoal">2. Supabase API Gateway</p>
+            <p class="text-[13px] text-text-secondary mt-0.5">{{ checks.rest.detail }}</p>
           </div>
           <span
             :class="[
               'text-[12px] font-semibold px-2.5 py-1 rounded-md shrink-0',
               status === 'loading'
-                ? 'bg-[#edf5f6] text-[#007b93]'
+                ? 'bg-light-teal text-teal'
                 : checks.rest.ok
                   ? 'bg-[#e6f6f0] text-[#0f7b53]'
                   : 'bg-[#fdecec] text-[#b42318]',
@@ -181,16 +181,16 @@ onMounted(() => {
           </span>
         </div>
 
-        <div class="border border-[#e2e8ea] rounded-[12px] p-4 flex items-start justify-between gap-4">
+        <div class="border border-border-subtle rounded-xl p-4 flex items-start justify-between gap-4">
           <div>
-            <p class="text-[13px] font-semibold text-[#2e3539]">3. Supabase Auth Client</p>
-            <p class="text-[13px] text-[#68767b] mt-0.5">{{ checks.auth.detail }}</p>
+            <p class="text-[13px] font-semibold text-charcoal">3. Supabase Auth Client</p>
+            <p class="text-[13px] text-text-secondary mt-0.5">{{ checks.auth.detail }}</p>
           </div>
           <span
             :class="[
               'text-[12px] font-semibold px-2.5 py-1 rounded-md shrink-0',
               status === 'loading'
-                ? 'bg-[#edf5f6] text-[#007b93]'
+                ? 'bg-light-teal text-teal'
                 : checks.auth.ok
                   ? 'bg-[#e6f6f0] text-[#0f7b53]'
                   : 'bg-[#fdecec] text-[#b42318]',
@@ -209,8 +209,8 @@ onMounted(() => {
         {{ errorMessage }}
       </p>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#e2e8ea]">
-        <div class="text-[12px] text-[#68767b]">
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-border-subtle">
+        <div class="text-[12px] text-text-secondary">
           <span v-if="latencyMs !== null">Latensi: {{ latencyMs }} ms</span>
           <span v-if="latencyMs !== null && lastCheckedAt"> · </span>
           <span v-if="lastCheckedAt">Terakhir dicek: {{ lastCheckedAt }}</span>
