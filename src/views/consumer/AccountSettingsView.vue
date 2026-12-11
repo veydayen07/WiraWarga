@@ -79,7 +79,6 @@ async function handleChangePassword() {
         </div>
 
         <p v-if="errorMessage" class="text-[13px] text-danger">{{ errorMessage }}</p>
-
         <div class="pt-2">
           <BaseButton type="submit" variant="primary" :disabled="saving">
             {{ saving ? 'Updating...' : 'Update Password' }}
