@@ -11,7 +11,7 @@ export const adminService = {
     const client = ensureClient()
     const { data, error } = await client
       .from('users')
-      .select('*, user_roles(roles(name)), seller_stores(id, store_name, status)')
+      .select('*, user_roles!user_roles_user_id_fkey(roles(name)), seller_stores(id, store_name, status)')
       .order('created_at', { ascending: false })
     if (error) throw error
     return (data || []).map((u) => ({
