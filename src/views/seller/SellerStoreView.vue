@@ -11,6 +11,7 @@ import { storeService } from '../../services/store.service'
 import { useAuthStore } from '../../stores/auth'
 import { useGeolocation } from '../../composables/useGeolocation'
 import { formatIDR } from '../../utils/currency'
+import { reverseGeocode } from '../../utils/geocoding'
 import { formatIndonesianPhone } from '../../utils/phone'
 import { normalizeSupabaseError } from '../../utils/errors'
 
@@ -19,6 +20,7 @@ const geo = useGeolocation()
 
 const loading = ref(true)
 const saving = ref(false)
+const resolvingAddress = ref(false)
 const storeData = ref(null)
 const adminFeePerKm = ref(null)
 const logoFile = ref(null)
@@ -90,12 +92,30 @@ async function loadStore() {
   }
 }
 
+function applyResolvedAddress(place) {
+  if (place.address_detail) form.address_detail = place.address_detail
+  if (place.district) form.district = place.district
+  if (place.city) form.city = place.city
+  if (place.province) form.province = place.province
+  if (place.postal_code) form.postal_code = place.postal_code
+}
+
 async function handleCaptureGps() {
   try {
     const coords = await geo.captureLocation()
     form.latitude = coords.latitude
     form.longitude = coords.longitude
-    toast.success('Store GPS coordinates captured!')
+
+    resolvingAddress.value = true
+    try {
+      const place = await reverseGeocode(coords.latitude, coords.longitude)
+      applyResolvedAddress(place)
+      toast.success('Store location filled from your current GPS.')
+    } catch (lookupErr) {
+      toast.error(lookupErr.message || 'GPS captured, but the street address could not be resolved.')
+    } finally {
+      resolvingAddress.value = false
+    }
   } catch (err) {
     toast.error(err.message)
   }
@@ -227,9 +247,9 @@ onMounted(loadStore)
           <div class="bg-light-teal/70 rounded-xl p-4 flex flex-col gap-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <p class="text-[13px] font-bold text-charcoal">GPS Coordinates</p>
-              <BaseButton variant="secondary" size="sm" :disabled="geo.loading.value" @click="handleCaptureGps">
+              <BaseButton variant="secondary" size="sm" :disabled="geo.loading.value || resolvingAddress" @click="handleCaptureGps">
                 <LocateFixed class="w-4 h-4" />
-                {{ geo.loading.value ? 'Capturing...' : 'Capture Current GPS' }}
+                {{ geo.loading.value ? 'Capturing...' : resolvingAddress ? 'Looking up address...' : 'Capture Current GPS' }}
               </BaseButton>
             </div>
             <div class="grid grid-cols-2 gap-3">
